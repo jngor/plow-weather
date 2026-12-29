@@ -1,5 +1,7 @@
 Plow Weather for Windows is made with the open source packages below. Each one is free to use under the license that follows its name.
 
+It also holds the loader of the Microsoft Edge WebView2 SDK, Copyright (C) Microsoft Corporation. All rights reserved. License: https://www.nuget.org/packages/Microsoft.Web.WebView2 (License info).
+
 These packages come without a license file of their own. Their license is named here:
   alloc-stdlib 0.3.0: BSD-3-Clause
   selectors 0.41.0: MPL-2.0
