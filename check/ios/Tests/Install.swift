@@ -28,11 +28,11 @@ final class Install: XCTestCase {
     tap(safari, ["Add to Home Screen"]); sleep(6); shot("\(name)-sheet"); tap(safari, ["Add"]); sleep(4)
   }
   // Opens an app from the Home Screen and takes a picture every other second until the page has words in it.
-  func launch(_ icon: String, _ name: String, _ word: String, limit: Double = 240) {
-    XCUIDevice.shared.press(.home); sleep(2); let start = Date()
+  func launch(_ icon: String, _ name: String, _ word: String, limit: Double = 90) {
+    XCUIDevice.shared.press(.home); sleep(2); board.swipeLeft(); sleep(2); let start = Date()
     tap(board, [icon]); let tapped = Date()
     for n in 0..<120 {
-      let s = Date().timeIntervalSince(tapped); if n < 6 || n % 5 == 0 { shot("\(name)-\(Int(s))s") }
+      let s = Date().timeIntervalSince(tapped); if n < 9 || n % 5 == 0 { shot("\(name)-\(String(format: "%.1f", s))s") }; if n < 5 { continue }
       if web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", word)).firstMatch.exists { print("STEP \(name) shows after \(String(format: "%.1f", Date().timeIntervalSince(tapped))) s"); break }
       if s > limit { print("STEP \(name) still empty after \(Int(s)) s"); break }
       usleep(1_000_000)
@@ -43,8 +43,8 @@ final class Install: XCTestCase {
   func testInstall() throws {
     continueAfterFailure = true
     safari.launch(); sleep(5)
-    add("http://localhost:8030/plow-weather/plain.html", "plain"); launch("Plain", "plain-first", "Plain page"); web.terminate(); launch("Plain", "plain-second", "Plain page"); web.terminate()
-    add("http://localhost:8030/plow-weather/get/#plow=3&salt=5", "plow"); launch("Plow Weather", "plow-first", "Clarence"); web.terminate(); launch("Plow Weather", "plow-second", "Clarence")
-    web.swipeUp(); web.swipeUp(); sleep(1); shot("plow-lower"); web.terminate(); signal(false); launch("Plow Weather", "plow-off", "Clarence"); sleep(15); shot("plow-off-later", web); signal(true)
+    add("http://localhost:8030/plow-weather/plain.html", "plain"); launch("Plain", "plain-first", "Plain page"); if web.exists { web.terminate() }; launch("Plain", "plain-second", "Plain page"); if web.exists { web.terminate() }
+    add("http://localhost:8030/plow-weather/get/#plow=3&salt=5", "plow"); launch("Plow Weather", "plow-first", "Clarence"); if web.exists { web.terminate() }; launch("Plow Weather", "plow-second", "Clarence")
+    shot("plow-now"); if web.exists { web.terminate() }; signal(false); launch("Plow Weather", "plow-off", "Clarence"); sleep(15); shot("plow-off-later", web); signal(true)
   }
 }
