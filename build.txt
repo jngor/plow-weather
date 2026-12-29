@@ -1,0 +1,1767 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test -project Check.xcodeproj -scheme Check -destination id=05C22DCA-6EC8-42A1-8643-809849D2E8EC -derivedDataPath /tmp/dd
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Tests' in project 'Check'
+        ➜ Explicit dependency on target 'Host' in project 'Check'
+    Target 'Host' in project 'Check' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: cac5c86c86d4cafb349fbd54afab10d9
+Build description path: /tmp/dd/Build/Intermediates.noindex/XCBuildData/cac5c86c86d4cafb349fbd54afab10d9.xcbuilddata
+CreateBuildDirectory /tmp/dd/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/ModuleCache.noindex
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/ModuleCache.noindex
+
+CreateBuildDirectory /tmp/dd/CompilationCache.noindex
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -o /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache
+
+CreateBuildDirectory /tmp/dd/Build/Products
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex
+
+CreateBuildDirectory /tmp/dd/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Products/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Check-61e9995a59d85d352bae91a3d4c89a38-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios/Check.xcodeproj
+    builtin-create-build-directory /tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/empty-Tests.plist (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/empty-Tests.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyStaticMetadataFileList (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyMetadataFileList (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-project-headers.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-own-target-headers.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-generated-files.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-target-headers.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-non-framework-target-headers.hmap (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/ProductTypeInfoPlistAdditions.plist (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_const_extract_protocols.json (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftConstValuesFileList (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.LinkFileList (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-OutputFileMap.json (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/empty-Host.plist (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/empty-Host.plist
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    write-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -install_name @rpath/Host.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/__preview.dylib
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/empty-Host.plist (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-infoPlistUtility /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/empty-Host.plist -producttype com.apple.product-type.application -genpkginfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist
+
+SwiftDriver Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/ptrcheck-9RHGI6UXFW9BTLP1MN9NK2SHO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_stdbool-6V5HAMPCMUH2C7SB8ORQQHG2Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-9GU09WO57LG603QP91OI49MYZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_stdarg-3KGN4FYFNROH5J5RLYMBLLQ92.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-AEP2Y2JNFRLRW4FDNPI78LW5B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/SwiftShims-CH1BEWTIERRRPKW3O5PQTPUY2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_stddef-5I26MDOVHKOE7ZW92C4K5INMV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_float-DW4DJPSE7Q11GU5QZ3KD8JTHW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_AvailabilityInternal-87AMC6I67HOQRMQ31SNJUR1YD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/ptrauth-C6GUZG5JWMWP3UH1QE47HZ9KI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_DarwinFoundation1-DPJFR1WZOVHBMDU733NCZAX82.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_DarwinFoundation2-E2Q86IUUEAGZDS5FN6U37G1JZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_limits-8C0TYITF72C15D8Q0NI7VRQD5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/string_h-8O4PKGSV3YEU21GH40YLHU2GB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_stdint-VGO2882CBK4IM6O15OGYRZD9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/sys_types-DD427CUKECQO56J21UHCBI4I1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_tgmath-1ASBJG2GJKGBV2KPITHYTNWKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-DEBYNS6WS6BS5MVOTCSAKMOGK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_DarwinFoundation3-EY98YSLBYT14MRIDKUWP1242G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-72ADXTPQR3BR1GX6L9SD756RM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_Builtin_inttypes-BJ86XDU8MPR9GAWDXG430HPOO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Darwin-9I07GQUQWH689OTDT29FXR9VO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/simd-BW2WVI8F0GB79F732TSS63300.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/MachO-BSG25XGMFUEC3N71ESXZWW8M2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/ObjectiveC-7JDO3TZ7XM8UV2845NYPGHKA8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Spatial-HERZD20QM3ZU75XFSHRO29ZZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/os_object-3YDOB8SCCBK95FNX2TCLMI33.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/os_workgroup-3UXK7Y1WVMEFHJ7T3J6W3JI45.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Dispatch-2WUTTSD1VISL997OVK5LS8FH1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreFoundation-JY84JDT2GWGFVJ7I8P84CLOA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/XPC-4EID01GM5NCVNB08J7JZSBK5K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/os-EJLXLTPKH9HY9E3IUME98R16K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CFNetwork-8XSOG413NQIG7ON0BLR3SLCL7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Security-8MVG4R53SIQM6LPU6U00Z79ZG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreGraphics-92957G8Y6WITDI5FQX42NY199.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreAudioTypes-DT3Y29OF46A0O39NI0PH48M2M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Foundation-XAXRE86OBYRFGKJYSFJWK4N5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/ImageIO-7T0WQH69S5ZYHIT9Z5896LVXQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreText-40Y94MKXC7TXZRDQ6JOP3J3KX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreAudio-B26Y61AHM1GIFKTQYFWRX6D3N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreData-1UFWSACWS00OPII02LHTDVLAL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/IOSurface-APLUA8TOXN3GH3ERM664PBAKY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/FileProvider-1MEKZ6K47IKHH7Y84VUXHOLIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/UserNotifications-5XB3H4UJZWG8C187VHY74N5YN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Metal-5LGDOR0AUCL6D8416F55SL3E4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/OpenGLES-18FNCC841ZHN8TZQ8MY57FTGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/DataDetection-FHQG4J6A3GQH1UGDA0XFXQ2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Symbols-8U1G8NI8HYAS3UHO2XWRK2U9V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/OSLog-ABLO7G1PUI0EZE0V1HZ21SERJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-11MET5RS7PPJ7NAM3NPG9C8JE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreVideo-B6UQC3RHXD7SBQK0U0N7BDM85.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/UIUtilities-CFXUD6MCG2L5O911J503NAKZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/_LocationEssentials-CU4YSW006A06QB5YTHJVTYNTD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreTransferable-B2ZGKXEU7KYVJV2N4X7ZNCVKE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/Accessibility-B2JDRIQ4DOYS7SRIQ0VAJVNS8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreMedia-6ZSR7GXSA6G2QLOMYZHWIBZ2H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/QuartzCore-7IUMMBBGLVL7DH695WYQNWULV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreImage-61DCDW2JWE3S1D4559IF08VEB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreLocation-28DNZVKMVKDV294I1M3E1FMB4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/SwiftUICore-5NAKJVJDVN8XV4UEG43JN7RZ3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/CoreMotion-6OHJHNR0YLSRLYSNC396BMQK9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/UIKit-3UUMKN4Q2QXHP24XFDYUATEZ7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/SDKExplicitPrecompiledModules/SwiftUI-7WN260M25BSP0IX39UARMM25B.pcm
+
+SwiftCompile normal arm64 Compiling\ App.swift /Users/runner/work/plow-weather/plow-weather/check/ios/Host/App.swift (in target 'Host' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/plow-weather/plow-weather/check/ios/Host/App.swift (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-SwiftPerFileCompile App.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Host (in target 'Host' from project 'Check')
+
+SwiftCompile normal arm64 (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Host (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/Host-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/Host.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver Tests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-9SDR0RTXSDCSPK4ZXQAPIM8DL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-8TS7NU8CA58SXU1IRXSBNA2OO.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-16Z18JTNIWGUD.swiftmodule
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-386UX0O4LYULH.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Tests (in target 'Tests' from project 'Check')
+
+SwiftCompile normal arm64 (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    
+
+SwiftCompile normal arm64 Compiling\ Install.swift /Users/runner/work/plow-weather/plow-weather/check/ios/Tests/Install.swift (in target 'Tests' from project 'Check')
+
+SwiftCompile normal arm64 /Users/runner/work/plow-weather/plow-weather/check/ios/Tests/Install.swift (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-SwiftPerFileCompile Install.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Tests (in target 'Tests' from project 'Check')
+
+SwiftDriver\ Compilation\ Requirements Tests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources/Tests-Swift.h /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-Swift.h (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-swiftHeaderTool -arch arm64 /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-Swift.h -o /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources/Tests-Swift.h
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftdoc (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftdoc /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.abi.json (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.abi.json /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftsourceinfo (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftsourceinfo /tmp/dd/Build/Products/Debug-iphonesimulator/Tests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Install.swift (in target 'Tests' from project 'Check')
+
+SwiftDriver\ Compilation Tests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Tests -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/dd/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling App.swift (in target 'Host' from project 'Check')
+
+SwiftDriver\ Compilation Host normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Host -Onone @/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/dd/Build/Products/Debug-iphonesimulator -F /tmp/dd/Build/Products/Debug-iphonesimulator -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/dd/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/dd/ModuleCache.noindex -sdk-module-cache-path /tmp/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /tmp/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-generated-files.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-own-target-headers.hmap -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-all-target-headers.hmap -Xcc -iquote -Xcc /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-project-headers.hmap -Xcc -I/tmp/dd/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources-normal/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources/arm64 -Xcc -I/tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host-Swift.h -working-directory /Users/runner/work/plow-weather/plow-weather/check/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.LinkFileList -install_name @rpath/Host.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    construct-stub-executor-link-file-list /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Host' from project 'Check')
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host normal (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/dd/Build/Products/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host-ExecutorLinkFileList-normal-arm64.txt /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib -o /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host
+
+ExtractAppIntentsMetadata (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.MxZ9WL/Metal.xctoolchain --module-name Host --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 17.0 --bundle-identifier check.host --output /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --target-triple arm64-apple-ios17.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Objects-normal/arm64/Host.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-29 18:14:43.412 appintentsmetadataprocessor[7220:28063] Starting appintentsmetadataprocessor export
+2026-12-29 18:14:43.437 appintentsmetadataprocessor[7220:28063] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Host.debug.dylib --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.MxZ9WL/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+AppIntentsSSUTraining (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/ssu --bundle-id check.host --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Host.build/Host.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app/Info.plist --archive-ssu-assets
+2026-12-29 18:14:43.687 appintentsnltrainingprocessor[7223:28083] Parsing options for appintentsnltrainingprocessor
+2026-12-29 18:14:43.689 appintentsnltrainingprocessor[7223:28083] Starting AppIntents SSU YAML Generation
+2026-12-29 18:14:43.696 appintentsnltrainingprocessor[7223:28083] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+Validate /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-validationUtility /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app (in target 'Host' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/Host.app
+
+ProcessInfoPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Info.plist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/empty-Tests.plist (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-infoPlistUtility /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/empty-Tests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/ProductTypeInfoPlistAdditions.plist -o /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Info.plist
+
+Ld /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Tests normal (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/dd/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/dd/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk/Developer/Library/Frameworks -filelist /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Tests
+
+CopySwiftLibs /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Tests --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Frameworks --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/PlugIns --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/SystemExtensions --scan-folder /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.MxZ9WL/Metal.xctoolchain --toolchain /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.MxZ9WL/Metal.xctoolchain --module-name Tests --sdk-root /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk --xcode-version 27A9275 --platform-family iOS --deployment-target 17.0 --bundle-identifier check.tests --output /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Tests --dependency-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests_dependency_info.dat --stringsdata-file /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftFileList --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyMetadataFileList --static-metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Objects-normal/arm64/Tests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-29 18:14:45.538 appintentsmetadataprocessor[7230:28139] Starting appintentsmetadataprocessor export
+2026-12-29 18:14:45.542 appintentsmetadataprocessor[7230:28139] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+AppIntentsSSUTraining (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Info.plist --temp-dir-path /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/ssu --bundle-id check.tests --product-path /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest --extracted-metadata-path /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Metadata.appintents --metadata-file-list /tmp/dd/Build/Intermediates.noindex/Check.build/Debug-iphonesimulator/Tests.build/Tests.DependencyMetadataFileList --source-file /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Info.plist --archive-ssu-assets
+2026-12-29 18:14:45.644 appintentsnltrainingprocessor[7231:28141] Parsing options for appintentsnltrainingprocessor
+2026-12-29 18:14:45.645 appintentsnltrainingprocessor[7231:28141] Starting AppIntents SSU YAML Generation
+2026-12-29 18:14:45.646 appintentsnltrainingprocessor[7231:28141] No AppShortcuts found - Skipping.
+
+MkDir /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /bin/mkdir -p /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app
+
+CopyPlistFile /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/Info.plist /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME Tests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER check.tests.xctrunner --macro-expansion TESTPRODUCTNAME Tests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER check.tests --copy-value UIDeviceFamily /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest/Info.plist --outdir /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app -- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/Tests-Runner (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/Tests-Runner -extract arm64
+
+Copy /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PkgInfo /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app
+
+RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    builtin-RegisterExecutionPolicyException /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest
+
+Touch /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest (in target 'Tests' from project 'Check')
+    cd /Users/runner/work/plow-weather/plow-weather/check/ios
+    /usr/bin/touch -c /tmp/dd/Build/Products/Debug-iphonesimulator/Tests-Runner.app/PlugIns/Tests.xctest
+
+PruneExplicitPrecompiledModules /tmp/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /tmp/dd/SDKExplicitPrecompiledModules
+
+2026-12-29 18:14:50.634 xcodebuild[2213:11981] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 18:15:44.041502+0000 Tests-Runner[7788:29807] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-29 18:16:06.671.
+Test Suite 'Tests.xctest' started at 2026-12-29 18:16:06.686.
+Test Suite 'Install' started at 2026-12-29 18:16:06.687.
+Test Case '-[Tests.Install testInstall]' started.
+    t =     0.01s Start Test at 2026-12-29 18:16:06.696
+    t =     1.47s Set Up
+    t =     1.48s Open com.apple.mobilesafari
+    t =     1.49s     Launch com.apple.mobilesafari
+objc[7788]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.exgE0I/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107738310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.exgE0I/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10776c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =    30.21s         Setting up automation session
+    t =    30.35s         Wait for com.apple.mobilesafari to idle
+    t =    36.38s Open com.apple.mobilesafari
+    t =    36.38s     Activate com.apple.mobilesafari
+    t =    36.45s         Wait for com.apple.mobilesafari to idle
+    t =    38.49s Open com.apple.mobilesafari with URL http://localhost:8030/plow-weather/plain.html
+    t =    38.49s     Launch com.apple.mobilesafari
+    t =    38.58s         Setting up automation session
+    t =    38.58s         Wait for com.apple.mobilesafari to idle
+    t =    50.28s Waiting 5.0s for Any (First Match) to exist
+    t =    51.29s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    51.29s         Checking existence of `Any (First Match)`
+    t =    51.56s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Page Menu" OR identifier == "Page Menu"'
+    t =    51.78s Find the Any (Element at index 0)
+    t =    51.90s Find the "MoreMenuButton" Button
+    t =    52.11s Tap "MoreMenuButton" Button
+    t =    52.11s     Wait for com.apple.mobilesafari to idle
+    t =    52.13s     Find the "MoreMenuButton" Button
+    t =    52.22s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =    52.36s     Synthesize event
+    t =    53.03s     Wait for com.apple.mobilesafari to idle
+STEP tapped Page Menu
+    t =    57.04s Waiting 5.0s for Any (First Match) to exist
+    t =    58.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    58.05s         Checking existence of `Any (First Match)`
+    t =    58.15s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Share" OR identifier == "Share"'
+    t =    58.34s Find the Any (Element at index 0)
+    t =    58.44s Find the "ShareButton" Button
+    t =    58.54s Tap "ShareButton" Button
+    t =    58.54s     Wait for com.apple.mobilesafari to idle
+    t =    58.54s     Find the "ShareButton" Button
+    t =    58.61s     Check for interrupting elements affecting "ShareButton" Button
+    t =    58.68s     Synthesize event
+    t =    59.01s     Wait for com.apple.mobilesafari to idle
+STEP tapped Share
+    t =    65.05s Checking existence of `Any (First Match)`
+    t =    65.17s Waiting 5.0s for Any (First Match) to exist
+    t =    66.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.20s         Checking existence of `Any (First Match)`
+    t =    66.34s         Capturing element debug description
+    t =    67.23s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    67.23s         Checking existence of `Any (First Match)`
+    t =    67.81s Get all elements bound by index for: Elements matching predicate 'label ==[c] "View More" OR identifier == "View More"'
+    t =    67.97s Find the Any (Element at index 0)
+    t =    68.20s Find the "actionGroupCell" Cell
+    t =    68.42s Tap "actionGroupCell" Cell
+    t =    68.42s     Wait for com.apple.mobilesafari to idle
+    t =    68.42s     Find the "actionGroupCell" Cell
+    t =    68.55s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    68.80s     Synthesize event
+    t =    69.15s     Wait for com.apple.mobilesafari to idle
+STEP tapped View More
+    t =    71.18s Find the Any (First Match)
+    t =    71.43s Waiting 5.0s for Any (First Match) to exist
+    t =    72.48s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    72.49s         Checking existence of `Any (First Match)`
+    t =    72.70s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Add to Home Screen" OR identifier == "Add to Home Screen"'
+    t =    72.85s Find the Any (Element at index 0)
+    t =    73.04s Find the "actionGroupCell" Cell
+    t =    73.23s Tap "actionGroupCell" Cell
+    t =    73.23s     Wait for com.apple.mobilesafari to idle
+    t =    73.24s     Find the "actionGroupCell" Cell
+    t =    73.43s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =    73.61s     Synthesize event
+    t =    74.13s     Wait for com.apple.mobilesafari to idle
+STEP tapped Add to Home Screen
+    t =    80.83s Waiting 5.0s for Any (First Match) to exist
+    t =    81.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    81.90s         Checking existence of `Any (First Match)`
+    t =    82.04s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Add" OR identifier == "Add"'
+    t =    82.39s Find the Any (Element at index 0)
+    t =    84.75s Find the "AddToHomeScreenAddButton" Button
+    t =    85.14s Tap "AddToHomeScreenAddButton" Button
+    t =    85.14s     Wait for com.apple.mobilesafari to idle
+    t =    85.17s     Find the "AddToHomeScreenAddButton" Button
+    t =    85.32s     Check for interrupting elements affecting "AddToHomeScreenAddButton" Button
+    t =    85.48s     Synthesize event
+    t =    85.86s     Wait for com.apple.mobilesafari to idle
+STEP tapped Add
+    t =    89.89s Pressing Home button
+    t =    92.40s Waiting 5.0s for Any (First Match) to exist
+    t =    93.41s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.42s         Checking existence of `Any (First Match)`
+    t =    93.75s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Plain" OR identifier == "Plain"'
+    t =    93.97s Find the Any (Element at index 0)
+    t =    94.11s Find the Any (First Match)
+    t =    94.18s Tap "Plain" Icon[0.50, 0.50]
+    t =    94.18s     Wait for com.apple.springboard to idle
+    t =    94.19s     Find the "Plain" Icon
+    t =    94.26s     Check for interrupting elements affecting "Plain" Icon
+    t =    94.35s     Synthesize event
+    t =    94.36s         Find the "Plain" Icon
+    t =    94.43s         Find the "Plain" Icon
+    t =    94.49s         Find the "Plain" Icon
+    t =    94.86s     Wait for com.apple.springboard to idle
+STEP tapped Plain
+    t =    95.18s Checking existence of `StaticText (First Match)`
+    t =    96.19s Checking existence of `StaticText (First Match)` (retry 1)
+    t =    97.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =    98.49s Checking existence of `StaticText (First Match)`
+    t =    99.50s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   100.51s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   101.83s Checking existence of `StaticText (First Match)`
+    t =   102.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   103.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   105.14s Checking existence of `StaticText (First Match)`
+    t =   106.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   107.14s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   108.47s Checking existence of `StaticText (First Match)`
+    t =   109.48s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   110.49s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   111.81s Checking existence of `StaticText (First Match)`
+    t =   112.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   113.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   114.84s Checking existence of `StaticText (First Match)`
+    t =   115.86s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   116.87s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   117.88s Checking existence of `StaticText (First Match)`
+    t =   118.89s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   119.89s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   120.91s Checking existence of `StaticText (First Match)`
+    t =   121.91s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   122.92s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   123.92s Checking existence of `StaticText (First Match)`
+    t =   124.93s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   125.94s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   127.37s Checking existence of `StaticText (First Match)`
+    t =   128.39s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   129.39s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   130.41s Checking existence of `StaticText (First Match)`
+    t =   131.42s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   132.44s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   133.45s Checking existence of `StaticText (First Match)`
+    t =   134.45s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   135.46s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   136.47s Checking existence of `StaticText (First Match)`
+    t =   137.47s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   138.47s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   139.48s Checking existence of `StaticText (First Match)`
+    t =   140.49s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   141.49s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   143.13s Checking existence of `StaticText (First Match)`
+    t =   144.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   145.16s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   146.17s Checking existence of `StaticText (First Match)`
+    t =   147.18s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   148.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   149.21s Checking existence of `StaticText (First Match)`
+    t =   150.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   151.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   152.24s Checking existence of `StaticText (First Match)`
+    t =   153.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   154.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   155.26s Checking existence of `StaticText (First Match)`
+    t =   156.27s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   157.28s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   158.72s Checking existence of `StaticText (First Match)`
+    t =   159.73s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   160.74s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   161.74s Checking existence of `StaticText (First Match)`
+    t =   162.75s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   163.76s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   164.77s Checking existence of `StaticText (First Match)`
+    t =   165.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   166.79s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   167.80s Checking existence of `StaticText (First Match)`
+    t =   168.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   169.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   170.84s Checking existence of `StaticText (First Match)`
+    t =   171.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   172.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   174.28s Checking existence of `StaticText (First Match)`
+    t =   175.29s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   176.30s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   177.30s Checking existence of `StaticText (First Match)`
+    t =   178.32s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   179.33s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   180.34s Checking existence of `StaticText (First Match)`
+    t =   181.35s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   182.37s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   183.38s Checking existence of `StaticText (First Match)`
+    t =   184.39s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   185.40s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   186.41s Checking existence of `StaticText (First Match)`
+    t =   187.42s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   188.42s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   189.87s Checking existence of `StaticText (First Match)`
+    t =   190.88s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   191.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   192.89s Checking existence of `StaticText (First Match)`
+    t =   193.91s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   194.92s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   195.93s Checking existence of `StaticText (First Match)`
+    t =   196.94s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   197.95s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   198.96s Checking existence of `StaticText (First Match)`
+    t =   199.97s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   200.97s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   201.98s Checking existence of `StaticText (First Match)`
+    t =   202.98s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   204.00s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   205.40s Checking existence of `StaticText (First Match)`
+    t =   206.40s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   207.41s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   208.42s Checking existence of `StaticText (First Match)`
+    t =   209.43s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   210.44s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   211.45s Checking existence of `StaticText (First Match)`
+    t =   212.46s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   213.47s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   214.48s Checking existence of `StaticText (First Match)`
+    t =   215.49s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   216.50s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   217.52s Checking existence of `StaticText (First Match)`
+    t =   218.53s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   219.54s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   220.92s Checking existence of `StaticText (First Match)`
+    t =   221.94s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   222.95s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   223.97s Checking existence of `StaticText (First Match)`
+    t =   224.99s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   226.01s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   227.03s Checking existence of `StaticText (First Match)`
+    t =   228.04s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   229.05s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   230.06s Checking existence of `StaticText (First Match)`
+    t =   231.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   232.09s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   233.10s Checking existence of `StaticText (First Match)`
+    t =   234.11s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   235.12s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   236.53s Checking existence of `StaticText (First Match)`
+    t =   237.54s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   238.55s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   239.56s Checking existence of `StaticText (First Match)`
+    t =   240.56s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   241.57s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   242.58s Checking existence of `StaticText (First Match)`
+    t =   243.59s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   244.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   245.61s Checking existence of `StaticText (First Match)`
+    t =   246.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   247.63s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   248.63s Checking existence of `StaticText (First Match)`
+    t =   249.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   250.65s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   252.04s Checking existence of `StaticText (First Match)`
+    t =   253.05s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   254.06s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   255.06s Checking existence of `StaticText (First Match)`
+    t =   256.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   257.09s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   258.09s Checking existence of `StaticText (First Match)`
+    t =   259.10s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   260.12s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   261.12s Checking existence of `StaticText (First Match)`
+    t =   262.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   263.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   264.15s Checking existence of `StaticText (First Match)`
+    t =   265.16s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   266.17s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   267.52s Checking existence of `StaticText (First Match)`
+    t =   268.53s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   269.54s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   270.54s Checking existence of `StaticText (First Match)`
+    t =   271.55s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   272.57s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   273.57s Checking existence of `StaticText (First Match)`
+    t =   274.58s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   275.59s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   276.60s Checking existence of `StaticText (First Match)`
+    t =   277.60s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   278.61s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   279.62s Checking existence of `StaticText (First Match)`
+    t =   280.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   281.65s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   283.19s Checking existence of `StaticText (First Match)`
+    t =   284.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   285.22s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   286.22s Checking existence of `StaticText (First Match)`
+    t =   287.23s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   288.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   289.25s Checking existence of `StaticText (First Match)`
+    t =   290.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   291.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   292.27s Checking existence of `StaticText (First Match)`
+    t =   293.28s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   294.29s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   295.29s Checking existence of `StaticText (First Match)`
+    t =   296.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   297.32s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   298.78s Checking existence of `StaticText (First Match)`
+    t =   299.80s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   300.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   301.81s Checking existence of `StaticText (First Match)`
+    t =   302.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   303.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   304.84s Checking existence of `StaticText (First Match)`
+    t =   305.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   306.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   307.86s Checking existence of `StaticText (First Match)`
+    t =   308.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   309.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   310.89s Checking existence of `StaticText (First Match)`
+    t =   311.90s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   312.90s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   314.30s Checking existence of `StaticText (First Match)`
+    t =   315.31s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   316.32s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   317.33s Checking existence of `StaticText (First Match)`
+    t =   318.34s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   319.35s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   320.36s Checking existence of `StaticText (First Match)`
+    t =   321.37s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   322.38s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   323.38s Checking existence of `StaticText (First Match)`
+    t =   324.38s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   325.39s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   326.40s Checking existence of `StaticText (First Match)`
+    t =   327.41s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   328.42s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   329.82s Checking existence of `StaticText (First Match)`
+    t =   330.83s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   331.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   332.87s Checking existence of `StaticText (First Match)`
+    t =   333.88s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   334.89s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   335.90s Checking existence of `StaticText (First Match)`
+    t =   336.90s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   337.91s Checking existence of `StaticText (First Match)` (retry 2)
+STEP plain-first still empty after 240 s
+    t =   342.30s Terminate com.apple.webapp:0
+    t =   342.31s Pressing Home button
+    t =   345.18s Waiting 5.0s for Any (First Match) to exist
+    t =   346.22s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   346.26s         Checking existence of `Any (First Match)`
+    t =   346.66s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Plain" OR identifier == "Plain"'
+    t =   347.15s Find the Any (Element at index 0)
+    t =   347.31s Find the Any (First Match)
+    t =   347.39s Tap "Plain" Icon[0.50, 0.50]
+    t =   347.39s     Wait for com.apple.springboard to idle
+    t =   347.40s     Find the "Plain" Icon
+    t =   347.47s     Check for interrupting elements affecting "Plain" Icon
+    t =   347.60s     Synthesize event
+    t =   347.60s         Find the "Plain" Icon
+    t =   347.64s         Find the "Plain" Icon
+    t =   347.70s         Find the "Plain" Icon
+    t =   348.04s     Wait for com.apple.springboard to idle
+STEP tapped Plain
+    t =   348.36s Checking existence of `StaticText (First Match)`
+    t =   349.37s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   350.38s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   351.76s Checking existence of `StaticText (First Match)`
+    t =   352.77s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   353.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   355.12s Checking existence of `StaticText (First Match)`
+    t =   356.13s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   357.14s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   358.42s Checking existence of `StaticText (First Match)`
+    t =   359.42s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   360.44s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   361.75s Checking existence of `StaticText (First Match)`
+    t =   362.75s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   363.76s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   365.06s Checking existence of `StaticText (First Match)`
+    t =   366.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   367.08s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   368.09s Checking existence of `StaticText (First Match)`
+    t =   369.10s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   370.10s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   371.11s Checking existence of `StaticText (First Match)`
+    t =   372.12s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   373.13s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   374.14s Checking existence of `StaticText (First Match)`
+    t =   375.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   376.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   377.15s Checking existence of `StaticText (First Match)`
+    t =   378.16s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   379.17s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   380.52s Checking existence of `StaticText (First Match)`
+    t =   381.53s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   382.54s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   383.55s Checking existence of `StaticText (First Match)`
+    t =   384.56s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   385.56s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   386.58s Checking existence of `StaticText (First Match)`
+    t =   387.59s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   388.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   389.60s Checking existence of `StaticText (First Match)`
+    t =   390.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   391.62s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   392.63s Checking existence of `StaticText (First Match)`
+    t =   393.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   394.65s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   396.01s Checking existence of `StaticText (First Match)`
+    t =   397.02s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   398.03s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   399.04s Checking existence of `StaticText (First Match)`
+    t =   400.05s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   401.06s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   402.07s Checking existence of `StaticText (First Match)`
+    t =   403.08s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   404.11s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   405.12s Checking existence of `StaticText (First Match)`
+    t =   406.13s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   407.14s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   408.15s Checking existence of `StaticText (First Match)`
+    t =   409.15s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   410.16s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   411.59s Checking existence of `StaticText (First Match)`
+    t =   412.60s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   413.61s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   414.62s Checking existence of `StaticText (First Match)`
+    t =   415.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   416.65s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   417.65s Checking existence of `StaticText (First Match)`
+    t =   418.66s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   419.67s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   420.68s Checking existence of `StaticText (First Match)`
+    t =   421.69s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   422.70s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   423.71s Checking existence of `StaticText (First Match)`
+    t =   424.72s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   425.72s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   427.06s Checking existence of `StaticText (First Match)`
+    t =   428.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   429.08s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   430.09s Checking existence of `StaticText (First Match)`
+    t =   431.10s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   432.11s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   433.12s Checking existence of `StaticText (First Match)`
+    t =   434.12s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   435.13s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   436.13s Checking existence of `StaticText (First Match)`
+    t =   437.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   438.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   439.16s Checking existence of `StaticText (First Match)`
+    t =   440.17s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   441.18s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   442.62s Checking existence of `StaticText (First Match)`
+    t =   443.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   444.63s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   445.64s Checking existence of `StaticText (First Match)`
+    t =   446.65s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   447.66s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   448.67s Checking existence of `StaticText (First Match)`
+    t =   449.67s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   450.68s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   451.69s Checking existence of `StaticText (First Match)`
+    t =   452.70s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   453.71s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   454.71s Checking existence of `StaticText (First Match)`
+    t =   455.72s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   456.73s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   458.10s Checking existence of `StaticText (First Match)`
+    t =   459.11s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   460.12s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   461.12s Checking existence of `StaticText (First Match)`
+    t =   462.13s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   463.14s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   464.14s Checking existence of `StaticText (First Match)`
+    t =   465.15s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   466.16s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   467.16s Checking existence of `StaticText (First Match)`
+    t =   468.17s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   469.18s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   470.19s Checking existence of `StaticText (First Match)`
+    t =   471.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   472.21s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   473.71s Checking existence of `StaticText (First Match)`
+    t =   474.72s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   475.73s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   476.75s Checking existence of `StaticText (First Match)`
+    t =   477.76s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   478.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   479.78s Checking existence of `StaticText (First Match)`
+    t =   480.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   481.79s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   482.80s Checking existence of `StaticText (First Match)`
+    t =   483.81s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   484.82s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   485.82s Checking existence of `StaticText (First Match)`
+    t =   486.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   487.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   489.20s Checking existence of `StaticText (First Match)`
+    t =   490.21s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   491.22s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   492.23s Checking existence of `StaticText (First Match)`
+    t =   493.24s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   494.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   495.25s Checking existence of `StaticText (First Match)`
+    t =   496.26s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   497.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   498.27s Checking existence of `StaticText (First Match)`
+    t =   499.28s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   500.29s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   501.31s Checking existence of `StaticText (First Match)`
+    t =   502.32s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   503.32s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   504.75s Checking existence of `StaticText (First Match)`
+    t =   505.76s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   506.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   507.78s Checking existence of `StaticText (First Match)`
+    t =   508.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   509.82s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   510.83s Checking existence of `StaticText (First Match)`
+    t =   511.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   512.84s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   513.86s Checking existence of `StaticText (First Match)`
+    t =   514.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   515.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   516.88s Checking existence of `StaticText (First Match)`
+    t =   517.89s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   518.90s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   520.24s Checking existence of `StaticText (First Match)`
+    t =   521.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   522.25s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   523.27s Checking existence of `StaticText (First Match)`
+    t =   524.27s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   525.29s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   526.29s Checking existence of `StaticText (First Match)`
+    t =   527.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   528.32s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   529.33s Checking existence of `StaticText (First Match)`
+    t =   530.34s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   531.35s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   532.35s Checking existence of `StaticText (First Match)`
+    t =   533.37s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   534.39s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   535.73s Checking existence of `StaticText (First Match)`
+    t =   536.74s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   537.74s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   538.78s Checking existence of `StaticText (First Match)`
+    t =   539.80s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   540.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   541.81s Checking existence of `StaticText (First Match)`
+    t =   542.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   543.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   544.84s Checking existence of `StaticText (First Match)`
+    t =   545.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   546.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   547.86s Checking existence of `StaticText (First Match)`
+    t =   548.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   549.89s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   551.29s Checking existence of `StaticText (First Match)`
+    t =   552.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   553.30s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   554.31s Checking existence of `StaticText (First Match)`
+    t =   555.32s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   556.33s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   557.34s Checking existence of `StaticText (First Match)`
+    t =   558.35s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   559.36s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   560.36s Checking existence of `StaticText (First Match)`
+    t =   561.37s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   562.38s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   563.39s Checking existence of `StaticText (First Match)`
+    t =   564.40s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   565.40s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   566.74s Checking existence of `StaticText (First Match)`
+    t =   567.74s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   568.75s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   569.75s Checking existence of `StaticText (First Match)`
+    t =   570.76s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   571.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   572.78s Checking existence of `StaticText (First Match)`
+    t =   573.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   574.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   575.81s Checking existence of `StaticText (First Match)`
+    t =   576.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   577.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   578.84s Checking existence of `StaticText (First Match)`
+    t =   579.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   580.87s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   582.18s Checking existence of `StaticText (First Match)`
+    t =   583.19s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   584.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   585.19s Checking existence of `StaticText (First Match)`
+    t =   586.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   587.21s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   588.22s Checking existence of `StaticText (First Match)`
+    t =   589.23s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   590.24s Checking existence of `StaticText (First Match)` (retry 2)
+STEP plain-second still empty after 240 s
+    t =   594.51s Terminate com.apple.webapp:0
+    t =   594.51s Open com.apple.mobilesafari
+    t =   594.51s     Launch com.apple.mobilesafari
+    t =   595.16s         Setting up automation session
+    t =   599.20s         Wait for com.apple.mobilesafari to idle
+    t =   606.44s Open com.apple.mobilesafari with URL http://localhost:8030/plow-weather/get/#plow=3&salt=5
+    t =   606.47s     Launch com.apple.mobilesafari
+    t =   606.64s         Setting up automation session
+    t =   606.66s         Wait for com.apple.mobilesafari to idle
+    t =   618.83s Waiting 5.0s for Any (First Match) to exist
+    t =   619.90s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   619.90s         Checking existence of `Any (First Match)`
+    t =   620.03s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Page Menu" OR identifier == "Page Menu"'
+    t =   620.15s Find the Any (Element at index 0)
+    t =   620.25s Find the "MoreMenuButton" Button
+    t =   620.33s Tap "MoreMenuButton" Button
+    t =   620.33s     Wait for com.apple.mobilesafari to idle
+    t =   620.33s     Find the "MoreMenuButton" Button
+    t =   620.39s     Check for interrupting elements affecting "MoreMenuButton" Button
+    t =   620.47s     Synthesize event
+    t =   620.82s     Wait for com.apple.mobilesafari to idle
+STEP tapped Page Menu
+    t =   624.66s Waiting 5.0s for Any (First Match) to exist
+    t =   625.69s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   625.69s         Checking existence of `Any (First Match)`
+    t =   625.74s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Share" OR identifier == "Share"'
+    t =   625.84s Find the Any (Element at index 0)
+    t =   625.93s Find the "ShareButton" Button
+    t =   626.01s Tap "ShareButton" Button
+    t =   626.01s     Wait for com.apple.mobilesafari to idle
+    t =   626.01s     Find the "ShareButton" Button
+    t =   626.09s     Check for interrupting elements affecting "ShareButton" Button
+    t =   626.14s     Synthesize event
+    t =   626.45s     Wait for com.apple.mobilesafari to idle
+STEP tapped Share
+    t =   632.69s Checking existence of `Any (First Match)`
+    t =   632.87s Waiting 5.0s for Any (First Match) to exist
+    t =   633.92s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   633.92s         Checking existence of `Any (First Match)`
+    t =   634.09s Get all elements bound by index for: Elements matching predicate 'label ==[c] "View More" OR identifier == "View More"'
+    t =   634.23s Find the Any (Element at index 0)
+    t =   634.34s Find the "actionGroupCell" Cell
+    t =   634.44s Tap "actionGroupCell" Cell
+    t =   634.44s     Wait for com.apple.mobilesafari to idle
+    t =   634.45s     Find the "actionGroupCell" Cell
+    t =   634.59s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   634.69s     Synthesize event
+    t =   635.04s     Wait for com.apple.mobilesafari to idle
+STEP tapped View More
+    t =   637.06s Find the Any (First Match)
+    t =   637.30s Waiting 5.0s for Any (First Match) to exist
+    t =   638.35s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   638.35s         Checking existence of `Any (First Match)`
+    t =   638.65s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Add to Home Screen" OR identifier == "Add to Home Screen"'
+    t =   638.85s Find the Any (Element at index 0)
+    t =   639.06s Find the "actionGroupCell" Cell
+    t =   639.32s Tap "actionGroupCell" Cell
+    t =   639.32s     Wait for com.apple.mobilesafari to idle
+    t =   639.33s     Find the "actionGroupCell" Cell
+    t =   639.55s     Check for interrupting elements affecting "actionGroupCell" Cell
+    t =   639.74s     Synthesize event
+    t =   640.10s     Wait for com.apple.mobilesafari to idle
+STEP tapped Add to Home Screen
+    t =   646.74s Waiting 5.0s for Any (First Match) to exist
+    t =   647.79s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   647.79s         Checking existence of `Any (First Match)`
+    t =   648.09s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Add" OR identifier == "Add"'
+    t =   648.27s Find the Any (Element at index 0)
+    t =   648.48s Find the "AddToHomeScreenAddButton" Button
+    t =   648.68s Tap "AddToHomeScreenAddButton" Button
+    t =   648.68s     Wait for com.apple.mobilesafari to idle
+    t =   648.69s     Find the "AddToHomeScreenAddButton" Button
+    t =   648.89s     Check for interrupting elements affecting "AddToHomeScreenAddButton" Button
+    t =   649.07s     Synthesize event
+    t =   649.39s     Wait for com.apple.mobilesafari to idle
+STEP tapped Add
+    t =   653.41s Pressing Home button
+    t =   656.01s Waiting 5.0s for Any (First Match) to exist
+    t =   657.02s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   657.02s         Checking existence of `Any (First Match)`
+    t =   657.15s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Plow Weather" OR identifier == "Plow Weather"'
+    t =   657.33s Find the Any (Element at index 0)
+    t =   657.48s Find the Any (First Match)
+    t =   657.60s Tap "Plow Weather" Icon[0.50, 0.50]
+    t =   657.60s     Wait for com.apple.springboard to idle
+    t =   657.62s     Find the "Plow Weather" Icon
+    t =   657.73s     Check for interrupting elements affecting "Plow Weather" Icon
+    t =   657.86s     Synthesize event
+    t =   657.87s         Find the "Plow Weather" Icon
+    t =   657.98s         Find the "Plow Weather" Icon
+    t =   658.12s         Find the "Plow Weather" Icon
+    t =   658.53s     Wait for com.apple.springboard to idle
+STEP tapped Plow Weather
+    t =   658.88s Checking existence of `StaticText (First Match)`
+    t =   659.88s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   660.90s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   662.24s Checking existence of `StaticText (First Match)`
+    t =   663.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   664.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   665.50s Checking existence of `StaticText (First Match)`
+    t =   666.51s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   667.52s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   668.77s Checking existence of `StaticText (First Match)`
+    t =   669.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   670.79s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   672.05s Checking existence of `StaticText (First Match)`
+    t =   673.05s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   674.06s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   675.32s Checking existence of `StaticText (First Match)`
+    t =   676.34s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   677.34s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   678.36s Checking existence of `StaticText (First Match)`
+    t =   679.36s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   680.37s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   681.38s Checking existence of `StaticText (First Match)`
+    t =   682.39s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   683.40s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   684.41s Checking existence of `StaticText (First Match)`
+    t =   685.42s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   686.43s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   687.44s Checking existence of `StaticText (First Match)`
+    t =   688.44s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   689.45s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   690.76s Checking existence of `StaticText (First Match)`
+    t =   691.77s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   692.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   693.79s Checking existence of `StaticText (First Match)`
+    t =   694.80s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   695.81s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   696.81s Checking existence of `StaticText (First Match)`
+    t =   697.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   698.82s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   699.83s Checking existence of `StaticText (First Match)`
+    t =   700.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   701.84s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   702.84s Checking existence of `StaticText (First Match)`
+    t =   703.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   704.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   706.18s Checking existence of `StaticText (First Match)`
+    t =   707.19s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   708.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   709.20s Checking existence of `StaticText (First Match)`
+    t =   710.21s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   711.22s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   712.23s Checking existence of `StaticText (First Match)`
+    t =   713.24s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   714.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   715.25s Checking existence of `StaticText (First Match)`
+    t =   716.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   717.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   718.26s Checking existence of `StaticText (First Match)`
+    t =   719.27s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   720.28s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   721.55s Checking existence of `StaticText (First Match)`
+    t =   722.56s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   723.57s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   724.58s Checking existence of `StaticText (First Match)`
+    t =   725.59s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   726.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   727.61s Checking existence of `StaticText (First Match)`
+    t =   728.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   729.63s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   730.64s Checking existence of `StaticText (First Match)`
+    t =   731.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   732.64s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   733.66s Checking existence of `StaticText (First Match)`
+    t =   734.66s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   735.67s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   736.98s Checking existence of `StaticText (First Match)`
+    t =   737.99s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   739.00s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   740.01s Checking existence of `StaticText (First Match)`
+    t =   741.02s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   742.03s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   743.04s Checking existence of `StaticText (First Match)`
+    t =   744.05s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   745.06s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   746.07s Checking existence of `StaticText (First Match)`
+    t =   747.08s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   748.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   749.16s Checking existence of `StaticText (First Match)`
+    t =   750.17s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   751.18s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   752.56s Checking existence of `StaticText (First Match)`
+    t =   753.57s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   754.58s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   755.59s Checking existence of `StaticText (First Match)`
+    t =   756.60s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   757.69s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   758.70s Checking existence of `StaticText (First Match)`
+    t =   759.71s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   760.72s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   761.72s Checking existence of `StaticText (First Match)`
+    t =   762.73s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   763.74s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   764.74s Checking existence of `StaticText (First Match)`
+    t =   765.75s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   766.76s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   768.12s Checking existence of `StaticText (First Match)`
+    t =   769.13s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   770.14s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   771.15s Checking existence of `StaticText (First Match)`
+    t =   772.15s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   773.16s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   774.17s Checking existence of `StaticText (First Match)`
+    t =   775.18s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   776.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   777.20s Checking existence of `StaticText (First Match)`
+    t =   778.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   779.21s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   780.22s Checking existence of `StaticText (First Match)`
+    t =   781.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   782.23s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   783.65s Checking existence of `StaticText (First Match)`
+    t =   784.66s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   785.67s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   786.68s Checking existence of `StaticText (First Match)`
+    t =   787.69s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   788.71s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   789.71s Checking existence of `StaticText (First Match)`
+    t =   790.72s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   791.73s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   792.73s Checking existence of `StaticText (First Match)`
+    t =   793.74s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   794.75s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   795.75s Checking existence of `StaticText (First Match)`
+    t =   796.77s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   797.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   799.19s Checking existence of `StaticText (First Match)`
+    t =   800.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   801.20s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   802.21s Checking existence of `StaticText (First Match)`
+    t =   803.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   804.23s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   805.25s Checking existence of `StaticText (First Match)`
+    t =   806.26s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   807.27s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   808.28s Checking existence of `StaticText (First Match)`
+    t =   809.28s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   810.29s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   811.30s Checking existence of `StaticText (First Match)`
+    t =   812.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   813.31s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   814.76s Checking existence of `StaticText (First Match)`
+    t =   815.77s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   816.79s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   817.79s Checking existence of `StaticText (First Match)`
+    t =   818.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   819.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   820.82s Checking existence of `StaticText (First Match)`
+    t =   821.83s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   822.84s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   823.85s Checking existence of `StaticText (First Match)`
+    t =   824.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   825.86s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   826.86s Checking existence of `StaticText (First Match)`
+    t =   827.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   828.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   830.22s Checking existence of `StaticText (First Match)`
+    t =   831.24s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   832.25s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   833.26s Checking existence of `StaticText (First Match)`
+    t =   834.27s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   835.28s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   836.29s Checking existence of `StaticText (First Match)`
+    t =   837.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   838.31s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   839.32s Checking existence of `StaticText (First Match)`
+    t =   840.32s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   841.34s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   842.35s Checking existence of `StaticText (First Match)`
+    t =   843.35s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   844.35s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   845.79s Checking existence of `StaticText (First Match)`
+    t =   846.80s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   847.81s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   848.81s Checking existence of `StaticText (First Match)`
+    t =   849.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   850.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   851.85s Checking existence of `StaticText (First Match)`
+    t =   852.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   853.87s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   854.87s Checking existence of `StaticText (First Match)`
+    t =   855.89s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   856.90s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   857.90s Checking existence of `StaticText (First Match)`
+    t =   858.92s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   859.92s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   861.17s Checking existence of `StaticText (First Match)`
+    t =   862.19s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   863.20s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   864.21s Checking existence of `StaticText (First Match)`
+    t =   865.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   866.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   867.25s Checking existence of `StaticText (First Match)`
+    t =   868.26s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   869.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   870.27s Checking existence of `StaticText (First Match)`
+    t =   871.27s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   872.28s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   873.29s Checking existence of `StaticText (First Match)`
+    t =   874.29s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   875.30s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   876.56s Checking existence of `StaticText (First Match)`
+    t =   877.57s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   878.58s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   879.59s Checking existence of `StaticText (First Match)`
+    t =   880.59s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   881.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   882.61s Checking existence of `StaticText (First Match)`
+    t =   883.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   884.62s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   885.62s Checking existence of `StaticText (First Match)`
+    t =   886.64s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   887.64s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   888.65s Checking existence of `StaticText (First Match)`
+    t =   889.66s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   890.67s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   892.01s Checking existence of `StaticText (First Match)`
+    t =   893.02s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   894.03s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   895.04s Checking existence of `StaticText (First Match)`
+    t =   896.04s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   897.05s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   898.06s Checking existence of `StaticText (First Match)`
+    t =   899.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   900.08s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   901.09s Checking existence of `StaticText (First Match)`
+    t =   902.10s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   903.12s Checking existence of `StaticText (First Match)` (retry 2)
+STEP plow-first still empty after 242 s
+    t =   907.42s Terminate com.apple.webapp:0
+    t =   907.43s Pressing Home button
+    t =   910.10s Waiting 5.0s for Any (First Match) to exist
+    t =   911.15s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   911.23s         Checking existence of `Any (First Match)`
+    t =   911.84s Get all elements bound by index for: Elements matching predicate 'label ==[c] "Plow Weather" OR identifier == "Plow Weather"'
+    t =   912.15s Find the Any (Element at index 0)
+    t =   912.29s Find the Any (First Match)
+    t =   912.38s Tap "Plow Weather" Icon[0.50, 0.50]
+    t =   912.38s     Wait for com.apple.springboard to idle
+    t =   912.38s     Find the "Plow Weather" Icon
+    t =   912.45s     Check for interrupting elements affecting "Plow Weather" Icon
+    t =   912.63s     Synthesize event
+    t =   912.63s         Find the "Plow Weather" Icon
+    t =   912.68s         Find the "Plow Weather" Icon
+    t =   912.74s         Find the "Plow Weather" Icon
+    t =   913.06s     Wait for com.apple.springboard to idle
+STEP tapped Plow Weather
+    t =   913.33s Checking existence of `StaticText (First Match)`
+    t =   914.34s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   915.34s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   916.58s Checking existence of `StaticText (First Match)`
+    t =   917.59s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   918.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   919.84s Checking existence of `StaticText (First Match)`
+    t =   920.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   921.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   923.13s Checking existence of `StaticText (First Match)`
+    t =   924.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   925.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   926.48s Checking existence of `StaticText (First Match)`
+    t =   927.49s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   928.49s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   929.76s Checking existence of `StaticText (First Match)`
+    t =   930.77s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   931.78s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   932.78s Checking existence of `StaticText (First Match)`
+    t =   933.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   934.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   935.80s Checking existence of `StaticText (First Match)`
+    t =   936.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   937.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   938.84s Checking existence of `StaticText (First Match)`
+    t =   939.85s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   940.86s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   941.87s Checking existence of `StaticText (First Match)`
+    t =   942.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   943.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   945.13s Checking existence of `StaticText (First Match)`
+    t =   946.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   947.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   948.17s Checking existence of `StaticText (First Match)`
+    t =   949.18s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   950.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   951.19s Checking existence of `StaticText (First Match)`
+    t =   952.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   953.21s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   954.22s Checking existence of `StaticText (First Match)`
+    t =   955.24s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   956.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   957.25s Checking existence of `StaticText (First Match)`
+    t =   958.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   959.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   960.53s Checking existence of `StaticText (First Match)`
+    t =   961.54s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   962.54s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   963.56s Checking existence of `StaticText (First Match)`
+    t =   964.56s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   965.57s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   966.58s Checking existence of `StaticText (First Match)`
+    t =   967.58s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   968.60s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   969.60s Checking existence of `StaticText (First Match)`
+    t =   970.60s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   971.61s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   972.62s Checking existence of `StaticText (First Match)`
+    t =   973.63s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   974.64s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   975.92s Checking existence of `StaticText (First Match)`
+    t =   976.92s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   977.94s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   978.95s Checking existence of `StaticText (First Match)`
+    t =   979.97s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   980.97s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   981.98s Checking existence of `StaticText (First Match)`
+    t =   982.99s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   983.99s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   985.00s Checking existence of `StaticText (First Match)`
+    t =   986.01s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   987.02s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   988.02s Checking existence of `StaticText (First Match)`
+    t =   989.03s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   990.04s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   991.30s Checking existence of `StaticText (First Match)`
+    t =   992.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   993.32s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   994.33s Checking existence of `StaticText (First Match)`
+    t =   995.34s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   996.35s Checking existence of `StaticText (First Match)` (retry 2)
+    t =   997.35s Checking existence of `StaticText (First Match)`
+    t =   998.36s Checking existence of `StaticText (First Match)` (retry 1)
+    t =   999.37s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1000.37s Checking existence of `StaticText (First Match)`
+    t =  1001.38s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1002.39s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1003.40s Checking existence of `StaticText (First Match)`
+    t =  1004.40s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1005.42s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1006.75s Checking existence of `StaticText (First Match)`
+    t =  1007.75s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1008.77s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1009.78s Checking existence of `StaticText (First Match)`
+    t =  1010.79s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1011.80s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1012.82s Checking existence of `StaticText (First Match)`
+    t =  1013.82s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1014.83s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1015.83s Checking existence of `StaticText (First Match)`
+    t =  1016.84s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1017.85s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1018.87s Checking existence of `StaticText (First Match)`
+    t =  1019.87s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1020.88s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1022.13s Checking existence of `StaticText (First Match)`
+    t =  1023.14s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1024.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1025.16s Checking existence of `StaticText (First Match)`
+    t =  1026.17s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1027.18s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1028.18s Checking existence of `StaticText (First Match)`
+    t =  1029.18s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1030.20s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1031.21s Checking existence of `StaticText (First Match)`
+    t =  1032.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1033.23s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1034.24s Checking existence of `StaticText (First Match)`
+    t =  1035.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1036.25s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1037.51s Checking existence of `StaticText (First Match)`
+    t =  1038.52s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1039.52s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1040.53s Checking existence of `StaticText (First Match)`
+    t =  1041.54s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1042.54s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1043.55s Checking existence of `StaticText (First Match)`
+    t =  1044.56s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1045.57s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1046.57s Checking existence of `StaticText (First Match)`
+    t =  1047.58s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1048.59s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1049.60s Checking existence of `StaticText (First Match)`
+    t =  1050.62s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1051.62s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1052.91s Checking existence of `StaticText (First Match)`
+    t =  1053.92s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1054.92s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1055.93s Checking existence of `StaticText (First Match)`
+    t =  1056.94s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1057.94s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1058.95s Checking existence of `StaticText (First Match)`
+    t =  1059.96s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1060.97s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1061.98s Checking existence of `StaticText (First Match)`
+    t =  1062.99s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1063.99s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1065.00s Checking existence of `StaticText (First Match)`
+    t =  1066.01s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1067.02s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1068.29s Checking existence of `StaticText (First Match)`
+    t =  1069.30s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1070.31s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1071.32s Checking existence of `StaticText (First Match)`
+    t =  1072.32s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1073.33s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1074.35s Checking existence of `StaticText (First Match)`
+    t =  1075.35s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1076.36s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1077.37s Checking existence of `StaticText (First Match)`
+    t =  1078.37s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1079.37s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1080.38s Checking existence of `StaticText (First Match)`
+    t =  1081.39s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1082.39s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1083.66s Checking existence of `StaticText (First Match)`
+    t =  1084.67s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1085.67s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1086.68s Checking existence of `StaticText (First Match)`
+    t =  1087.69s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1088.69s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1089.70s Checking existence of `StaticText (First Match)`
+    t =  1090.70s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1091.72s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1092.72s Checking existence of `StaticText (First Match)`
+    t =  1093.74s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1094.74s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1095.74s Checking existence of `StaticText (First Match)`
+    t =  1096.75s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1097.76s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1099.15s Checking existence of `StaticText (First Match)`
+    t =  1100.17s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1101.17s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1102.17s Checking existence of `StaticText (First Match)`
+    t =  1103.19s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1104.19s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1105.20s Checking existence of `StaticText (First Match)`
+    t =  1106.20s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1107.21s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1108.22s Checking existence of `StaticText (First Match)`
+    t =  1109.22s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1110.24s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1111.24s Checking existence of `StaticText (First Match)`
+    t =  1112.25s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1113.26s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1114.64s Checking existence of `StaticText (First Match)`
+    t =  1115.65s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1116.66s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1117.67s Checking existence of `StaticText (First Match)`
+    t =  1118.67s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1119.68s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1120.68s Checking existence of `StaticText (First Match)`
+    t =  1121.69s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1122.69s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1123.70s Checking existence of `StaticText (First Match)`
+    t =  1124.71s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1125.72s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1126.73s Checking existence of `StaticText (First Match)`
+    t =  1127.74s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1128.75s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1130.04s Checking existence of `StaticText (First Match)`
+    t =  1131.05s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1132.06s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1133.06s Checking existence of `StaticText (First Match)`
+    t =  1134.07s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1135.08s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1136.09s Checking existence of `StaticText (First Match)`
+    t =  1137.09s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1138.10s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1139.11s Checking existence of `StaticText (First Match)`
+    t =  1140.12s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1141.13s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1142.14s Checking existence of `StaticText (First Match)`
+    t =  1143.15s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1144.15s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1145.45s Checking existence of `StaticText (First Match)`
+    t =  1146.46s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1147.46s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1148.48s Checking existence of `StaticText (First Match)`
+    t =  1149.49s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1150.50s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1151.50s Checking existence of `StaticText (First Match)`
+    t =  1152.50s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1153.51s Checking existence of `StaticText (First Match)` (retry 2)
+    t =  1154.52s Checking existence of `StaticText (First Match)`
+    t =  1155.53s Checking existence of `StaticText (First Match)` (retry 1)
+    t =  1156.54s Checking existence of `StaticText (First Match)` (retry 2)
+STEP plow-second still empty after 241 s
+    t =  1160.86s Swipe up Application 'com.apple.webapp'
+    t =  1160.86s     Wait for com.apple.webapp to idle
+    t =  1160.87s     Find the Application 'com.apple.webapp'
+    t =  1161.89s     Retrying `Swipe up Application 'com.apple.webapp'` (attempt #2)
+    t =  1161.90s         Wait for com.apple.webapp to idle
+    t =  1161.90s         Find the Application 'com.apple.webapp'
+    t =  1162.90s     Retrying `Swipe up Application 'com.apple.webapp'` (attempt #3)
+    t =  1162.90s         Wait for com.apple.webapp to idle
+    t =  1162.90s         Find the Application 'com.apple.webapp'
+/Users/runner/work/plow-weather/plow-weather/check/ios/Tests/Install.swift:48: error: -[Tests.Install testInstall] : Failed to application com.apple.webapp is not running
+    t =  1163.41s Tear Down
+    t =  1163.71s Checking for reports corresponding to termination of 1 app(s).
+Test Case '-[Tests.Install testInstall]' failed (1183.812 seconds).
+Test Suite 'Install' failed at 2026-12-29 18:35:50.507.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1183.812 (1183.820) seconds
+Test Suite 'Tests.xctest' failed at 2026-12-29 18:35:50.513.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1183.812 (1183.827) seconds
+Test Suite 'All tests' failed at 2026-12-29 18:35:50.514.
+	 Executed 1 test, with 1 failure (0 unexpected) in 1183.812 (1183.842) seconds
+2026-12-29 18:35:51.483 xcodebuild[2213:11981] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 18:35:51.489 xcodebuild[2213:11981] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 18:35:51.510 xcodebuild[2213:11981] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-29 18:36:18.697 xcodebuild[2213:11981] [MT] IDETestOperationsObserverDebug: 1292.139 elapsed -- Testing started completed.
+2026-12-29 18:36:18.697 xcodebuild[2213:11981] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 18:36:18.697 xcodebuild[2213:11981] [MT] IDETestOperationsObserverDebug: 1292.139 sec, +1292.139 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/dd/Logs/Test/Test-Check-2026.12.29_18-09-28-+0000.xcresult
+
+Failing tests:
+	Install.testInstall()
+
+** TEST FAILED **
+
+Testing started
