@@ -34,7 +34,10 @@ jobs:
           Add-Type -AssemblyName System.Windows.Forms,System.Drawing
           function shot($n){ $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save("$pwd\pictures\$n.png") }
           New-Item -ItemType Directory pictures -Force | Out-Null
-          $s=Start-Process windows/Plow-Weather-Setup.exe -PassThru; Start-Sleep 5; $w=New-Object -ComObject WScript.Shell
+          $f=(Resolve-Path windows/Plow-Weather-Setup.exe).Path; Set-Content $f -Stream Zone.Identifier "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=https://github.com/jngor/plow-weather/releases/download/x/Plow-Weather-Setup.exe"
+          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer' SmartScreenEnabled -ErrorAction SilentlyContinue | Out-String
+          explorer.exe $f; Start-Sleep 12; shot "warning"; Get-Process smartscreen,Plow-Weather-Setup -ErrorAction SilentlyContinue | Out-String; Get-Process smartscreen,Plow-Weather-Setup -ErrorAction SilentlyContinue | Stop-Process -Force; Remove-Item $f -Stream Zone.Identifier
+          $s=Start-Process $f -PassThru; Start-Sleep 5; $w=New-Object -ComObject WScript.Shell
           foreach($i in 1..6){ shot "setup-$i"; $null=$w.AppActivate($s.Id); Start-Sleep 1; $w.SendKeys("{ENTER}"); Start-Sleep 5 }
           shot "setup-7"; Copy-Item windows/Plow-Weather-Setup.exe pictures/
       - name: Hand over the pictures

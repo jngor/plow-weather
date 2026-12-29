@@ -62,7 +62,7 @@ check("opening it twice gives one window", running("plow-weather") === 1);
 const before = running("msedge") + running("chrome") + running("firefox");
 await run("{ const a = document.querySelector('footer a'); a.href = 'https://example.com/'; a.click(); }"); await wait(5000);
 check("a link opens in the normal browser", (await run("location.href")).startsWith(PAGE) && running("msedge") + running("chrome") + running("firefox") > before);
-ps("Get-Process msedge,chrome,firefox -ErrorAction SilentlyContinue | Stop-Process -Force");
+for (const name of ["msedge", "chrome", "firefox"]) spawnSync("taskkill", ["/F", "/T", "/IM", name + ".exe"]);
 
 ps("Set-Clipboard 'nothing'"); await run("document.querySelector('#share').click()"); await wait(3000); picture("3-share");
 check("Share works", ps("Get-Clipboard -Raw").includes(PAGE), `${await run("typeof navigator.share")}, says "${await run("document.querySelector('#say').textContent")}"`);
