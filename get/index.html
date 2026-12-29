@@ -30,9 +30,9 @@
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:rgb(255 255 255/.45) var(--night)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--navy);color:#fff;font:400 18px/1.45 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ol,ul,fieldset{margin:0;padding:0}
-h1,h2,h3{line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
-h1{font-size:clamp(30px,2.6vw + 21px,44px)}h2{font-size:26px}h3{font-size:21px}
+h1,h2,p,ol,ul,fieldset{margin:0;padding:0}
+h1,h2{line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(30px,2.6vw + 21px,44px)}h2{font-size:26px}
 a{color:var(--gold);text-underline-offset:.2em}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit}
@@ -57,7 +57,8 @@ svg{display:block;fill:currentColor}
 .pick label:hover{background:rgb(255 255 255/.1)}
 .pick label:has(:checked){background:#fff;color:var(--ink)}
 .pick label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
-main{flex:1;background:var(--deep)}
+main{flex:1;display:flex;flex-direction:column;background:var(--night)}
+.device{flex:1;background:var(--deep)}
 .how{padding-block:28px 30px}
 .steps{list-style:none;counter-reset:n;display:grid;gap:18px;font-size:20px;line-height:1.7}
 .steps li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;align-items:baseline}
@@ -72,6 +73,7 @@ main{flex:1;background:var(--deep)}
 .line{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1.5px solid rgb(255 255 255/.5);border-radius:99px;background:none;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
 .line:hover{border-color:#fff}
 .else{padding-top:22px;border-top:1px solid var(--line)}
+.else h2{font-size:21px}
 .else p{margin-top:8px;color:var(--soft)}
 .else .line{margin-top:14px}
 .scan{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px}
@@ -105,6 +107,7 @@ footer{background:var(--night);padding-block:14px calc(30px + env(safe-area-inse
   </fieldset>
 </div></header>
 <main>
+<div class="device">
   <!-- One block for each device. data-when: which phones and browsers a part is for. The script at the end picks. -->
   <section class="shell how" data-device="iphone" aria-label="iPhone">
     <ol class="steps" data-when="page more bar ipad chrome">
@@ -137,7 +140,7 @@ footer{background:var(--night);padding-block:14px calc(30px + env(safe-area-inse
       <li><p>Windows doesn't know this app yet, so it may say <b>Windows protected your PC</b>. Click <b>More info</b>, then <b>Run anyway</b>.</p></li>
       <li><p>Click <b>Next</b> until you get to <b>Finish</b>.</p></li>
     </ol>
-    <div class="else" data-when="here"><h3>If Windows won't open it</h3>
+    <div class="else" data-when="here"><h2>If Windows won't open it</h2>
       <div data-when="button"><p>Install it from this browser instead. There's no file and no warning.</p><button class="line install" type="button">Install from the browser</button></div>
       <p data-when="menu">Install it from Edge instead, with no file and no warning. Open this page in Edge, click <span class="key" role="img" aria-label="Settings and more"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z"/></svg></span>, then <b>More tools</b>, <b>Apps</b>, <b>Install this site as an app</b>.</p>
     </div>
@@ -146,7 +149,7 @@ footer{background:var(--night);padding-block:14px calc(30px + env(safe-area-inse
   <section class="shell how" id="done" hidden><p class="done"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>It's installed.</span></p><p class="soft">Look for Plow Weather with your other apps.</p></section>
   <section class="shell how" id="have" hidden><p class="done"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>You have the app.</span></p><p><a class="go" href="../">See the forecast</a></p></section>
   <p class="shell" id="say" role="status" style="color:var(--gold);font-weight:600;padding-bottom:24px" hidden></p>
-</main>
+</div>
 <section class="good"><div class="shell">
   <h2>Good to know</h2>
   <ul>
@@ -155,6 +158,7 @@ footer{background:var(--night);padding-block:14px calc(30px + env(safe-area-inse
     <li><b>There's no sign-in.</b> It doesn't ask for your name or your location.</li>
   </ul>
 </div></section>
+</main>
 <footer><div class="shell"><p>Saber Construction, Buffalo, NY</p></div></footer>
 <noscript><style>[data-when="page"],[data-when="bar"],[data-when="ipad"],[data-when="chrome"],[data-when="away"],[data-when="button"],.pick{display:none}</style></noscript>
 <script>
@@ -175,7 +179,7 @@ function show() {
   for (const part of all(`[data-device=${device}] [data-when]`)) part.hidden = !part.dataset.when.split(" ").some(w => now.includes(w));
 }
 const say = text => { const p = document.getElementById("say"); p.textContent = text; p.hidden = false; };
-const finish = id => { for (const box of all("main > section, .pick")) box.hidden = box.id !== id; };
+const finish = id => { for (const box of all(".device > section, .pick")) box.hidden = box.id !== id; };
 document.querySelector(`[value=${here || "iphone"}]`).checked = true;
 for (const radio of all("[name=device]")) radio.addEventListener("change", show);
 show(); if (have) finish("have");

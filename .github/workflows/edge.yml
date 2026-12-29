@@ -1,0 +1,26 @@
+name: Edge and older Windows check
+on:
+  push:
+    branches: [windows-app]
+    paths: [check/edge/**, .github/workflows/edge.yml]
+permissions:
+  contents: write
+jobs:
+  look:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        run: |
+          mkdir pictures | Out-Null; (Get-ComputerInfo -Property WindowsProductName,OsBuildNumber | Out-String) | Tee-Object pictures/look.txt
+          Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue | Out-String | Tee-Object pictures/look.txt -Append
+          curl.exe -sL -o Plow-Weather-Setup.exe https://github.com/jngor/plow-weather/releases/latest/download/Plow-Weather-Setup.exe; (Get-FileHash Plow-Weather-Setup.exe).Hash | Tee-Object pictures/look.txt -Append
+          node windows/check.mjs Plow-Weather-Setup.exe pictures 2>&1 | Tee-Object pictures/check.txt; exit 0
+      - if: always()
+        shell: pwsh
+        run: node check/edge/edge.mjs pictures 2>&1 | Tee-Object pictures/edge.txt; exit 0
+      - if: always()
+        shell: bash
+        run: cd pictures && git init -q && git checkout -q -b edge-${{ matrix.os }} && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "check" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" edge-${{ matrix.os }}

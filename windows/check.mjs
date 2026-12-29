@@ -71,7 +71,11 @@ await run("{ const s = document.querySelector('#plow'); s.value = '3'; s.dispatc
 check("it closes", await close()); internet(false); open();
 const kept = await until(forecast, 40);
 check("it opens without internet the next time", kept, kept);
+<<<<<<< HEAD
 check("and says the forecast is a kept one", await until(() => run("document.querySelector('#from').textContent.startsWith('No connection')"), 40), await run("document.querySelector('#from').textContent"));
+=======
+check("and there really was no internet", await run("fetch('share.png?' + Date.now()).then(() => false, () => true)"), await run("document.querySelector('#from').textContent"));
+>>>>>>> main
 check("the plow depth is still what was picked", await run("document.querySelector('#plow-now').textContent") === "3 in"); picture("4-no-internet");
 internet(true); await close(); testPort(false);
 
