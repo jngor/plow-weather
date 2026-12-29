@@ -19,21 +19,32 @@ final class Install: XCTestCase {
     }
     print("STEP none of \(labels)"); return ""
   }
-  func signal(_ on: Bool) { let flag = "\(out)/offline.flag"; if on { try? FileManager.default.removeItem(atPath: flag) } else { FileManager.default.createFile(atPath: flag, contents: nil) }; sleep(6) }
+  func add(_ address: String, _ name: String) {
+    safari.activate(); sleep(2); safari.open(URL(string: address)!); sleep(10); shot("\(name)-page")
+    tap(safari, ["Page Menu", "More"]); sleep(2); tap(safari, ["Share"]); sleep(4)
+    let row = safari.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Add to Home Screen'")).firstMatch
+    if !row.exists || !row.isHittable { tap(safari, ["View More"]); sleep(2) }
+    if !row.isHittable { safari.swipeUp(); sleep(1) }
+    tap(safari, ["Add to Home Screen"]); sleep(6); shot("\(name)-sheet"); tap(safari, ["Add"]); sleep(4)
+  }
+  // Opens an app from the Home Screen and takes a picture every other second until the page has words in it.
+  func launch(_ icon: String, _ name: String, _ word: String, limit: Double = 240) {
+    XCUIDevice.shared.press(.home); sleep(2); let start = Date()
+    tap(board, [icon]); let tapped = Date()
+    for n in 0..<120 {
+      let s = Date().timeIntervalSince(tapped); if n < 6 || n % 5 == 0 { shot("\(name)-\(Int(s))s") }
+      if web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", word)).firstMatch.exists { print("STEP \(name) shows after \(String(format: "%.1f", Date().timeIntervalSince(tapped))) s"); break }
+      if s > limit { print("STEP \(name) still empty after \(Int(s)) s"); break }
+      usleep(1_000_000)
+    }
+    sleep(4); shot("\(name)-done", web); _ = start
+  }
+  func signal(_ on: Bool) { _ = try? String(contentsOf: URL(string: "http://localhost:8030/__\(on ? "on" : "off")")!, encoding: .utf8); sleep(1) }
   func testInstall() throws {
     continueAfterFailure = true
-    safari.launch(); sleep(5); shot("safari", safari)
-    safari.open(URL(string: "https://jngor.github.io/plow-weather/get/#plow=4&salt=0")!); sleep(10); shot("get-page", safari)
-    tap(safari, ["Page Menu", "PageFormatMenuButton", "More", "MoreMenuButton"]); sleep(2); shot("menu", safari)
-    tap(safari, ["Share", "ShareButton"]); sleep(4); shot("share", safari)
-    let add = safari.descendants(matching: .any).matching(NSPredicate(format: "label ==[c] 'Add to Home Screen'")).firstMatch
-    if !add.exists || !add.isHittable { tap(safari, ["View More"]); sleep(2); shot("view-more", safari) }
-    if !add.isHittable { safari.swipeUp(); sleep(1); shot("scrolled", safari) }
-    tap(safari, ["Add to Home Screen"]); sleep(3); shot("add", safari)
-    tap(safari, ["Add"]); sleep(4); shot("home", board)
-    tap(board, ["Plow Weather"]); usleep(250_000); shot("opening-1"); usleep(300_000); shot("opening-2"); sleep(12); shot("app", web)
-    web.swipeUp(); web.swipeUp(); web.swipeUp(); sleep(1); shot("app-lower"); web.swipeDown(velocity: .fast); web.swipeDown(velocity: .fast); web.swipeDown(velocity: .fast); sleep(1); shot("app-top")
-    signal(false); web.terminate(); XCUIDevice.shared.press(.home); sleep(2)
-    tap(board, ["Plow Weather"]); sleep(3); shot("no-signal-1"); sleep(20); shot("no-signal-2", web); signal(true)
+    safari.launch(); sleep(5)
+    add("http://localhost:8030/plow-weather/plain.html", "plain"); launch("Plain", "plain-first", "Plain page"); web.terminate(); launch("Plain", "plain-second", "Plain page"); web.terminate()
+    add("http://localhost:8030/plow-weather/get/#plow=3&salt=5", "plow"); launch("Plow Weather", "plow-first", "Clarence"); web.terminate(); launch("Plow Weather", "plow-second", "Clarence")
+    web.swipeUp(); web.swipeUp(); sleep(1); shot("plow-lower"); web.terminate(); signal(false); launch("Plow Weather", "plow-off", "Clarence"); sleep(15); shot("plow-off-later", web); signal(true)
   }
 }

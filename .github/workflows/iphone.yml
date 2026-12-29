@@ -7,9 +7,9 @@ permissions:
   contents: write
 jobs:
   look:
-    strategy: { fail-fast: false, matrix: { os: [xcode-27, macos-26] } }
+    strategy: { fail-fast: false, matrix: { os: [xcode-27] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -18,12 +18,11 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys,re
           d=json.load(sys.stdin)['devices']; ios=lambda k: tuple(int(x) for x in re.findall(r'\d+',k.split('iOS')[-1]))
-          k=max((x for x in d if 'iOS' in x and any('iPhone' in e['name'] for e in d[x])),key=ios); print(k,file=sys.stderr)
-          print(next(e['udid'] for e in d[k] if 'iPhone' in e['name']))" 2>> /tmp/shots/look.txt)
+          k=max((x for x in d if 'iOS' in x and any('iPhone 17' == e['name'] for e in d[x])),key=ios); print(k,file=sys.stderr)
+          print(next(e['udid'] for e in d[k] if 'iPhone 17' == e['name']))" 2>> /tmp/shots/look.txt)
           xcrun simctl list devices | grep $ID >> /tmp/shots/look.txt
           xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID -b
-          ( was=on; while true; do if [ -f /tmp/shots/offline.flag ]; then now=off; else now=on; fi
-              if [ $now != $was ]; then if [ $now = off ]; then echo "127.0.0.1 jngor.github.io api.weather.gov" | sudo tee -a /etc/hosts >/dev/null; else sudo sed -i '' '/jngor.github.io/d' /etc/hosts; fi; sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; was=$now; fi; sleep 1; done ) &
+          ( cd site && python3 server.py 8030 dist > /tmp/shots/server.txt 2>&1 ) & sleep 2; curl -sI http://localhost:8030/plow-weather/ | head -1
           TEST_RUNNER_OUT=/tmp/shots xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$ID" -derivedDataPath /tmp/dd > /tmp/shots/build.txt 2>&1 || true
           kill %1; grep -E "STEP|error:|failed|passed" /tmp/shots/build.txt | tail -40
       - if: always()
