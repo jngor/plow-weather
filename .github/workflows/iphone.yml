@@ -1,0 +1,27 @@
+name: iPhone check
+on:
+  push:
+    branches: [windows-app]
+    paths: [check/ios/**, .github/workflows/iphone.yml]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p /tmp/shots; { sw_vers; xcodebuild -version; xcrun simctl list runtimes; xcrun simctl list devices available; } > /tmp/shots/look.txt 2>&1
+          brew install xcodegen >/dev/null 2>&1; cd check/ios && xcodegen
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']; k=sorted(x for x in d if 'iOS' in x and any('iPhone' in e['name'] for e in d[x]))[-1]
+          print(next(e['udid'] for e in d[k] if 'iPhone' in e['name']))")
+          echo "using $ID" >> /tmp/shots/look.txt
+          xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID -b
+          TEST_RUNNER_OUT=/tmp/shots xcodebuild test -project Check.xcodeproj -scheme Check -destination "id=$ID" -derivedDataPath /tmp/dd > /tmp/shots/build.txt 2>&1 || true
+          grep -E "STEP|error|failed|passed" /tmp/shots/build.txt | tail -40
+      - if: always()
+        run: |
+          cd /tmp/shots && git init -q && git checkout -q -b iphone-check && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iPhone check" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-check
