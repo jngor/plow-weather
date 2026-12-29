@@ -15,3 +15,4 @@ await click("[data-device=windows] .go"); await wait(4000); picture("edge-2-down
 console.log("STEP downloads", ps("Get-ChildItem $env:USERPROFILE\\Downloads | Select-Object Name,Length | Out-String"));
 await click("[data-device=windows] .install"); await wait(5000); picture("edge-4-install"); process.exit(0);
 // 2
+// 3

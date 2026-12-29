@@ -1,15 +1,4 @@
 name: Windows app
-<<<<<<< HEAD
-# Builds the Windows app, tries it on a clean Windows and, from main, puts the download online.
-# For a new version: raise "version" in windows/tauri.conf.json and windows/Cargo.toml.
-on:
-  push:
-    branches: [windows-app]
-    paths: [windows/**, .github/workflows/windows.yml]
-  workflow_dispatch:
-permissions:
-  contents: write
-=======
 # Builds the Windows app, tries it on a clean Windows and puts the download online.
 # For a new version: raise the version in windows/tauri.conf.json and windows/Cargo.toml.
 on:
@@ -19,7 +8,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write # to put the download online
->>>>>>> main
 concurrency: windows
 jobs:
   build:
@@ -37,28 +25,6 @@ jobs:
         working-directory: windows
         run: |
           npx --yes @tauri-apps/cli@2.13.1 build --ci -- --locked
-<<<<<<< HEAD
-          Copy-Item (Get-ChildItem target/release/bundle/nsis/*-setup.exe) Plow-Weather-Setup.exe
-      - name: Try it
-        run: node windows/check.mjs windows/Plow-Weather-Setup.exe pictures
-      - name: Look at the installer
-        if: always()
-        run: |
-          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-          function shot($n){ $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save("$pwd\pictures\$n.png") }
-          New-Item -ItemType Directory pictures -Force | Out-Null
-          $f=(Resolve-Path windows/Plow-Weather-Setup.exe).Path; Set-Content $f -Stream Zone.Identifier "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=https://github.com/jngor/plow-weather/releases/download/x/Plow-Weather-Setup.exe"
-          Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer' SmartScreenEnabled -ErrorAction SilentlyContinue | Out-String
-          explorer.exe $f; Start-Sleep 12; shot "warning"; Get-Process smartscreen,Plow-Weather-Setup -ErrorAction SilentlyContinue | Out-String; Get-Process smartscreen,Plow-Weather-Setup -ErrorAction SilentlyContinue | Stop-Process -Force; Remove-Item $f -Stream Zone.Identifier
-          $s=Start-Process $f -PassThru; Start-Sleep 5; $w=New-Object -ComObject WScript.Shell
-          foreach($i in 1..6){ shot "setup-$i"; $null=$w.AppActivate($s.Id); Start-Sleep 1; $w.SendKeys("{ENTER}"); Start-Sleep 5 }
-          shot "setup-7"; Copy-Item windows/Plow-Weather-Setup.exe pictures/
-      - name: Hand over the pictures
-        if: always()
-        shell: bash
-        run: |
-          cd pictures && git init -q && git checkout -q -b windows-check && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Windows check" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" windows-check
-=======
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item (Get-ChildItem target/release/bundle/nsis/*-setup.exe) Plow-Weather-Setup.exe
       - name: Try it
@@ -78,4 +44,3 @@ jobs:
           $sum = (Get-FileHash windows/Plow-Weather-Setup.exe).Hash.ToLower()
           $notes = "Plow weather for Clarence and South Buffalo, for Windows 10 and 11. Download **Plow-Weather-Setup.exe** and open it. Steps: https://jngor.github.io/plow-weather/get/`n`nSHA-256: ``$sum``"
           gh release create "windows-$version" windows/Plow-Weather-Setup.exe --target $env:GITHUB_SHA --title "Plow Weather for Windows $version" --notes $notes
->>>>>>> main
