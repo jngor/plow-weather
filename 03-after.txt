@@ -1,0 +1,4 @@
+Chrome
+Touch & hold the widget to move it around the home screen
+Cancel
+Add to home screen

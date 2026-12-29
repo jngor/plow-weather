@@ -1,0 +1,10 @@
+chrome 133.0.6943.137 android 16
+STEP none of ('No thanks',)
+STEP tapped Install the app
+STEP tapped Install
+STEP tapped Add to home screen
+STEP new packages set()
+STEP tapped Plow Weather
+STEP app shows ['Web View']
+STEP tapped Plow Weather
+STEP without signal ['Web View']

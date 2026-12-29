@@ -1,0 +1,8 @@
+system-images;android-36;google_apis_playstore;x86_64
+system-images;android-36;google_apis_playstore_ps16k;x86_64
+system-images;android-36;google_apis_playstore_tablet;x86_64
+system-images;android-37.0;google_apis_playstore;x86_64
+system-images;android-37.0;google_apis_playstore_ps16k;x86_64
+system-images;android-37.1;google_apis_playstore_ps16k;x86_64
+system-images;android-37.2;google_apis_playstore;x86_64
+system-images;android-37.2;google_apis_playstore_ps16k;x86_64
