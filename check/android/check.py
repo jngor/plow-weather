@@ -34,10 +34,11 @@ for _ in range(30):
 print("STEP new packages",new); shot("installed"); words("installed")
 def launch():
     if new: sh(f"monkey -p {next(iter(new)).split(':')[1]} -c android.intent.category.LAUNCHER 1")
-    else: sh("input keyevent KEYCODE_HOME"); time.sleep(2); shot("home"); tap("Plow Weather")
+    else:
+        sh("input keyevent KEYCODE_HOME"); time.sleep(3); sh("input swipe 950 1000 150 1000 250"); time.sleep(2); shot("home-2"); tap("Plow Weather",seconds=8)
 sh("input keyevent KEYCODE_HOME"); time.sleep(2); shot("home"); launch(); time.sleep(1); shot("opening"); time.sleep(14); shot("app"); t=words("app")
 print("STEP app shows",t[:12]); sh("input swipe 500 1600 500 300 200; input swipe 500 1600 500 300 200; input swipe 500 1600 500 300 200"); time.sleep(1); shot("app-lower")
 sh("cmd connectivity airplane-mode enable"); time.sleep(4)
 for p in ("com.android.chrome",*(x.split(":")[1] for x in new)): sh(f"am force-stop {p}")
-launch(); time.sleep(3); shot("no-signal-1"); time.sleep(18); shot("no-signal-2"); print("STEP without signal",words("no-signal")[:12]); sh("cmd connectivity airplane-mode disable")
+launch(); time.sleep(1); shot("no-signal-0"); time.sleep(2); shot("no-signal-1"); time.sleep(18); shot("no-signal-2"); print("STEP without signal",words("no-signal")[:12]); sh("cmd connectivity airplane-mode disable")
 sh("input keyevent KEYCODE_HOME"); time.sleep(1); sh("input swipe 500 2000 500 500 300"); time.sleep(3); shot("all-apps"); words("all-apps")
