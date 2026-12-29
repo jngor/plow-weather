@@ -65,14 +65,23 @@ check("a link opens in the normal browser", (await run("location.href")).startsW
 for (const name of ["msedge", "chrome", "firefox"]) spawnSync("taskkill", ["/F", "/T", "/IM", name + ".exe"]);
 
 ps("Set-Clipboard 'nothing'"); await run("document.querySelector('#share').click()"); await wait(3000); picture("3-share");
-check("Share works", ps("Get-Clipboard -Raw").includes(PAGE), `${await run("typeof navigator.share")}, says "${await run("document.querySelector('#say').textContent")}"`);
+check("Share works", ps("Get-Clipboard -Raw").includes(PAGE), `${await run("typeof navigator.share")}, says "${await run("document.querySelector('#note').textContent")}"`);
 
 await run("{ const s = document.querySelector('#plow'); s.value = '3'; s.dispatchEvent(new Event('change')); }"); await wait(500);
+// The property list, the map and the totals
+await run("{ document.querySelector('[data-page=work]').click(); document.querySelector('#add').click(); const [address, name] = document.querySelectorAll('dialog input'); name.value = 'Test lot'; document.querySelector('dialog [type=submit]').click(); }"); await wait(500);
+await run("document.querySelector('.job .tick').click()"); await wait(500); picture("5-properties");
+check("a property can be added and checked off", await run("document.querySelector('#work-plowed').textContent + ', ' + document.querySelector('.job .tick').ariaChecked") === "1 of 1, true");
+await run("document.querySelector('[data-page=map]').click()"); const map = await until(() => run("document.querySelector('#map canvas') && document.querySelector('#map-off').hidden"), 40); await wait(8000); picture("6-map");
+check("the map opens", map && await run("document.querySelector('#map-trouble').hidden"), await run("document.querySelector('#map-off').textContent"));
+await run("document.querySelector('[data-page=sum]').click()"); await wait(700); picture("7-totals"); check("the totals count it", await run("document.querySelector('#sum-facts dd').textContent") === "1");
+await run("document.querySelector('[data-page=sky]').click()");
 check("it closes", await close()); internet(false); open();
 const kept = await until(forecast, 40);
 check("it opens without internet the next time", kept, kept);
 check("and there really was no internet", await run("fetch('share.png?' + Date.now()).then(() => false, () => true)"), await run("document.querySelector('#from').textContent"));
 check("the plow depth is still what was picked", await run("document.querySelector('#plow-now').textContent") === "3 in"); picture("4-no-internet");
+check("and so is the property", await run("{ document.querySelector('[data-page=work]').click(); document.querySelector('#work-plowed').textContent }") === "1 of 1"); picture("8-list-no-internet");
 internet(true); await close(); testPort(false);
 
 execFileSync(join(folder, "uninstall.exe"), ["/S"]);

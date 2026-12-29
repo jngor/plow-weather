@@ -2,20 +2,64 @@
   "id": "/plow-weather/",
   "name": "Plow Weather",
   "short_name": "Plow Weather",
-  "description": "Inches due, when to plow, chance of ice, and when it gets too cold for salt in Clarence and South Buffalo.",
+  "description": "When to plow, ice and salt, a list to check off your properties, a map and totals.",
   "lang": "en-US",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#1f3a7d",
   "theme_color": "#1f3a7d",
-  "categories": ["weather", "business"],
+  "categories": [
+    "weather",
+    "business"
+  ],
   "icons": [
-    { "src": "icons/icon-32.png", "sizes": "32x32", "type": "image/png" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/mono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
+    {
+      "src": "icons/icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/mono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Properties",
+      "url": "./#tab=properties"
+    },
+    {
+      "name": "Map",
+      "url": "./#tab=map"
+    },
+    {
+      "name": "Totals",
+      "url": "./#tab=totals"
+    }
   ]
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plow weather | Saber</title>
-<meta name="description" content="Inches due, when to plow, chance of ice, and when it gets too cold for salt in Clarence and South Buffalo.">
+<meta name="description" content="Inches due, when to plow, ice and salt. A list to check off what was plowed and salted, with a map and totals.">
 <!-- For the crew, not for search engines. Remove this line if you want people to find the page on Google. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f3a7d">
@@ -14,8 +14,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Plow weather: Clarence and South Buffalo">
-<meta property="og:description" content="Inches due, when to plow, chance of ice, and when it gets too cold for salt.">
+<meta property="og:title" content="Plow weather">
+<meta property="og:description" content="Inches due, when to plow, ice and salt. Check off what was plowed and salted, with a map and totals.">
 <link rel="canonical" href="https://jngor.github.io/plow-weather/">
 <meta property="og:url" content="https://jngor.github.io/plow-weather/">
 <meta property="og:image" content="https://jngor.github.io/plow-weather/share.png">
@@ -30,16 +30,19 @@
 @font-face{font-family:"Saber Wordmark";src:url(data:font/woff2;base64,d09GMgABAAAAAAXIAA8AAAAACnwAAAVwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4E0HCoGYD9TVEFUfgBMEQgKhnSGDwE2AiQDGAsOAAQgBYYqByAMBxsBCVGUUE49yRcJtmn2HSwY0CinU+ZckF70pkbpRnVtIWQh+IjzMR7q9+N3dt/9rkmQRBKTZB5FPDOdiGcR6d6YDtOh8v2vNX0htpmqkwGWcQCgD/4R7G6oTlSpEs3teHHm4LolNhnKyyZbk6kAPO/c/42whf3/H5sVscohVH4kEjqV1kTfuZj987AoYpMEIS1k0bakdcumJS+khV6nJW4XTOvTX3m6YPJOgUZjDcQXz7dXlPfLwkdZgb/D3D5iPrIcnd3IWFmP1eJLtoEupZZZTCHUMAlVhUKlybl0V0PJbT9eTV/dYu4uZWd8E1LUdJc+XI3Pk69NjCJgG35o/b0C712wc+cnDWPTHhBQfd5hgCEJOmX976ZbArPFD4X8N4a1b36NpThlmCIWcuNhv4lVqj1CdmN9kmoN6ohLojE3AfGXvIJUEb0AcJlUZPQDl3FpjCJRESCmnDT9DqFevXctBWHy3Fpy9cLRu+rVKrxqGULYaEM8S2WzdT0xEeKGtiAKPDrkqg9xUVLScpFyeGecnGBmtLW1YWZ0UFpU9LK1jlMcmzJW5qlpfGfU5AQlKP70tM5VH+3t9TdM05iXdzE3TVCe5GaPwOVWgnOi4Kep+EKsKPEt5T0g7igMHQwugYxrR6mVrLR0RuWdzrnhxMeJvITxiI4DplM5uBwZbjy2hPEOCCO+g1W1pWNe7mQzHR1d57rDFFm8p0mYmJLyKRQ/mkBkRwUTF8LJrHPOvLozSp2tWMXt4GiQ/2KCnrF3pFmosmOq2ItugY+3dbPAze0grg0TO+Ps+4m1dkIoLP+e7Vk0+oGMmkyERC2eJYQU075KQuKKLqmB/4WdosIyRDRcglyBsZigeZphPEej0HyKcY9PmP/ormumaRCTNhMFafEQFTnYtBDLsipNcbyQ8E9PKZLWcQryM5cUtkk1jeBqFp9J0m9yAV5eAzvuoDmWXEJGWU1TXvKeSVdaT15d9kNIzjVsS694oKso9h+FBSmhbLhyGzrej3ZGXjULfgVzTwOj0ujb8mU5V0IFEnVeFQIuPSsDNVVdLRkxRwEqEkVRnTHYLaE2DlAG5wIUzkBTPzwy0gnKIRpyJCJmZHxCs45ReestErpHpEK2Tp2IzfTIkLFQ98OM2ui309iUkBE/CVcldV6jCH1VZQ89mfrIEOkKdx0l9UgYyBQYSMhLyToZFosKhtpF68jYqoqk2k8PzBaYJ2lKI6yx7tBJkIy8cqfgqIKrkMjTnKLQ19vEqvgJO6dW0IqTZ7CY6qBr5erlbKEBS0l9i7LgbdEx/a4FmOG64j680vktGmInupGQntOsUJ+TELCLSZLQMBLToCExMyPjEbm1DcvFXuOQ6XURcF4MweNdYs+dldn/6qu6r8Cv14/mAL83R6Q6t8U/9QXUShD8OqLljcDgB9hvNZXa6g9t8vDtvQbnfqK/qU3XXQvEUGuV2i7mvha3VKI04BpVEdr9idTqrmiJEf/mVlPrxiLoD7EIzTlBpPaIi0pjLqfGLq0h9ULrQH352qMv65fPi5gIhL4Yi8EkSAZ6XkqujUp62Rwje/KpCCc5YgI2oubRSNArmAJsWasxWNPbnxQdqoCnq6PUiKEi40gmv0Js7hbaXEfljBhNNZeMEbKFLzngs9ClotTxFjn5vWCXBfhl92okGkisIAW5so1xoFr31de3KsoW7grMWTIHuK/j3fdu99I+Iil7TWFdCyvcztD7njkF7tI8cqpKYTgxmsRLQtxQVxenYiwhgevgiug8AzIkJ3Ewt83EAS52lrl3ZtXyizzQm+K71/CfDXOP+yAd305JvMnsWMCl2WOLpLEiyPcG5zfjz2S+BPD/yIDpfh72Eg==) format("woff2");font-weight:600;font-display:swap}
 :root{color-scheme:dark;
   --navy:#1f3a7d;--deep:#14264f;--mid:#1a3064;--night:#0e1b3a;--gold:#f7cf3a;--gold-2:#ffe07a;--ink:#141210;
-  --text:#fff;--soft:rgb(255 255 255/.84);--line:rgb(255 255 255/.24);--track:rgb(255 255 255/.17);--snow:#fff;
+  --salt:#7ea8ff;--salt-text:#b3cbff;--text:#fff;--soft:rgb(255 255 255/.84);--line:rgb(255 255 255/.24);--track:rgb(255 255 255/.17);--tabs:calc(60px + env(safe-area-inset-bottom,0px));
   --side:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--wide:1160px}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:rgb(255 255 255/.45) var(--night)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--navy);color:var(--text);font:400 17px/1.45 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,p,table,figure{margin:0}
-h1,h2{font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1,h2,h3,p,table,figure,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:-.012em;text-wrap:balance}
 h2{font-size:28px;line-height:1.1}
+h3{font-size:21px;line-height:1.2}
 a{color:var(--gold);text-underline-offset:.2em}
-button,select,summary{font:inherit;color:inherit;touch-action:manipulation}
+button,select,summary,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
 button,select,summary,a{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 svg{display:block}
@@ -52,14 +55,13 @@ svg{display:block}
 .top{position:relative;background:var(--navy);padding-top:env(safe-area-inset-top,0px);overflow:hidden}
 .cat{position:absolute;right:-12px;bottom:-1px;width:min(560px,112vw);fill:#fff;opacity:.09;pointer-events:none}
 .head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;white-space:nowrap}
 .brand img{flex:none;width:48px;height:48px;border-radius:50%}
 .brand b{display:block;font:600 25px/1 "Saber Wordmark",Georgia,serif;color:var(--gold)}
 .brand span span{display:block;font-size:16px;line-height:1.2;margin-top:3px}
-.share{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
-.share:hover{background:var(--gold-2)}
-.share svg{width:20px;height:20px;fill:currentColor}
-.say{position:relative;margin-bottom:-6px;text-align:right;color:var(--gold);font-weight:600}
+.act{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px 0 16px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
+.act:hover{background:var(--gold-2)}
+.act svg{width:20px;height:20px;fill:currentColor}
 .verdict{position:relative;padding-block:22px 24px}
 h1{font-size:clamp(31px,3.1vw + 19px,54px);line-height:1.06;max-width:21ch}
 .stamp{display:flex;align-items:center;gap:4px;margin-top:10px;color:var(--soft);font-size:16px;line-height:1.3}
@@ -77,9 +79,9 @@ h1{font-size:clamp(31px,3.1vw + 19px,54px);line-height:1.06;max-width:21ch}
 .knob b{font-weight:700}
 .knob svg{position:absolute;right:16px;top:50%;width:15px;height:15px;margin-top:-7px;fill:currentColor;pointer-events:none}
 
-/* The 2 towns: one under the other on a phone, side by side on a wide screen. */
-.town{background:var(--deep);padding:26px var(--side) 22px}
-.town + .town{background:var(--mid)}
+/* The weather locations: one under the other on a phone, 2 in a row on a wide screen. */
+.town{--gap:var(--deep);background:var(--gap);padding:26px var(--side) 22px}
+.town:nth-child(even){--gap:var(--mid)}
 .name{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .name p{color:var(--soft);line-height:1.35;margin-top:5px}
 .due{text-align:right;flex:none}
@@ -102,7 +104,6 @@ figcaption.on{color:#fff;font-weight:600}
 .fact .more{font-weight:400;color:var(--soft);font-size:16px}
 .bar{position:relative;height:10px;margin-top:7px;border-radius:5px;background:var(--track);overflow:hidden}
 .bar i{position:absolute;inset-block:0;background:rgb(255 255 255/.82);box-shadow:0 0 0 1px var(--gap)}
-.town{--gap:var(--deep)}.town + .town{--gap:var(--mid)}
 .bar .hot{background:var(--gold)}
 details{margin-top:12px}
 summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
@@ -116,7 +117,6 @@ thead th{color:var(--soft);font-size:15px}
 tbody th{font-weight:600}
 .fail{margin-top:16px}
 .fail p + p{margin-top:12px}
-.again{min-height:46px;padding:0 22px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer}
 .wait .due b{opacity:.4}
 
 .days{background:var(--navy);padding-block:30px 32px}
@@ -134,26 +134,228 @@ tbody th{font-weight:600}
 .app a:hover{border-color:#fff}
 @media (display-mode:standalone){.app{display:none}}
 .notes{background:var(--night);padding-block:32px 8px}
-.notes ul{display:grid;gap:14px 48px;margin:14px 0 0;padding:0;list-style:none}
+.notes ul{display:grid;gap:14px 48px;margin-top:14px}
 .notes li{max-width:62ch;color:var(--soft)}
 .notes b{color:#fff}
 footer{flex:1;background:var(--night);padding-block:22px calc(34px + env(safe-area-inset-bottom,0px));color:var(--soft)}
 footer p + p{margin-top:6px}
+
+/* Buttons: gold for the one thing to do, a line for the others. */
+.go,.line{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:700;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer}
+.go{border:0;background:var(--gold);color:var(--ink)}
+.go:hover{background:var(--gold-2)}
+.line{border:1.5px solid rgb(255 255 255/.5);background:none;color:#fff}
+.line:hover{border-color:#fff}
+.go svg,.line svg{flex:none;width:19px;height:19px;fill:currentColor}
+.go:disabled,.line:disabled{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+
+/* The 4 pages. On a phone their buttons are at the bottom, within reach of a thumb. */
+.tabs{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabs);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));background:var(--night);border-top:1px solid var(--line)}
+.tabs a{display:grid;place-content:center;justify-items:center;gap:3px;color:var(--soft);font-size:14px;font-weight:600;line-height:1.1;text-decoration:none}
+.tabs svg{width:25px;height:25px;fill:currentColor}
+.tabs [aria-current]{color:var(--gold)}
+body{padding-bottom:var(--tabs)}
+#note{position:fixed;z-index:30;left:50%;bottom:calc(var(--tabs) + 12px);translate:-50% 0;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 24px);padding:11px 18px;border-radius:14px;background:#fff;color:var(--ink);font-weight:600;line-height:1.25;box-shadow:0 6px 24px rgb(0 0 0/.35)}
+#note button{flex:none;min-height:44px;margin:-9px -12px -9px 4px;padding:0 12px;border:0;background:none;color:#1a3a96;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+
+/* Properties: a list to check off. Plowed is gold and salted is blue, here, on the map and in the totals. */
+.under{margin-top:10px;color:var(--soft);line-height:1.35}
+.tight{padding-block:12px 18px}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px}
+.score dt{color:var(--soft);line-height:1.25}
+.score dd{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.meter{display:block;height:10px;margin-top:5px;border-radius:5px;background:var(--track);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.salt .meter i{background:var(--salt)}
+.crew{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:8px;color:var(--soft);font-size:16px;line-height:1.3}
+.crew.old{color:var(--gold);font-weight:600}
+.text{min-height:44px;padding:0;border:0;background:none;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:.22em;text-align:left}
+.group{background:var(--deep);padding-block:22px 8px}
+.group:nth-child(even){background:var(--mid)}
+.area{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+.area h2{font-size:24px}
+.area p{color:var(--soft);font-weight:600}.area p.hot{color:var(--gold)}
+.job{display:grid;gap:10px;padding-block:16px;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.who{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.who b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+.who span{display:block;margin-top:3px;color:var(--soft);line-height:1.3}
+.who:hover b{text-decoration:underline;text-underline-offset:.2em}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tick{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 12px;border:1.5px solid rgb(255 255 255/.5);border-radius:14px;background:none;text-align:left;line-height:1.15}
+.tick:hover{border-color:#fff}
+.tick svg{flex:none;width:26px;height:26px;fill:currentColor}
+.tick b{display:block;font-size:18px}
+.tick small{display:block;margin-top:2px;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick[aria-checked=true]{border-color:transparent;background:var(--gold);color:var(--ink)}
+.tick.salt[aria-checked=true]{background:var(--salt)}
+.empty{background:var(--deep);padding-block:28px 34px}
+.empty p{max-width:52ch;color:var(--soft)}
+.empty .row{margin-top:18px}
+
+/* Windows over the page: from the bottom on a phone, in the middle on a wide screen. */
+.sheet{width:100%;max-width:none;max-height:92vh;max-height:92dvh;margin:auto 0 0;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--navy);color:#fff;overflow:auto;overscroll-behavior:contain}
+.sheet::backdrop{background:rgb(8 14 32/.66)}
+.sheet-head{position:sticky;z-index:2;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 12px 10px var(--side);background:var(--navy)}
+.sheet-head h2{font-size:25px;padding-top:5px;outline:none}
+.sheet-body{display:grid;gap:16px;padding:4px var(--side) calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet form{display:grid;gap:16px}
+.field{display:grid;gap:6px;font-weight:600}
+.field input,.field textarea,.field select{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid rgb(255 255 255/.5);border-radius:12px;background:var(--deep);color:#fff;font-size:18px;font-weight:400}
+.field input[type=datetime-local]{appearance:none;-webkit-appearance:none;display:block}
+.field textarea{min-height:84px;line-height:1.35;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:rgb(255 255 255/.62)}
+.field small{color:var(--soft);font-size:16px;font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair label{position:relative;display:grid;place-items:center;min-height:50px;border:1.5px solid rgb(255 255 255/.5);border-radius:12px;font-weight:700;cursor:pointer}
+.pair input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pair label:has(:checked){border-color:transparent;background:var(--gold);color:var(--ink)}
+.pair .salt:has(:checked){background:var(--salt)}
+.pair label:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.pick{display:grid;gap:8px}
+.pick button,.past button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:9px 14px;border:1.5px solid rgb(255 255 255/.35);border-radius:12px;background:none;text-align:left;line-height:1.25}
+.pick button:hover,.past button:hover{border-color:#fff}
+.past{display:grid;gap:8px}
+.past span{color:var(--soft)}
+.past b.salt{color:var(--salt-text)}.past b.plow{color:var(--gold)}
+.steps{counter-reset:n;display:grid;gap:18px}
+.steps li{counter-increment:n;display:grid;grid-template-columns:28px 1fr}
+.steps li::before{content:counter(n);font-weight:800;font-size:20px;line-height:1.35}
+.steps .row,.steps .field{margin-top:9px}
+
+/* Map: all the room between the top and the page buttons. */
+.at-map .top{z-index:3}
+.at-map main{flex:1;display:grid}
+.map{position:relative;min-height:320px;background:#1b3168}
+#map{position:absolute;inset:0;font:inherit}
+.map-tools{position:absolute;z-index:2;top:12px;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:1fr auto;align-items:start;justify-items:start;gap:8px;pointer-events:none}
+.map-tools button{pointer-events:auto}
+.map-side{grid-column:2;grid-row:1/span 5}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border:1.5px solid rgb(255 255 255/.45);border-radius:99px;background:var(--night);color:#fff;font-size:16px;font-weight:600;line-height:1.1}
+button.chip:hover{border-color:#fff}
+.chip svg{flex:none;width:19px;height:19px;fill:currentColor}
+.chip.only{width:44px;padding:0;justify-content:center}
+.key{gap:11px;padding:0 13px;font-size:15px}
+.key i{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:50%;border:2px solid #fff;vertical-align:-1px}
+.key .plow{background:var(--gold);border-color:var(--gold)}.key .salt{background:var(--salt);border-color:var(--salt)}
+.pin{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:#fff}
+.pin i{display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50%;background:var(--navy);box-shadow:0 2px 8px rgb(0 0 0/.5)}
+.pin svg{width:16px;height:16px;fill:currentColor}
+.pin.plow i{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.pin.salt:not(.plow) i{background:var(--salt);color:var(--ink);border-color:var(--ink)}
+.pin.plow.salt i{box-shadow:0 0 0 4px var(--salt),0 2px 8px rgb(0 0 0/.5)}
+.pin span{position:absolute;top:38px;left:50%;translate:-50% 0;max-width:150px;padding:1px 7px;border-radius:6px;background:rgb(14 27 58/.86);font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.far .pin span{display:none}
+.pin.on{z-index:2}.pin.on i{outline:3px solid #fff;outline-offset:2px}.far .pin.on span{display:block}
+.me{width:20px;height:20px;border:3px solid #fff;border-radius:50%;background:#2f7bff;box-shadow:0 0 0 7px rgb(47 123 255/.3)}
+.cross{position:absolute;z-index:1;left:50%;top:50%;width:44px;height:44px;translate:-50% -50%;fill:var(--gold);filter:drop-shadow(0 0 2px #000);pointer-events:none}
+.map-card{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:grid;gap:12px;padding:16px;border-radius:18px;background:var(--navy);box-shadow:0 6px 26px rgb(0 0 0/.45)}
+.map-card .icon{margin:-8px -8px 0 0}
+.map-card .split{display:flex;justify-content:space-between;gap:8px}
+.map-off{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:var(--deep)}
+.map-off p{max-width:38ch;color:var(--soft)}
+.maplibregl-ctrl-attrib{margin-top:0;font-size:12px;color:#111}
+.maplibregl-ctrl-attrib-button{min-height:0}
+
+/* Totals */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.facts:empty{display:none}
+.facts dt{color:var(--soft);line-height:1.25}
+.facts dd{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.facts .plow{color:var(--gold)}.facts .salt{color:var(--salt-text)}
+.chart{background:var(--deep);padding-block:28px 26px}
+.chart:nth-child(even){background:var(--mid)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--soft);font-size:16px}
+.legend i{display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:3px;vertical-align:-1px;background:var(--gold)}
+.legend .salt{background:var(--salt)}
+.bars{position:relative;margin-top:10px}
+.bars svg{width:100%;overflow:visible}
+.bars text{font-size:14px;fill:#fff;fill-opacity:.84}
+.bars .n{font-weight:700;fill-opacity:1}
+.bars .slot{fill:transparent}.bars .slot:hover,.bars .slot.on{fill:rgb(255 255 255/.09)}
+.lanes{display:grid;gap:16px;margin-top:16px}
+.lanes h3{font-size:18px;font-weight:600}
+.lane{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin-top:5px}
+.lane i{height:14px;border-radius:0 4px 4px 0;background:var(--gold);min-width:3px}
+.lane.salt i{background:var(--salt)}
+.lane b{min-width:2.2ch;text-align:right;line-height:1.2}
+.log{display:grid;gap:22px;margin-top:14px}
+.log h3{color:var(--soft);font-size:17px;font-weight:600;margin-bottom:8px}
+.legend + figure{margin-top:14px}
+.stack{display:grid;gap:10px}
+.wrong{color:var(--gold);font-weight:600;line-height:1.3}
+.who .tip{color:#fff}
+.said{white-space:pre-line}
+.spot::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--gold)}
+.next{padding-top:18px;border-top:1px solid var(--line)}
+.aside{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.address{font-weight:700;overflow-wrap:anywhere}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;line-height:1.3}
+.check input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--gold)}
+.places li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--line);font-size:20px;font-weight:600}
+.pick small{display:block;color:var(--soft);font-size:16px}
+.pick button svg{flex:none;width:19px;height:19px;fill:var(--gold)}
+.pick:empty{display:none}
+.scan{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center}
+.scan > div{flex:1 1 220px;display:grid;gap:10px}
+.code{flex:none;width:190px;height:190px;border-radius:12px}
+.seg{display:inline-flex;gap:3px;padding:4px;border-radius:99px;background:var(--deep)}
+.seg button{min-height:44px;padding:0 11px;font-size:16px;border:0;border-radius:99px;background:none;font-weight:600;white-space:nowrap}
+.seg button:hover{background:var(--track)}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:#fff;color:var(--ink)}
+.seg b{margin-left:2px}
+.knob.pick-place{padding:0 18px 0 14px}
+.knob.pick-place svg{position:static;width:19px;height:19px;margin:0}
+.knob.plain{padding:0 13px;font-size:16px;font-weight:600}
+#work-tools{gap:6px;margin-top:6px}
+.sheet .row .line{padding-inline:16px}
+.more .text{margin-block:4px 12px}
+.name-link{min-height:44px;margin-block:-9px;padding:0;border:0;background:none;font-weight:600;text-align:left}
+.name-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.map-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.chip.warn{border-color:var(--gold);color:var(--gold)}
+.at-map > #note{bottom:auto;top:calc(138px + env(safe-area-inset-top,0px))}
+.picking .map-tools .key,.picking #map-all{display:none}
+html:has(dialog[open]){overflow:hidden}
+.maplibregl-ctrl-attrib a{color:#111}
 @media (min-width:860px){
   body{font-size:18px}
   .verdict{padding-block:34px 40px}
   .cat{right:max(0px,calc((100vw - var(--wide))/2 - 40px))}
   .towns{display:grid;grid-template-columns:1fr 1fr}
-  .town{padding:40px 48px 32px max(var(--side),calc((100vw - var(--wide))/2))}
-  .town + .town{padding:40px max(var(--side),calc((100vw - var(--wide))/2)) 32px 48px}
+  .town{--edge:max(var(--side),calc((100vw - var(--wide))/2));padding:40px 48px 32px var(--edge)}
+  .town:nth-child(even){padding:40px var(--edge) 32px 48px}
+  .town:nth-child(4n+3){--gap:var(--mid)}.town:nth-child(4n){--gap:var(--deep)}
+  .town:last-child:nth-child(odd){grid-column:1/-1;padding-right:var(--edge)}
   h2{font-size:34px}
   .due b{font-size:68px}.due b small{font-size:30px}
   .do{font-size:26px}
   .days{padding-block:44px}
   .notes{padding-block:44px 12px}
   .notes ul{grid-template-columns:1fr 1fr}
+
+  .tabs{position:static;display:flex;gap:4px;height:auto;margin-inline:auto 18px;padding:0;border:0;background:none}
+  .tabs a{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:99px;font-size:17px}
+  .tabs a:hover{background:var(--track)}
+  .tabs [aria-current]{background:#fff;color:var(--ink)}.tabs [aria-current]:hover{background:#fff}
+  .tabs svg{width:21px;height:21px}
+  body{padding-bottom:0;--tabs:12px}
+  .seg button{padding-inline:18px;font-size:17px}
+  .tight{padding-block:22px 28px}
+  .score{gap:28px}.score dd{font-size:46px}
+  .job{grid-template-columns:1fr 420px;align-items:center;gap:24px}
+  .sheet{width:min(600px,94vw);margin:auto;border-radius:22px}
+  .facts{grid-template-columns:repeat(4,auto);justify-content:start;gap:24px 72px}
+  .facts dd{font-size:54px}
+  .lanes{grid-template-columns:1fr 1fr;gap:22px 56px}
+  .log{grid-template-columns:1fr 1fr;gap:26px 56px;align-items:start}
+  .map-card{left:auto;right:var(--side);bottom:28px;width:400px}
+  .group,.chart{padding-block:34px 18px}
 }
-.sample{background:var(--gold);color:var(--ink);font-weight:600;text-align:center;padding:9px var(--side);line-height:1.3}
+@media (max-width:350px){.key{gap:8px;padding:0 11px;font-size:14px;white-space:nowrap}#map-photo{width:44px;padding:0;gap:0;justify-content:center;font-size:0}.act{padding-inline:16px}.act svg{display:none}.tick{gap:7px;padding-inline:9px}.tick b{font-size:17px}.head{gap:8px}}
 </style>
 </head>
 <body>
@@ -162,20 +364,40 @@ footer p + p{margin-top:6px}
   <div class="shell">
     <div class="head">
       <span class="brand"><img src="data:image/webp;base64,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" width="48" height="48" alt=""><span><b>Saber</b><span>Plow weather</span></span></span>
-      <button class="share" id="share" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z"/></svg>Share</button>
+      <nav class="tabs" id="tabs" aria-label="Pages">
+        <a href="#tab=weather" data-page="sky"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M88,196a12,12,0,1,1-12-12A12,12,0,0,1,88,196Zm28,4a12,12,0,1,0,12,12A12,12,0,0,0,116,200Zm48-16a12,12,0,1,0,12,12A12,12,0,0,0,164,184ZM68,224a12,12,0,1,0,12,12A12,12,0,0,0,68,224Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,156,224ZM231.87,87.55a76,76,0,0,0-151.78.73A8.18,8.18,0,0,1,72,96l-.6,0A8.14,8.14,0,0,1,64,87.39a92.48,92.48,0,0,1,2.33-16.51,4,4,0,0,0-5-4.78A52.09,52.09,0,0,0,24,116.36C24.2,145.07,48.12,168,76.84,168H156A76.08,76.08,0,0,0,231.87,87.55Z"/></svg><span>Weather</span></a><a href="#tab=properties" data-page="work"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H128a12,12,0,0,1,0-24h88A12,12,0,0,1,228,128ZM128,76h88a12,12,0,0,0,0-24H128a12,12,0,0,0,0,24Zm88,104H128a12,12,0,0,0,0,24h88a12,12,0,0,0,0-24ZM79.51,39.51,56,63l-7.51-7.52a12,12,0,0,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,127l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm0,64L56,191l-7.51-7.52a12,12,0,1,0-17,17l16,16a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Z"/></svg><span>Properties</span></a><a href="#tab=map" data-page="map"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z"/></svg><span>Map</span></a><a href="#tab=totals" data-page="sum"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z"/></svg><span>Totals</span></a>
+      </nav>
+      <button class="act" id="share" type="button" data-on="sky"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z"/></svg>Share</button>
+      <button class="act" id="add" type="button" data-on="work map" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg>Add</button>
+      <button class="act" id="save" type="button" data-on="sum" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg>Download</button>
     </div>
-    <p class="say" id="say" role="status" hidden></p>
-    <div class="verdict" id="verdict">
+    <div class="verdict" id="verdict" data-on="sky">
       <h1 id="h1">Getting the forecast</h1>
       <p class="stamp" id="stamp"><span id="from">National Weather Service</span><button class="icon" id="again" type="button" aria-label="Refresh"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M244,56v48a12,12,0,0,1-12,12H184a12,12,0,1,1,0-24H201.1l-19-17.38c-.13-.12-.26-.24-.38-.37A76,76,0,1,0,127,204h1a75.53,75.53,0,0,0,52.15-20.72,12,12,0,0,1,16.49,17.45A99.45,99.45,0,0,1,128,228h-1.37A100,100,0,1,1,198.51,57.06L220,76.72V56a12,12,0,0,1,24,0Z"/></svg></button></p>
       <div class="knobs">
+        <button class="knob pick-place" id="where" type="button"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></svg><span>Change locations</span></button>
         <label class="knob"><span>Plow at <b id="plow-now">2 in</b></span><select id="plow" aria-label="Plow at"></select><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></label>
         <label class="knob"><span>Salt works to <b id="salt-now">15°F</b></span><select id="salt" aria-label="Salt works down to"></select><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></svg></label>
       </div>
     </div>
+    <div class="verdict tight" data-on="work" hidden>
+      <h1 id="work-h1">Properties</h1>
+      <dl class="score" id="work-score" hidden><div><dt>Plowed</dt><dd><span id="work-plowed"></span><i class="meter"><i id="work-plow"></i></i></dd></div><div class="salt"><dt>Salted</dt><dd><span id="work-salted"></span><i class="meter"><i id="work-salt"></i></i></dd></div></dl>
+      <p class="crew" id="crew-line"><span id="crew-text"></span><button class="text" id="crew-open" type="button">Crew</button></p>
+      <div class="knobs" id="work-tools" hidden>
+        <div class="seg" id="work-left" role="group" aria-label="Show"><button type="button" value="all">All</button><button type="button" value="plow">To plow <b></b></button><button type="button" value="salt">To salt <b></b></button></div>
+        <button class="knob plain" id="round" type="button">New round</button>
+      </div>
+    </div>
+    <div class="verdict" data-on="sum" hidden>
+      <h1 id="sum-h1">Totals</h1>
+      <div class="knobs" id="sum-tools" hidden><div class="seg" id="sum-span" role="group" aria-label="Time"><button type="button" value="1">24 hours</button><button type="button" value="7">7 days</button><button type="button" value="30">30 days</button><button type="button" value="all">Season</button></div></div>
+      <dl class="facts" id="sum-facts"></dl>
+    </div>
   </div>
 </header>
 <main>
+<div data-on="sky">
   <div class="towns" id="towns"></div>
   <section class="days" id="days" hidden><div class="shell">
     <h2>Next days</h2>
@@ -194,53 +416,116 @@ footer p + p{margin-top:6px}
       <li><b>Ice is this page's own estimate,</b> from rain chance and temperature. It can't see old snow melt and refreeze, so check lots after a thaw.</li>
     </ul>
   </div></section>
+</div>
+<div class="work" id="work" data-on="work" hidden></div>
+<div class="map" id="map-page" data-on="map" hidden>
+  <div id="map" role="region" aria-label="Map of the properties"></div>
+  <div class="map-tools">
+    <p class="chip key"><span><i class="plow"></i>Plowed</span><span><i class="salt"></i>Salted</span><span><i></i>Not yet</span></p>
+    <div class="map-side"><button class="chip" id="map-photo" type="button" aria-pressed="false" aria-label="Aerial photo"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z"/></svg>Photo</button><button class="chip only" id="map-me" type="button" aria-pressed="false" aria-label="Show where I am" title="Show where I am"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,116h-4.72A100.21,100.21,0,0,0,140,28.72V24a12,12,0,0,0-24,0v4.72A100.21,100.21,0,0,0,28.72,116H24a12,12,0,0,0,0,24h4.72A100.21,100.21,0,0,0,116,227.28V232a12,12,0,0,0,24,0v-4.72A100.21,100.21,0,0,0,227.28,140H232a12,12,0,0,0,0-24Zm-92,87v-3a12,12,0,0,0-24,0v3a76.15,76.15,0,0,1-63-63h3a12,12,0,0,0,0-24H53a76.15,76.15,0,0,1,63-63v3a12,12,0,0,0,24,0V53a76.15,76.15,0,0,1,63,63h-3a12,12,0,0,0,0,24h3A76.15,76.15,0,0,1,140,203ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z"/></svg></button><button class="chip only" id="map-all" type="button" aria-label="Show all properties" title="Show all properties"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M220,48V96a12,12,0,0,1-24,0V77l-35.51,35.52a12,12,0,0,1-17-17L179,60H160a12,12,0,0,1,0-24h48A12,12,0,0,1,220,48ZM95.51,143.51,60,179V160a12,12,0,0,0-24,0v48a12,12,0,0,0,12,12H96a12,12,0,0,0,0-24H77l35.52-35.51a12,12,0,0,0-17-17ZM208,148a12,12,0,0,0-12,12v19l-35.51-35.52a12,12,0,0,0-17,17L179,196H160a12,12,0,0,0,0,24h48a12,12,0,0,0,12-12V160A12,12,0,0,0,208,148ZM77,60H96a12,12,0,0,0,0-24H48A12,12,0,0,0,36,48V96a12,12,0,0,0,24,0V77l35.51,35.52a12,12,0,0,0,17-17Z"/></svg></button></div>
+    <button class="chip warn" id="map-lost" type="button" hidden></button>
+    <p class="chip warn" id="map-trouble" role="status" hidden>The map can't load right now</p>
+    <p class="chip warn" id="map-none" hidden>Tap Add to put your first property here</p>
+  </div>
+  <div class="cross" id="cross" aria-hidden="true" hidden><svg viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm12,191.13V184a12,12,0,0,0-24,0v27.13A84.18,84.18,0,0,1,44.87,140H72a12,12,0,0,0,0-24H44.87A84.18,84.18,0,0,1,116,44.87V72a12,12,0,0,0,24,0V44.87A84.18,84.18,0,0,1,211.13,116H184a12,12,0,0,0,0,24h27.13A84.18,84.18,0,0,1,140,211.13Z"/></svg></div>
+  <div class="map-card" id="map-card" hidden></div>
+  <div class="map-off" id="map-off" role="status" hidden></div>
+</div>
+<div class="sum" id="sum" data-on="sum" hidden></div>
 </main>
-<footer><div class="shell">
-  <p>Forecast by the National Weather Service in Buffalo: <a href="https://forecast.weather.gov/MapClick.php?lat=42.98&amp;lon=-78.59">Clarence</a>, <a href="https://forecast.weather.gov/MapClick.php?lat=42.85&amp;lon=-78.82">South Buffalo</a></p>
+<p id="note" role="status" hidden></p>
+<footer data-on="sky work sum"><div class="shell">
+  <p data-on="sky">Forecast by the National Weather Service: <span id="links"><a href="https://forecast.weather.gov/MapClick.php?lat=42.98&amp;lon=-78.59">Clarence</a>, <a href="https://forecast.weather.gov/MapClick.php?lat=42.85&amp;lon=-78.82">South Buffalo</a></span></p>
+  <p data-on="work" hidden>Checks clear by themselves 12 hours after the last one. The totals keep them.</p>
+  <p data-on="work" hidden>Addresses are looked up with New York State's address finder and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
   <p>Saber Construction, Buffalo, NY</p>
 </div></footer>
 <noscript><style>.top .verdict,.towns{display:none}</style><p class="shell">This page needs JavaScript. Use the Weather Service links above.</p></noscript>
-<!-- Icons: Phosphor Icons, MIT License, copyright (c) 2023 Phosphor Icons. Fonts: Source Sans 3 and Fraunces, SIL Open Font License 1.1. -->
+<!-- Icons: Phosphor Icons, MIT License, copyright (c) 2023 Phosphor Icons. Fonts: Source Sans 3 and Fraunces, SIL Open Font License 1.1. Scan codes: Lean QR, MIT License, copyright (c) 2021 David Evans. Map: MapLibre GL JS, BSD 3-Clause License, copyright (c) 2023 MapLibre contributors. -->
 <script>
 "use strict";
 {
-const HOUR = 36e5, BACK = 12, AHEAD = 96, LIKELY = 45;   // LIKELY: from 45 on, a chance of ice reads 50% or more
+const HOUR = 36e5, DAY = 24 * HOUR, BACK = 12, AHEAD = 96, LIKELY = 45;   // LIKELY: from 45 on, a chance of ice reads 50% or more
 const ZONE = "America/New_York", API = "https://api.weather.gov";
-const TOWNS = [
-  { id: "clarence", name: "Clarence", lat: 42.98, lon: -78.59 },
-  { id: "south-buffalo", name: "South Buffalo", lat: 42.85, lon: -78.82 },
-];
 const PLOW = [1, 1.5, 2, 2.5, 3, 4, 5, 6], SALT = [20, 15, 10, 5, 0, -5, -10, -20];
-const ICONS = { cold: "M248.91,77.72l-20,6.49,12.34,17a8,8,0,1,1-12.94,9.4L216,93.61l-12.34,17a8,8,0,0,1-12.94-9.4l12.34-17-20-6.49A8,8,0,0,1,188,62.5L208,69V48a8,8,0,0,1,16,0V69l20-6.49a8,8,0,0,1,4.95,15.22ZM176,192a56,56,0,1,1-88-46V40a32,32,0,0,1,64,0V146A56.23,56.23,0,0,1,176,192Zm-95.18-8h78.36A40.16,40.16,0,0,0,140,157.35a8,8,0,0,1-4-6.93V40a16,16,0,0,0-32,0V150.42a8,8,0,0,1-4,6.93A40.16,40.16,0,0,0,80.82,184Z", down: "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" };
+const ICONS = {"down": "M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z", "cold": "M248.91,77.72l-20,6.49,12.34,17a8,8,0,1,1-12.94,9.4L216,93.61l-12.34,17a8,8,0,0,1-12.94-9.4l12.34-17-20-6.49A8,8,0,0,1,188,62.5L208,69V48a8,8,0,0,1,16,0V69l20-6.49a8,8,0,0,1,4.95,15.22ZM176,192a56,56,0,1,1-88-46V40a32,32,0,0,1,64,0V146A56.23,56.23,0,0,1,176,192Zm-95.18-8h78.36A40.16,40.16,0,0,0,140,157.35a8,8,0,0,1-4-6.93V40a16,16,0,0,0-32,0V150.42a8,8,0,0,1-4,6.93A40.16,40.16,0,0,0,80.82,184Z", "x": "M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z", "plus": "M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z", "check": "M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm-34.34,77.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z", "box": "M208,28H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28Zm-4,176H52V52H204Z", "tick": "M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z", "way": "M248,121.58a15.76,15.76,0,0,1-11.29,15l-.2.06-78,21.84-21.84,78-.06.2a15.77,15.77,0,0,1-15,11.29h-.3a15.77,15.77,0,0,1-15.07-10.67L41,61.41a1,1,0,0,1-.05-.16A16,16,0,0,1,61.25,40.9l.16.05,175.92,65.26A15.78,15.78,0,0,1,248,121.58Z", "map": "M228.92,49.69a8,8,0,0,0-6.86-1.45L160.93,63.52,99.58,32.84a8,8,0,0,0-5.52-.6l-64,16A8,8,0,0,0,24,56V200a8,8,0,0,0,9.94,7.76l61.13-15.28,61.35,30.68A8.15,8.15,0,0,0,160,224a8,8,0,0,0,1.94-.24l64-16A8,8,0,0,0,232,200V56A8,8,0,0,0,228.92,49.69ZM96,176a8,8,0,0,0-1.94.24L40,189.75V62.25L95.07,48.48l.93.46Zm120,17.75-55.07,13.77-.93-.46V80a8,8,0,0,0,1.94-.23L216,66.25Z", "edit": "M230.14,70.54,185.46,25.85a20,20,0,0,0-28.29,0L33.86,149.17A19.85,19.85,0,0,0,28,163.31V208a20,20,0,0,0,20,20H92.69a19.86,19.86,0,0,0,14.14-5.86L230.14,98.82a20,20,0,0,0,0-28.28ZM91,204H52V165l84-84,39,39ZM192,103,153,64l18.34-18.34,39,39Z", "here": "M232,116h-4.72A100.21,100.21,0,0,0,140,28.72V24a12,12,0,0,0-24,0v4.72A100.21,100.21,0,0,0,28.72,116H24a12,12,0,0,0,0,24h4.72A100.21,100.21,0,0,0,116,227.28V232a12,12,0,0,0,24,0v-4.72A100.21,100.21,0,0,0,227.28,140H232a12,12,0,0,0,0-24Zm-92,87v-3a12,12,0,0,0-24,0v3a76.15,76.15,0,0,1-63-63h3a12,12,0,0,0,0-24H53a76.15,76.15,0,0,1,63-63v3a12,12,0,0,0,24,0V53a76.15,76.15,0,0,1,63,63h-3a12,12,0,0,0,0,24h3A76.15,76.15,0,0,1,140,203ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z", "pin": "M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z", "share": "M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z", "copy": "M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"};
 const $ = id => document.getElementById(id);
 
 /* ---------- Small helpers ---------- */
 const store = {
   get(key) { try { return JSON.parse(localStorage.getItem("plow-" + key)); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem("plow-" + key, JSON.stringify(value)); } catch { /* private window: go on without */ } },
+  set(key, value) { try { if (value == null) localStorage.removeItem("plow-" + key); else localStorage.setItem("plow-" + key, JSON.stringify(value)); return true; } catch { return false; /* private window or no room: go on without */ } },
 };
-// Everything from the forecast goes in as text, never as markup.
-const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k === "class") e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
+// Names, addresses and the forecast go in as text, never as markup.
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (v == null) continue; else if (k === "class") e.className = v; else if (k in e) e[k] = v; else e.setAttribute(k, v); e.append(...kids.flat(5).filter(k => k != null && k !== false)); return e; };
 const shape = (tag, props = {}, ...kids) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); e.append(...kids); return e; };
 const icon = name => shape("svg", { viewBox: "0 0 256 256", "aria-hidden": "true" }, shape("path", { d: ICONS[name] }));
 const format = options => { const f = new Intl.DateTimeFormat("en-US", { timeZone: ZONE, ...options }); return ms => f.format(ms).replace(/[\u202f ](?=[AP]M$)/, "\u00a0"); };
 const hourOf = (f => ms => ({ "12\u00a0AM": "midnight", "12\u00a0PM": "noon" })[f(ms)] ?? f(ms))(format({ hour: "numeric" })), minuteOf = format({ hour: "numeric", minute: "2-digit" }), dayOf = format({ weekday: "short" }), longDay = format({ weekday: "long" });
+const dateOf = format({ year: "numeric", month: "2-digit", day: "2-digit" }), clockHour = format({ hour: "2-digit", hourCycle: "h23" }), monthDay = format({ month: "short", day: "numeric" }), fullDay = format({ weekday: "long", month: "long", day: "numeric" });
 const nightOf = ms => (+clockHour(ms) === 0 ? ms - HOUR : ms);   // midnight goes with the evening before it: "Thu midnight" is the end of Thursday
-const dateOf = format({ year: "numeric", month: "2-digit", day: "2-digit" }), clockHour = format({ hour: "2-digit", hourCycle: "h23" });
 const deep = v => (v < 0.05 ? "0" : v < 9.95 ? String(Math.round(v * 10) / 10) : String(Math.round(v)));
 const tens = v => Math.round(v / 10) * 10 + "%";
 const range = (from, to) => Array.from({ length: Math.max(0, to - from) }, (_, n) => from + n);
+const wait = ms => new Promise(done => setTimeout(done, ms));
+const count = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+const agent = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1), machine = /iPhone|iPod|Android.*Mobile/.test(agent) ? "phone" : apple || /Android/.test(agent) ? "tablet" : "computer";
+const sends = () => navigator.share && machine !== "computer" && !window.PLOW_APP;   // the phone's own share window. On a computer, a copied link is quicker
+const uid = kind => kind + Array.from(crypto.getRandomValues(new Uint8Array(11)), b => "abcdefghjkmnpqrstuvwxyz23456789xy"[b % 32]).join("");
+// Miles between 2 spots: only to tell which of them is nearer, so a flat map will do.
+const miles = (a, b) => Math.hypot((a.lat - b.lat) * 69, (a.lon - b.lon) * 69 * Math.cos((a.lat + b.lat) * Math.PI / 360));
+// A time on Buffalo's clock, the way a date and time field wants it, and back.
+const wall = (f => ms => { const p = Object.fromEntries(f.formatToParts(ms).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`; })(new Intl.DateTimeFormat("en-US", { timeZone: ZONE, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
+const unwall = text => { const aim = Date.parse(text + "Z"); let ms = aim; for (let n = 0; n < 3; n++) ms += aim - Date.parse(wall(ms) + "Z"); return ms; };
+const midnight = ms => unwall(wall(ms).slice(0, 10) + "T00:00");
+const today = ms => dateOf(ms) === dateOf(Date.now());
+const moment = ms => (today(ms) ? "" : (Date.now() - ms < 6 * DAY && ms < Date.now() ? dayOf(ms) : monthDay(ms)) + " ") + minuteOf(ms);   // 5:12 AM, Sun 5:12 AM, Dec 3 5:12 AM
+const ago = ms => (today(ms) ? minuteOf(ms) : Date.now() - ms < 6 * DAY ? dayOf(ms) + " " + hourOf(ms) : monthDay(ms));   // the same, shorter: 5:12 AM, Sun 5 AM, Dec 3
 
-/* ---------- The 2 numbers a person can change. A shared link carries them. ---------- */
-// `kept`: the numbers saved on this phone. A link's own numbers go first, for as long as that link is open.
-// The app starts with the numbers that were on the page when it was put on the phone. On an iPhone its storage is empty then, and only the cookies come along.
+/* ---------- A short message at the bottom, and windows over the page ---------- */
+let noteTimer = 0;
+function note(text, action, run) {
+  const box = $("note");
+  (document.querySelector("dialog[open]") ?? document.body).append(box);
+  box.replaceChildren(el("span", {}, text), action ? el("button", { type: "button", onclick() { box.hidden = true; run(); } }, action) : "");
+  box.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => { box.hidden = true; }, action ? 8000 : 5000);
+}
+// body(close) gives the window's content. It goes away with its button, Escape, the phone's Back button or a tap beside it.
+let sheets = 0;
+function sheet(title, body, { closed, label = "Close" } = {}) {
+  const id = "sheet-" + ++sheets, close = () => box.close();
+  const box = el("dialog", { class: "sheet", "aria-labelledby": id });
+  box.append(el("div", { class: "sheet-head" }, el("h2", { id, tabIndex: -1 }, title), el("button", { class: "icon", type: "button", "aria-label": label, onclick: close }, icon("x"))), el("div", { class: "sheet-body" }, body(close)));
+  let down = false;   // a finger that slides out of a field doesn't close it
+  box.addEventListener("pointerdown", e => { down = e.target === box; }); box.addEventListener("click", e => { if (down && e.target === box) close(); });
+  box.addEventListener("close", () => { if (box.contains($("note"))) document.body.append($("note")); box.remove(); closed?.(); });
+  document.body.append(box); box.showModal(); $(id).focus({ preventScroll: true }); box.scrollTop = 0;
+  return { box, close };
+}
+const ask = (title, text, yes, run, no = "Cancel") => sheet(title, close => [text ? el("p", { class: "soft" }, text) : null, el("div", { class: "row" }, el("button", { class: "go", type: "button", onclick() { close(); run(); } }, yes), el("button", { class: "line", type: "button", onclick: close }, no))]);
+const field = (label, input, hint) => el("label", { class: "field" }, el("span", {}, label), input, hint ? el("small", {}, hint) : null);
+async function copy(text, done) { try { await navigator.clipboard.writeText(text); note(done); return true; } catch { return false; } }
+
+/* ---------- The numbers and places a person can change. A shared link carries them. ---------- */
+// `kept`: what is saved on this phone. A link's own numbers go first, for as long as that link is open.
+// The app starts with what was on the page when it was put on the phone. On an iPhone its storage is empty then, and only the cookies come along.
 const app = navigator.standalone || window.PLOW_APP || matchMedia("(display-mode: standalone)").matches;
-const jar = numbers => { try { if (numbers) document.cookie = `plow-set=${numbers.plow}_${numbers.salt}; path=${new URL(".", location).pathname}; max-age=31536000; SameSite=Lax`; const [, plow, salt] = /(?:^|; )plow-set=([\d.]+)_(-?\d+)/.exec(document.cookie) ?? []; return plow ? { plow, salt } : null; } catch { return null; } };   // a preview frame has no cookies
+const cookie = (name, value, days = 365) => { try { if (value !== undefined) document.cookie = `${name}=${value}; path=${new URL(".", location).pathname}; max-age=${value === "" ? 0 : days * 86400}; SameSite=Lax`; return new RegExp("(?:^|; )" + name + "=([^;]*)").exec(document.cookie)?.[1] ?? ""; } catch { return ""; } };   // a preview frame has no cookies
+const jar = numbers => { const [, plow, salt] = /^([\d.]+)_(-?\d+)$/.exec(cookie("plow-set", numbers && `${numbers.plow}_${numbers.salt}`)) ?? []; return plow ? { plow, salt } : null; };
 const link = Object.fromEntries(location.hash.slice(1).split("&").map(p => p.split("=")).filter(p => p.length === 2)), kept = store.get("set") ?? (app ? jar() : null) ?? {};
 const pick = (list, ...tries) => tries.map(v => (v == null || v === "" ? NaN : Number(v))).find(v => list.includes(v));
 const set = { plow: pick(PLOW, link.plow, kept.plow, 2), salt: pick(SALT, link.salt, kept.salt, 15) };
 if (!app) jar(set); else if (!store.get("set")) store.set("set", set);
-const hash = () => { const parts = []; if (set.plow !== 2) parts.push("plow=" + set.plow); if (set.salt !== 15) parts.push("salt=" + set.salt); return parts.length ? "#" + parts.join("&") : ""; };
+
+// The weather locations. In a link they stand as 42.98,-78.59,Clarence~42.85,-78.82,South%20Buffalo
+const FIRST = [{ name: "Clarence", lat: 42.98, lon: -78.59 }, { name: "South Buffalo", lat: 42.85, lon: -78.82 }], MOST = 6;
+const spot = (lat, lon) => { lat = Math.round(lat * 1e4) / 1e4; lon = Math.round(lon * 1e4) / 1e4; return lat >= -15 && lat <= 72 && lon >= -180 && lon <= 180 && (lat || lon) ? { lat, lon } : null; };
+const tidyTowns = list => { const seen = new Set(), good = []; for (const t of Array.isArray(list) ? list : []) { const at = t && t.lat != null && spot(+t.lat, +t.lon), name = String(t?.name ?? "").trim().slice(0, 40); if (!at || !name) continue; const id = at.lat + "," + at.lon; if (!seen.has(id) && good.length < MOST) { seen.add(id); good.push({ id, name, ...at }); } } return good; };
+const townsText = list => list.map(t => `${t.lat},${t.lon},${encodeURIComponent(t.name)}`).join("~");
+const townsFrom = text => tidyTowns(String(text ?? "").split("~").map(p => { const [lat, lon, ...name] = p.split(","); try { return { lat, lon, name: decodeURIComponent(name.join(",")) }; } catch { return null; } }));
+const home = townsText(tidyTowns(FIRST));
+const plain = () => { const parts = []; if (set.plow !== 2) parts.push("plow=" + set.plow); if (set.salt !== 15) parts.push("salt=" + set.salt); if (townsText(towns) !== home) parts.push("at=" + townsText(towns)); return parts; };
+const hash = () => { const parts = plain(); return parts.length ? "#" + parts.join("&") : ""; };   // for sharing: without the page that is open
 
 /* ---------- The forecast: National Weather Service, free and with no key ---------- */
 async function get(url) {
@@ -253,10 +538,10 @@ async function get(url) {
     } catch (e) {
       if (!left || /HTTP 4(?!29)/.test(e.message)) throw e;
     } finally { clearTimeout(timer); }
-    await new Promise(done => setTimeout(done, (3 - left) * 1500));
+    await wait((3 - left) * 1500);
   }
 }
-async function gridOf(town) {   // which square of the forecast map a town is in: that hardly ever changes
+async function gridOf(town) {   // which square of the forecast map a place is in: that hardly ever changes
   const known = store.get("grid-" + town.id);
   if (known && Date.now() - known.at < 24 * HOUR) return known.url;
   try {
@@ -315,7 +600,7 @@ const iceAt = (m, n, lead) => (m.temp[n] == null ? 0 : Math.min(90, Math.max(
 // Ice that is there stays while it is cold. Salt, sun and tires wear it off: half of the chance is gone after 12 hours. Above 32°F it melts.
 const iceOf = (m, i) => { let left = 0; return m.temp.map((temp, n) => (left = Math.max(iceAt(m, n, n - i), temp == null ? left : temp <= 32 ? left * 0.944 : temp <= 34 ? left * 0.6 : 0))); };
 
-function read(models, now) {
+function read(models, now) {   // models: 1 for each weather location, in the same order
   const live = models.filter(Boolean), all = models.map(m => { if (!m) return null; const i = Math.floor((now - m.t0) / HOUR); return { m, i, frost: iceOf(m, i), ...track(m.snow, set.plow) }; }), ok = all.filter(Boolean);
   if (!ok.length) return null;
   const busy = ok.some(({ m, i, frost }) => m.snow.slice(i, i + 24).reduce((a, b) => a + b, 0) >= 0.1 || frost.slice(i, i + 24).some(v => v >= LIKELY));
@@ -323,8 +608,8 @@ function read(models, now) {
   // The 24 hours on show: from now on, or the first snow after a quiet day.
   const start = mode === "next" ? Math.min(...ok.map(t => { const r = t.runs.find(r => r.from >= t.i); return r ? t.m.t0 + r.from * HOUR : Infinity; })) : Math.floor(now / HOUR) * HOUR;
   const when = ms => (mode === "next" ? dayOf(nightOf(ms)) + " " : "") + hourOf(ms), at = mode === "next" ? "" : "at ";
-  const towns = TOWNS.map((town, k) => {
-    const t = all[k]; if (!t) return { ...town, bad: true };
+  const list = towns.map((town, k) => {
+    const t = all[k]; if (!t) return { ...town, bad: true, wait: busy && !(town.id in state.towns) };   // wait: just added, its forecast is on the way
     const { m, runs, ground } = t, w = Math.round((start - m.t0) / HOUR), end = w + 24, time = h => m.t0 + Math.round(h) * HOUR, hours = range(w, end), nowish = mode !== "next";
     const total = hours.reduce((a, n) => a + (m.snow[n] ?? 0), 0), hit = runs.flatMap(r => r.hits.map(h => ({ h, to: r.to }))).find(x => x.h > w - (nowish ? 2 : 0) && x.h <= end);
     const temps = hours.map(n => m.temp[n]).filter(v => v != null), low = Math.min(...temps), gusts = hours.map(n => m.gust[n]).filter(v => v != null);
@@ -343,20 +628,26 @@ function read(models, now) {
       watch: [glaze >= 0.01 && `Freezing rain, ${glaze < 0.1 ? "under 0.1" : deep(glaze)} in of ice`, soon < 0 && melt > 0 && `Melted snow can refreeze from ${when(time(w + melt))}`].filter(Boolean).join(". "),
     };
   });
-  return { mode, start, towns, when, until: Math.min(...live.map(m => m.until)) };
+  return { mode, start, towns: list, when, until: Math.min(...live.map(m => m.until)) };
 }
 
-const verdict = view => [advice(view), ...view.towns.filter(t => t.bad).map(t => `No forecast for ${t.name}.`)].join(" ");
+const verdict = view => [advice(view), ...view.towns.filter(t => t.bad && !t.wait).map(t => `No forecast for ${t.name}.`)].join(" ");
+const names = list => (list.length < 3 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1));
 function advice({ mode, start, towns, until }) {
-  const ok = towns.filter(t => !t.bad), jobs = ok.filter(t => t.plow).sort((a, b) => a.plow.from - b.plow.from), icy = ok.filter(t => t.risk >= LIKELY);
-  const from = p => (p.now ? "now" : "from " + hourOf(p.at)), other = name => ok.find(t => t.name !== name);
+  const ok = towns.filter(t => !t.bad), jobs = ok.filter(t => t.plow).sort((a, b) => a.plow.from - b.plow.from), icy = ok.filter(t => t.risk >= LIKELY), rest = ok.filter(t => !t.plow);
+  const from = p => (p.now ? "now" : "from " + hourOf(p.at)), who = list => (list.length > 1 && list.length === ok.length ? (list.length === 2 ? names(list.map(t => t.name)) : `all ${list.length}`) : list.length > 3 ? `${list.length} places` : names(list.map(t => t.name)));
   if (mode === "next") {
     const day = longDay(start);
-    return jobs.length ? `No snow in the next 24 hours. Plow ${jobs.map(t => t.name).join(" and ")} ${longDay(nightOf(jobs[0].plow.at))}.` : `No plowing in the next 24 hours. Next snow ${day}.`;
+    return jobs.length ? `No snow in the next 24 hours. Plow ${who(jobs)} ${longDay(nightOf(jobs[0].plow.at))}.` : `No plowing in the next 24 hours. Next snow ${day}.`;
   }
   if (mode === "none") return `No snow in the forecast through ${longDay(until - (+clockHour(until) + 1) * HOUR)}.`;   // the last whole day that it covers
-  if (jobs.length > 1) return hourOf(jobs[0].plow.at) === hourOf(jobs[1].plow.at) || (jobs[0].plow.now && jobs[1].plow.now) ? `Plow both towns ${from(jobs[0].plow)}.` : `Plow ${jobs[0].name} ${from(jobs[0].plow)}, ${jobs[1].name} ${from(jobs[1].plow)}.`;
-  if (jobs.length) { const o = other(jobs[0].name); return `Plow ${jobs[0].name} ${from(jobs[0].plow)}.` + (o ? (o.total >= 0.1 ? ` ${o.name} stays under ${set.plow} in.` : ` No snow for ${o.name}.`) : ""); }
+  if (jobs.length) {
+    const turns = []; for (const t of jobs) { const when = from(t.plow), last = turns.at(-1); if (last?.when === when) last.list.push(t); else turns.push({ when, list: [t] }); }
+    const plow = turns.length > 1 && jobs.length > 3 ? `Plow ${who(turns[0].list)} ${turns[0].when}, then ${jobs.length - turns[0].list.length} more by ${hourOf(jobs.at(-1).plow.at)}.` : `Plow ${turns.map(t => `${who(t.list)} ${t.when}`).join(", ")}.`;
+    if (jobs.length > 1 || !rest.length) return plow;
+    const dry = rest.every(t => t.total < 0.1), others = rest.length > 1 ? "The others" : rest[0].name;
+    return plow + (dry ? ` No snow for ${rest.length > 1 ? "the others" : others}.` : ` ${others} ${rest.length > 1 ? "stay" : "stays"} under ${set.plow} in.`);
+  }
   if (icy.length) { const first = icy.reduce((a, b) => (b.frozen < a.frozen ? b : a)); return `No plowing, but ice is likely ${first.frozen <= start ? "now" : "from " + hourOf(first.frozen)}${icy.length < ok.length ? " in " + first.name : ""}.`; }
   return Math.max(...ok.map(t => t.total)) < 0.45 ? "No plowing. Hardly any snow coming." : `No plowing. Snow stays under ${set.plow} in.`;
 }
@@ -385,9 +676,11 @@ function pile(plot, t, top, rise) {
 }
 const strip = levels => { const bar = el("div", { class: "bar" }); let n = 0; while (n < 24) { let to = n; while (to < 24 && levels[to] === levels[n]) to++; if (levels[n]) bar.append(el("i", { class: levels[n], style: `left:${n / 24 * 100}%;width:${(to - n) / 24 * 100}%` })); n = to; } return bar; };
 
+const official = t => `https://forecast.weather.gov/MapClick.php?lat=${t.lat}&lon=${t.lon}`;
+const waiting = t => el("article", { class: "town wait" }, el("div", { class: "name" }, el("div", {}, el("h2", {}, t.name), el("p", {}, failed ? el("a", { href: official(t) }, "See it on weather.gov") : "Loading")), el("p", { class: "due" }, el("b", {}, "– ", el("small", {}, "in")))));
 const plots = new Map; let drawn = false;
 function townView(t, view, top, open) {
-  if (t.bad) return el("article", { class: "town" }, el("div", { class: "name" }, el("h2", {}, t.name)), el("div", { class: "fail" }, el("p", {}, `Can't get the forecast for ${t.name} right now.`), el("p", {}, el("button", { class: "again", type: "button", onclick: () => refresh() }, "Try again"))));
+  if (t.bad) return t.wait ? waiting(t) : el("article", { class: "town" }, el("div", { class: "name" }, el("h2", {}, t.name)), el("div", { class: "fail" }, el("p", {}, `Can't get the forecast for ${t.name} right now.`), el("p", {}, el("button", { class: "go", type: "button", onclick: () => refresh() }, "Try again"))));
   t.first = view.mode === "next" ? view.when(view.start) : "Now"; t.wide = view.mode === "next";
   const about = !top ? "" : CAPTION + (t.base >= 0.05 ? `, ${deep(t.base)} in so far` : ""), caption = el("figcaption", {}, about);
   const say = n => `${view.when(t.m.t0 + (t.w + n) * HOUR)}: ${deep(t.series[n])} in, ${t.m.temp[t.w + n] ?? "–"}°F, ice ${tens(t.ice[n])}, gusts ${t.m.gust[t.w + n] ?? "–"} mph`;
@@ -411,7 +704,7 @@ function townView(t, view, top, open) {
     more);
 }
 function daysView(models, now) {
-  const ok = TOWNS.map((town, k) => ({ town, m: models[k] })).filter(x => x.m); if (!ok.length) return false;
+  const ok = towns.map((town, k) => ({ town, m: models[k] })).filter(x => x.m); if (!ok.length) return false;
   const hour = Math.floor(now / HOUR) * HOUR, until = Math.min(...ok.map(x => x.m.until)), dates = [];
   for (let ms = hour; ms < until; ms += HOUR) { const d = dateOf(ms); if (dates.at(-1)?.d !== d) dates.push({ d, ms, last: ms }); dates.at(-1).last = ms; }
   const days = dates.filter((day, n) => !n || dateOf(day.last + HOUR) !== day.d).slice(0, 4);   // only days that the snow forecast covers to midnight
@@ -423,56 +716,57 @@ function daysView(models, now) {
   return days.length > 1;
 }
 
-/* ---------- The page ---------- */
-let state = store.get("sky"), busy = false, failed = false, view = null, source = "Weather Service forecast";
+/* ---------- The weather page ---------- */
+let state = store.get("sky"), busy = false, again = false, failed = false, view = null, source = "Weather Service forecast";
 if (!state || Date.now() - state.at > 24 * HOUR) state = null;   // yesterday's forecast is no help
 const draw = () => { for (const [plot, { t, top }] of plots) pile(plot, t, top, !drawn); if (plots.size) drawn = true; };
 
-function render() {
-  const now = Date.now(), models = state ? TOWNS.map(town => state.towns[town.id] ?? null) : TOWNS.map(() => null);
+const render = () => { drawSky(); drawAll(); };   // the property list shows when to plow, too
+function drawSky() {
+  const now = Date.now(), models = towns.map(town => state?.towns[town.id] ?? null);
   view = state && read(models, now); plots.clear();
   $("plow-now").textContent = set.plow + " in"; $("salt-now").textContent = set.salt + "°F"; $("plow").value = set.plow; $("salt").value = set.salt;
   $("verdict").classList.toggle("busy", busy);
-  if ($("get")) $("get").href = "get/" + hash();
+  if ($("get")) $("get").href = "get/" + (crew ? "#" + [...plain(), crewLink().split("#")[1]].join("&") : hash());   // someone on a crew list takes it along to the app
+  $("links").replaceChildren(...towns.flatMap((t, n) => [n ? ", " : "", el("a", { href: official(t) }, t.name)]));
   if (!view) {
     const boxed = window.self !== window.top || !/^(https?|file):$/.test(location.protocol);   // a file preview in a mail or chat app has no network
     $("h1").textContent = !failed ? "Getting the forecast" : boxed ? "Open this page in a browser" : "Can't reach the Weather Service";
     $("from").textContent = !failed ? "National Weather Service" : boxed ? "This preview can't load live weather." : "Check your signal, then try again."; $("stamp").className = "stamp" + (failed ? " old" : "");
-    $("towns").replaceChildren(...TOWNS.map(town => el("article", { class: "town wait" }, el("div", { class: "name" }, el("div", {}, el("h2", {}, town.name), el("p", {}, failed ? el("a", { href: `https://forecast.weather.gov/MapClick.php?lat=${town.lat}&lon=${town.lon}` }, "See it on weather.gov") : "Loading")), el("p", { class: "due" }, el("b", {}, "– ", el("small", {}, "in")))))));
+    $("towns").replaceChildren(...towns.map(waiting));
     $("days").hidden = true; return;
   }
   const issued = Math.min(...models.filter(Boolean).map(m => m.issued)), day = dateOf(issued) === dateOf(now) ? "" : dayOf(issued) + " ", old = failed || now - issued > 12 * HOUR;
   $("h1").textContent = verdict(view);
   $("from").textContent = failed ? `No connection. Forecast from ${dateOf(state.at) === dateOf(now) ? "" : dayOf(state.at) + " "}${minuteOf(state.at)}.` : `${source} from ${day}${minuteOf(issued)}` + (old ? ", so it's old" : "");
   $("stamp").className = "stamp" + (old ? " old" : "");
-  const most = Math.max(...view.towns.filter(t => !t.bad).map(t => t.series[24])), top = most >= 0.05 ? Math.max(set.plow * 1.35, most) : 0;   // 1 scale for both towns. 0: no snow to draw
+  const most = Math.max(...view.towns.filter(t => !t.bad).map(t => t.series[24])), top = most >= 0.05 ? Math.max(set.plow * 1.35, most) : 0;   // 1 scale for all of them. 0: no snow to draw
   const box = document.activeElement?.closest?.(".town"), where = box && [[...$("towns").children].indexOf(box), document.activeElement.matches(".plot") ? ".plot" : "summary"];
-  const opened = [...$("towns").children].map(town => town.querySelector("details")?.open ?? false);
-  $("towns").replaceChildren(...view.towns.map((t, k) => townView(t, view, top, opened[k] ?? false)));
+  const opened = new Set([...$("towns").children].filter(town => town.querySelector("details")?.open).map(town => town.dataset.id));
+  $("towns").replaceChildren(...view.towns.map(t => { const box = townView(t, view, top, opened.has(t.id)); box.dataset.id = t.id; return box; }));
   if (where) $("towns").children[where[0]]?.querySelector(where[1])?.focus({ preventScroll: true });
   $("days").hidden = !daysView(models, now);
   draw();
 }
 async function refresh() {
-  if (busy) return; busy = true; $("verdict").classList.add("busy");
+  if (busy) { again = true; return; } busy = true; again = false; $("verdict").classList.add("busy");
   const slow = setTimeout(() => { if (!view) { $("from").textContent = "Still trying. The connection is slow."; } }, 5000);
-  const now = Date.now(), got = await Promise.allSettled(TOWNS.map(async town => hourly(await get(await gridOf(town)), now)));
-  for (const [k, r] of got.entries()) if (r.status === "rejected") { console.warn(TOWNS[k].name + ":", r.reason); if (/HTTP 404/.test(r.reason?.message)) store.set("grid-" + TOWNS[k].id, null); }
+  const now = Date.now(), list = towns, got = await Promise.allSettled(list.map(async town => hourly(await get(await gridOf(town)), now)));
+  for (const [k, r] of got.entries()) if (r.status === "rejected") { console.warn(list[k].name + ":", r.reason); if (/HTTP 404/.test(r.reason?.message)) store.set("grid-" + list[k].id, null); }
   clearTimeout(slow); busy = false; failed = got.every(r => r.status === "rejected");
-  if (!failed) { state = { at: now, towns: Object.fromEntries(TOWNS.map((town, k) => [town.id, got[k].status === "fulfilled" ? got[k].value : null])) }; store.set("sky", state); }
-  render();
+  if (!failed) { state = { at: now, towns: Object.fromEntries(list.map((town, k) => [town.id, got[k].status === "fulfilled" ? got[k].value : null])) }; store.set("sky", state); }
+  render(); if (again) refresh();   // the locations changed in the meantime
 }
 
-const say = text => { $("say").textContent = text; $("say").hidden = false; clearTimeout(say.timer); say.timer = setTimeout(() => { $("say").hidden = true; }, 5000); };
 $("share").addEventListener("click", async () => {
   const lines = view ? view.towns.map(t => t.bad ? `${t.name}: no forecast right now` : `${t.name}: ${deep(t.total)} in${view.mode === "next" ? " " + dayOf(view.start) : ""}, ${t.do[0].toLowerCase() + t.do.slice(1)}${t.saltBrief ? ", " + t.saltBrief : ""}${t.risk >= LIKELY ? ", ice " + tens(t.risk) : ""}`) : [];
   const text = ["Plow weather, " + dayOf(Date.now()) + " " + hourOf(Date.now()), ...lines].join("\n").replace(/\u00a0/g, " "), url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname + hash() : "";
   if (navigator.share && !window.PLOW_APP) { try { await navigator.share({ title: "Plow weather", text, ...(url && { url }) }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  try { await navigator.clipboard.writeText(text + (url && "\n" + url)); say("Copied. Paste it in a text."); } catch { say("Couldn't copy it. Copy the link from the address bar."); }
+  if (!await copy(text + (url && "\n" + url), "Copied. Paste it in a text.")) note("Couldn't copy it. Copy the link from the address bar.");
 });
 for (const [id, list, unit] of [["plow", PLOW, " in"], ["salt", SALT, "°F"]]) {
   $(id).append(...list.map(v => el("option", { value: v }, v + unit)));
-  $(id).addEventListener("change", e => { set[id] = Number(e.target.value); store.set("set", set); jar(set); try { history.replaceState(null, "", location.pathname + location.search + hash()); } catch { /* a preview frame may refuse */ } render(); });
+  $(id).addEventListener("change", e => { set[id] = Number(e.target.value); store.set("set", set); jar(set); address(); render(); });
 }
 $("again").addEventListener("click", () => refresh());
 let width = 0; new ResizeObserver(() => { const w = $("towns").clientWidth; if (w !== width) { width = w; draw(); } }).observe($("towns"));
@@ -482,9 +776,680 @@ const fresh = minutes => { if (!document.hidden && Date.now() - (state?.at ?? 0)
 setInterval(() => { if (!document.hidden && view) render(); fresh(30); }, 3e5);
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (renew()) return; if (view) render(); fresh(10); });
 addEventListener("online", () => fresh(failed ? 0 : 10));
+
+/* ---------- The lists: the properties, what was done there, and what the whole crew shares ---------- */
+// places: { id, name, address, notes, lat, lon, made }   visits: { id, place, name, what: "plow" or "salt", at, by }   shared: { id: "towns" or "round", value }
+// Each row also has `updated`: when 2 phones change the same thing, the newest change wins.
+const words = (v, most) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, most);
+const at = (lat, lon) => { if (lat == null || lon == null || lat === "" || lon === "" || !spot(+lat, +lon)) return { lat: null, lon: null }; return { lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5 }; };
+const clean = {
+  places: r => { const address = words(r.address, 160), name = words(r.name, 80) || address.split(",")[0]; return name && { name, address, notes: String(r.notes ?? "").trim().slice(0, 500), ...at(r.lat, r.lon), made: +r.made || +r.updated || 0 }; },
+  visits: r => +r.at > 0 && { place: String(r.place ?? ""), name: words(r.name, 80), what: r.what === "salt" ? "salt" : "plow", at: +r.at, by: words(r.by, 30) },
+  shared: r => ({ value: r.value }),
+};
+const KINDS = Object.keys(clean), lists = {}, load = kind => { const all = store.get(kind); lists[kind] = all && typeof all === "object" ? all : {}; };
+let crew, me, unsent;   // crew: { id, code, change, full, sheet }, or null while this list is only on this phone. unsent: the changes that the crew's sheet doesn't have yet
+const reload = () => { KINDS.forEach(load); crew = store.get("crew"); me = store.get("me") ?? ""; unsent = new Set(store.get("unsent") ?? []); };
+reload();
+
+let warned = false, sums = null;
+const save = kind => { if (!store.set(kind, lists[kind]) && !warned) { warned = true; note(`This ${machine} has no room to save the list.`); } };
+function put(kind, ...all) {   // gives back the first row, as it was saved
+  const saved = all.map(row => {
+    row = { ...row, updated: Math.max(Date.now(), (lists[kind][row.id]?.updated ?? 0) + 1) };
+    if (row.gone && !crew) delete lists[kind][row.id]; else lists[kind][row.id] = row;
+    if (crew) unsent.add(kind + " " + row.id);
+    return row;
+  });
+  if (!saved.length) return;
+  if (crew) { store.set("unsent", [...unsent]); soon(); }
+  save(kind); changed();
+  return saved[0];
+}
+const drop = (kind, id) => { if (lists[kind][id]) put(kind, { ...lists[kind][id], gone: true }); };
+const changed = () => { sums = null; drawAll(); };
+
+/* ---------- What the lists say ---------- */
+// A round ends with "New round", or by itself when nothing was checked off for 12 hours.
+const REST = 12 * HOUR, SLACK = 10 * 6e4;   // SLACK: another phone's clock can run a few minutes ahead
+function sum() {
+  if (sums && Date.now() - sums.now < 3e4) return sums;
+  const now = Date.now(), places = Object.values(lists.places).filter(p => !p.gone).sort((a, b) => a.made - b.made || (a.id < b.id ? -1 : 1)), visits = Object.values(lists.visits).filter(v => !v.gone).sort((a, b) => b.at - a.at), of = new Map;
+  for (const v of visits) { if (!of.has(v.place)) of.set(v.place, []); of.get(v.place).push(v); }
+  let from = now; for (const v of visits) { if (v.at > now) continue; if (from - v.at > REST) break; from = v.at; }
+  const start = Math.max(from, +lists.shared.round?.value || 0), done = (id, what) => (of.get(id) ?? []).filter(v => v.what === what && v.at >= start && v.at <= now + SLACK);
+  return sums = { now, places, visits, of, start, open: visits.some(v => v.at >= start && v.at <= now + SLACK), done, last: (id, what) => (of.get(id) ?? []).find(v => v.what === what) };
+}
+const nameOf = v => lists.places[v.place]?.name ?? (v.name || "A property");
+const nearest = p => (p.lat == null ? null : towns.reduce((a, b) => (miles(b, p) < miles(a, p) ? b : a)));
+
+/* ---------- The weather locations ---------- */
+const savedTowns = () => { let v = lists.shared.towns?.value; try { if (typeof v === "string") v = JSON.parse(v); } catch { v = null; } return tidyTowns(v); };
+const lent = link.at && link.at !== townsText(savedTowns()) ? townsFrom(link.at) : [];   // someone else's, from the link that is open
+let towns = lent.length ? [...lent] : savedTowns(); if (!towns.length && app) towns = townsFrom(cookie("plow-at")); if (!towns.length) towns = tidyTowns(FIRST);
+const keepTowns = () => { if (!app) cookie("plow-at", townsText(towns) === home ? "" : townsText(towns)); };
+const townsRow = list => ({ id: "towns", value: list.map(({ name, lat, lon }) => ({ name, lat, lon })) });
+if (app && !lent.length && !savedTowns().length && townsText(towns) !== home) { lists.shared.towns = { ...townsRow(towns), updated: Date.now() }; save("shared"); }
+keepTowns();
+function setTowns(list, mine = true) {
+  const next = tidyTowns(list); if (!next.length) return;
+  const same = townsText(next) === townsText(towns); towns = next;
+  if (mine) { lent.length = 0; put("shared", townsRow(next)); }
+  keepTowns(); address(); if (same) return;
+  refresh(); render();
+}
+
+/* ---------- The crew's Google Sheet ---------- */
+const talk = { busy: false, again: false, problem: "", at: 0, wait: 0, timer: 0 };
+async function call(ask, { id, code } = crew) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
+  try {   // plain text and no cookies: anything else, and Google's server says no to a page from another site
+    const reply = await fetch(`https://script.google.com/macros/s/${id}/exec`, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ code, ...ask }), signal: stop.signal });
+    let got; try { got = JSON.parse(await reply.text()); } catch { throw Object.assign(new Error("not the list, HTTP " + reply.status), { kind: "other" }); }
+    if (!got?.ok) throw Object.assign(new Error(got?.detail ?? got?.error ?? "no answer"), { kind: got?.error });
+    return got;
+  } finally { clearTimeout(timer); }
+}
+const outgoing = (kind, row) => (kind === "visits" ? { ...row, name: nameOf(row), address: lists.places[row.place]?.address ?? "" } : kind === "shared" ? { ...row, value: typeof row.value === "string" ? row.value : JSON.stringify(row.value) } : row);
+function take(kind, row) {
+  if (!/^[a-z0-9][\w-]{2,39}$/i.test(row?.id ?? "")) return;
+  const mine = lists[kind][row.id], key = kind + " " + row.id;
+  if (mine && mine.updated > row.updated) return;   // ours is newer: it's on its way
+  unsent.delete(key);
+  const good = !row.gone && clean[kind](row); if (good) lists[kind][row.id] = { id: row.id, ...good, updated: +row.updated || 0 }; else delete lists[kind][row.id];
+}
+async function sync(full = Date.now() - (crew?.full ?? 0) > DAY / 2) {
+  if (!crew) return;
+  if (talk.busy) { talk.again = true; return; }
+  talk.busy = true; talk.again = false; clearTimeout(talk.timer);
+  for (const k of unsent) { const [kind, id] = k.split(" "); if (!lists[kind]?.[id]) unsent.delete(k); }
+  const to = crew, send = { places: [], visits: [], shared: [] }, sent = [...unsent].slice(0, 500).map(k => k.split(" "));
+  for (const [kind, id] of sent) send[kind].push(outgoing(kind, lists[kind][id]));
+  const stamps = sent.map(([kind, id]) => lists[kind][id].updated);
+  try {
+    const got = await call({ since: crew.change ?? 0, full, send }), before = JSON.stringify(lists.shared.towns?.value);
+    if (crew?.id !== to.id) return;
+    let news = sent.length > 0;
+    sent.forEach(([kind, id], n) => { if (lists[kind][id]?.updated !== stamps[n]) return; unsent.delete(kind + " " + id); if (lists[kind][id].gone) delete lists[kind][id]; });
+    for (const kind of KINDS) { for (const row of got[kind] ?? []) { news = true; take(kind, row); }
+      if (full) { const there = new Set((got[kind] ?? []).map(r => r.id)); for (const id of Object.keys(lists[kind])) if (!there.has(id) && !unsent.has(kind + " " + id)) { delete lists[kind][id]; news = true; } } }
+    if (!full && got.change < (to.change ?? 0)) to.full = 0; else if (full) to.full = Date.now();   // the sheet went back to an older version: get all of it next time
+    to.change = got.change; crew = to; store.set("crew", crew); store.set("unsent", [...unsent]);
+    const fixed = talk.problem || !talk.at; talk.problem = ""; talk.wait = 0; talk.at = Date.now(); if (unsent.size) talk.again = true;
+    if (news) { KINDS.forEach(save); changed(); } else if (fixed) drawAll();
+    if (!lent.length && JSON.stringify(lists.shared.towns?.value) !== before) setTowns(savedTowns().length ? savedTowns() : FIRST, false);
+  } catch (e) {
+    const problem = e.kind === "code" ? "code" : "away"; console.warn("crew list:", e);
+    if (talk.problem !== problem) { talk.problem = problem; drawAll(); }
+    talk.wait = Math.min(300, (talk.wait || 10) * 2);
+  } finally { talk.busy = false; plan(); }
+}
+const plan = () => { clearTimeout(talk.timer); if (crew) talk.timer = setTimeout(() => { if (!document.hidden || unsent.size) sync(); else plan(); }, talk.again ? 50 : talk.problem ? talk.wait * 1000 : page === "sky" ? 60000 : 20000); };
+let soonTimer = 0; const soon = () => { clearTimeout(soonTimer); soonTimer = setTimeout(sync, 600, undefined); };
+const awake = () => { if (crew && !document.hidden && (talk.problem || unsent.size || Date.now() - talk.at > 5000)) { talk.wait = 0; sync(); } };   // back in the app, or back online
+addEventListener("storage", e => { if (e.key && !/^plow-(places|visits|shared|crew|me|unsent)$/.test(e.key)) return; reload(); changed(); if (!lent.length && savedTowns().length) setTowns(savedTowns(), false); });   // the same app in another window
+
+// A crew link, or the address that Google gives for the script. Says what is wrong with anything else.
+function invite(text) {
+  text = String(text).trim();
+  const [, id, code] = /crew=([\w-]{20,})\.([^\s&#]+)/.exec(text) ?? []; if (id) { try { return { id, code: decodeURIComponent(code) }; } catch { return { id, code }; } }
+  const [, script, kind] = /script\.google\.com\/(?:a\/)?(?:macros\/)?(?:[\w.-]+\/)?s\/([\w-]{20,})\/(exec|dev)/.exec(text) ?? [];
+  if (script) return kind === "dev" ? { wrong: "That's the test address. Use the one that ends in /exec." } : { id: script };
+  if (/script\.google\.com/.test(text)) return { wrong: "That's the address of the script editor. Click Deploy, then Manage deployments, and copy the Web app URL." };
+  if (/docs\.google\.com/.test(text)) return { wrong: "That's the address of the sheet. You need the Web app URL that you get after Deploy." };
+  return { wrong: text ? "That isn't a crew link." : "Paste the link first." };
+}
+const crewLink = () => new URL("get/", location.origin + location.pathname.replace(/[^/]*$/, "")).href + `#crew=${crew.id}.${encodeURIComponent(crew.code)}`;
+// Puts this phone on a crew's list. mine: send along what is on this phone already.
+async function connect({ id, code, name, setup, mine }) {
+  const got = await call({ setup, since: 1e15 }, { id, code });   // is it there, and is the code right?
+  me = name; store.set("me", me); store.set("invite", null);
+  if (crew?.id === id) crew = { ...crew, code, full: 0 };   // the same crew with a new code: nothing on this phone gets lost
+  else {
+    if (crew) KINDS.forEach(kind => { lists[kind] = {}; });
+    if (!setup) { delete lists.shared.round; if (!mine) { lists.places = {}; lists.visits = {}; } }
+    for (const v of Object.values(lists.visits)) v.by ||= me;
+    crew = { id, code, change: 0, full: 0 }; unsent = new Set((setup ? KINDS : ["places", "visits"]).flatMap(kind => Object.keys(lists[kind]).map(key => kind + " " + key)));
+  }
+  if (/^https:\/\/docs\.google\.com\//.test(got.sheet)) crew.sheet = got.sheet;
+  KINDS.forEach(save); store.set("crew", crew); store.set("unsent", [...unsent]); talk.problem = ""; talk.at = 0;
+  await sync(true); render(); navigator.storage?.persist?.().catch(() => {});
+}
+function leave() { crew = null; unsent = new Set; lists.places = {}; lists.visits = {}; delete lists.shared.round; KINDS.forEach(save); store.set("crew", null); store.set("unsent", null); clearTimeout(talk.timer); changed(); render(); }
+
+/* ---------- Finding an address ---------- */
+// New York State's own address finder first. It has every address in the state. OpenStreetMap for towns, for other states, and when the first one is down.
+const STATE = "https://nysgeohub.ny.gov/arcgis/rest/services/Geocoder/NYS_Geocoder/GeocodeServer/", OPEN = "https://nominatim.openstreetmap.org/";
+let asked = 0;
+async function fetchJson(url) { const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000); try { const reply = await fetch(url, { signal: stop.signal }); if (!reply.ok) throw new Error("HTTP " + reply.status); return await reply.json(); } finally { clearTimeout(timer); } }
+const askMap = async path => { const early = asked + 1100 - Date.now(); asked = Math.max(Date.now(), asked + 1100); if (early > 0) await wait(early); return fetchJson(OPEN + path); };   // they allow 1 question a second
+const tidyAddress = text => String(text ?? "").replace(/, (NY|New York),? (\d{5})/, ", NY $2").trim();
+async function byState(text) {
+  const near = towns[0], got = await fetchJson(STATE + "findAddressCandidates?" + new URLSearchParams({ f: "json", outSR: "4326", maxLocations: "12", location: `${near.lon},${near.lat}`, SingleLine: text }));
+  if (!Array.isArray(got.candidates)) throw new Error("no list");
+  return got.candidates.map(c => ({ address: tidyAddress(c.address), score: +c.score, loose: /^\d/.test(text) && !/^\d/.test(c.address), ...at(c.location?.y, c.location?.x) }));   // loose: the street, but not that number
+}
+async function byMap(text) {
+  const got = await askMap("search?" + new URLSearchParams({ format: "jsonv2", addressdetails: "1", limit: "6", countrycodes: "us", viewbox: "-79.9,43.5,-77.9,42.0", q: text }));
+  return got.map(r => { const a = r.address ?? {}, town = a.city ?? a.town ?? a.village ?? a.hamlet ?? a.municipality ?? "", street = [a.house_number, a.road].filter(Boolean).join(" "); return { town: String(r.name ?? "").replace(/^(Town|City|Village) of /, ""), zip: a.postcode, exact: Boolean(a.house_number), address: street ? [street, town, a.state === "New York" ? "NY " + (a.postcode ?? "") : a.state].filter(Boolean).join(", ").trim() : [r.name, town !== r.name && town, a.county, a.state].filter(Boolean).join(", "), score: 95, ...at(r.lat, r.lon) }; });
+}
+// The same spot can come back a few times, under different town names. The nearest of equals goes first: there's a Main St in every town.
+function sift(list, least) {
+  const good = []; for (const c of list.filter(c => c.lat != null && c.score >= least).sort((a, b) => !!a.loose - !!b.loose || b.score - a.score || b.address.length - a.address.length)) if (!good.some(g => miles(g, c) < 0.03 || g.address === c.address)) good.push(c);
+  const top = good[0]?.score ?? 0; for (const c of good) c.away = Math.min(...towns.map(t => miles(t, c)));
+  return good.filter(c => c.score >= top - 6 && !c.loose === !good[0].loose).sort((a, b) => a.away - b.away).slice(0, 5);
+}
+async function findAddress(text) {
+  let down = null, close = [];
+  try { close = sift(await byState(text), 80); if (close.length && !close[0].loose) return close; } catch (e) { down = e; console.warn("address finder:", e); }
+  try { const list = sift((await byMap(text)).filter(r => r.exact || !/^\d/.test(text)), 0); return list.length ? list : close; } catch (e) { if (down) throw e; return close; }
+}
+async function findTown(text) {
+  let down = null;
+  if (!/^\d+\s+\D/.test(text)) try { const list = sift(await byMap(/^\d{5}$/.test(text) || /,|\b[A-Z]{2}\b/.test(text) ? text : text + ", New York"), 0); if (list.length) return list.map(c => ({ ...c, name: /^\d{5}$/.test(c.town ?? "") ? [c.address.split(", ").find(p => !/^\d/.test(p)), c.town].filter(Boolean).join(" ") : c.town || c.address.split(",")[0] })); } catch (e) { down = e; console.warn("town finder:", e); }
+  try { return sift(await byState(text), 75).map(c => ({ ...c, name: c.address.split(",")[0] })); } catch (e) { if (down) throw e; return []; }
+}
+const whereAmI = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ ...at(p.coords.latitude, p.coords.longitude), rough: p.coords.accuracy }), no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 20000 }); });
+const noPlace = e => (e?.code === 1 ? "Location is off for this app. Turn it on in the phone's settings." : "Can't tell where you are right now.");
+async function addressAt(place) {   // the address for a spot on the map. It's only a help, so no answer is fine
+  try { const { address: a } = await fetchJson(STATE + "reverseGeocode?" + new URLSearchParams({ f: "json", outSR: "4326", location: `${place.lon},${place.lat}` })); const text = a?.Match_addr ?? a?.LongLabel ?? [a?.Address ?? a?.Street, a?.City, a?.State ?? a?.Region].filter(Boolean).join(", "); if (text) return tidyAddress(text); } catch (e) { console.warn("address of a spot:", e); }
+  return "";
+}
+
+/* ---------- Properties: the list to check off ---------- */
+const WORK = { plow: "Plowed", salt: "Salted" };
+let left = "all";   // or "plow" or "salt": only what isn't done yet
+
+function check(id, what) {
+  const p = lists.places[id]; if (!p) return;
+  const v = put("visits", { id: uid("v"), place: id, name: p.name, what, at: Date.now(), by: crew ? me : "" });
+  note(`${WORK[what]}: ${p.name}`, "Undo", () => drop("visits", v.id));
+}
+const byWhom = v => (v.by ? ", " + v.by : "");
+// One of the 2 boxes. The same box is in the list and on the map.
+function tick(id, what) {
+  const mark = el("span"), small = el("small"); let done = null, was = "";
+  const box = el("button", { class: "tick " + what, type: "button", role: "checkbox", onclick: () => (done ? openCheck(done) : check(id, what)) }, mark, el("span", {}, el("b", {}, WORK[what]), small));
+  return { box, update() {
+    const s = sum(), list = s.done(id, what), before = s.last(id, what); done = list[0] ?? null;
+    const text = done ? (list.length > 1 ? list.length + "x, " : "") + moment(done.at) + byWhom(done) : before ? "Last " + ago(before.at) : "", now = Boolean(done) + text + nameOf({ place: id });
+    if (now === was) return; was = now;
+    mark.replaceChildren(icon(done ? "check" : "box")); small.textContent = text; small.hidden = !text;
+    box.setAttribute("aria-checked", Boolean(done)); box.setAttribute("aria-label", `${WORK[what]}${text ? " " + text : ""}, ${nameOf({ place: id })}`);
+  } };
+}
+function row(id) {
+  const name = el("b"), address = el("span"), tip = el("span", { class: "tip" }), ticks = [tick(id, "plow"), tick(id, "salt")];
+  const box = el("div", { class: "job" }, el("button", { class: "who", type: "button", onclick: () => openPlace(id) }, name, address, tip), el("div", { class: "ticks" }, ticks.map(t => t.box)));
+  return { box, update() {
+    const p = lists.places[id]; name.textContent = p.name; address.textContent = p.address; address.hidden = !p.address || p.address === p.name; tip.textContent = p.notes; tip.hidden = !p.notes;
+    ticks.forEach(t => t.update());
+  } };
+}
+const rows = new Map; let plan4 = "";   // the rows stay the same elements, so a tap still counts while the list changes around it
+function drawWork() {
+  const s = sum(), all = s.places, n = all.length, has = what => all.filter(p => s.done(p.id, what).length).length, plowed = has("plow"), salted = has("salt");
+  $("work-h1").textContent = n ? "Properties" : crew && !talk.at && !talk.problem ? "Getting the crew's list" : "Which lots do you plow?"; $("work-h1").className = n ? "unseen" : "";
+  $("work-score").hidden = !n; $("work-plowed").textContent = `${plowed} of ${n}`; $("work-salted").textContent = `${salted} of ${n}`; $("work-plow").style.width = n ? plowed / n * 100 + "%" : 0; $("work-salt").style.width = n ? salted / n * 100 + "%" : 0;
+  $("work-tools").hidden = !n; $("round").hidden = !s.open;
+  for (const b of $("work-left").children) { b.setAttribute("aria-pressed", b.value === left); if (b.value !== "all") b.lastChild.textContent = n - (b.value === "plow" ? plowed : salted); }
+  drawCrewLine();
+  for (const id of rows.keys()) if (!all.some(p => p.id === id)) rows.delete(id);
+  for (const p of all) { if (!rows.has(p.id)) rows.set(p.id, row(p.id)); rows.get(p.id).update(); }
+  const groups = [...towns.map(t => ({ t, list: all.filter(p => nearest(p) === t) })), { t: null, list: all.filter(p => p.lat == null) }].map(g => ({ ...g, list: g.list.filter(p => left === "all" || !s.done(p.id, left).length) })).filter(g => g.list.length);
+  const when = g => { const t = view?.towns.find(x => x.id === g.t?.id); return t && !t.bad ? { text: t.do, hot: Boolean(t.plow) } : { text: "", hot: false }; };
+  const next = JSON.stringify([n, left, finding, groups.map(g => [g.t?.name, when(g), g.list.map(p => p.id)])]); if (next === plan4) return; plan4 = next;   // nothing moved
+  const held = document.activeElement, inside = $("work").contains(held);
+  $("work").replaceChildren(...(!n ? [el("section", { class: "empty" }, el("div", { class: "shell" }, el("p", {}, "Add each place you plow. Check it off when it's plowed or salted. It goes on the map and counts in the totals."),
+      el("div", { class: "row" }, el("button", { class: "go", type: "button", onclick: () => placeForm() }, icon("plus"), "Add a property"), el("button", { class: "line", type: "button", onclick: addSeveral }, "Add several at once")))) ]
+    : !groups.length ? [el("section", { class: "empty" }, el("div", { class: "shell" }, el("p", {}, left === "plow" ? "Nothing left to plow in this round." : "Nothing left to salt in this round.")))]
+    : [...groups.map(g => { const w = when(g); return el("section", { class: "group" }, el("div", { class: "shell" },
+        el("div", { class: "area" }, el("h2", {}, g.t ? g.t.name : "Not on the map yet"), g.t ? (w.text ? el("p", { class: w.hot ? "hot" : "" }, w.text) : null) : el("button", { class: "text", type: "button", disabled: finding, onclick: findAll }, finding ? "Looking up addresses" : "Look up the addresses")),
+        ...g.list.map(p => rows.get(p.id).box))); }), left === "all" ? el("section", { class: "group more" }, el("div", { class: "shell" }, el("button", { class: "text", type: "button", onclick: addSeveral }, "Add several at once"))) : null].filter(Boolean)));
+  if (inside && held.isConnected) held.focus({ preventScroll: true });
+}
+
+/* ---------- One check, one visit ---------- */
+function openCheck(v) {
+  const again = v.what === "plow" ? "Plowed again just now" : "Salted again just now";
+  sheet(`${WORK[v.what]}: ${nameOf(v)}`, close => [el("p", {}, moment(v.at) + byWhom(v)),
+    el("div", { class: "stack" }, el("button", { class: "go", type: "button", onclick() { close(); check(v.place, v.what); } }, again),
+      el("button", { class: "line", type: "button", onclick() { close(); visitForm(v); } }, "Change the time"),
+      el("button", { class: "line", type: "button", onclick() { close(); takeBack(v); } }, "Take the check off"))]);
+}
+function takeBack(v) { const was = lists.visits[v.id]; if (!was) return; drop("visits", v.id); note(`Took it off: ${nameOf(v)}`, "Undo", () => put("visits", { ...was, gone: undefined })); }
+function visitForm(v) {   // v without an id: a new one, for a visit that nobody checked off at the time
+  sheet(v.id ? "Change this visit" : "Add an earlier visit", close => {
+    const what = el("div", { class: "pair", role: "radiogroup", "aria-label": "Work" }, Object.keys(WORK).map(k => el("label", { class: k }, el("input", { type: "radio", name: "what", value: k, checked: k === (v.what ?? "plow") }), WORK[k])));
+    const when = el("input", { type: "datetime-local", value: wall(v.at ?? Date.now()), max: wall(Date.now() + DAY), required: true }), who = el("input", { type: "text", value: v.by ?? me, maxLength: 30, autocomplete: "off" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true });
+    return [el("p", { class: "soft" }, nameOf(v)), el("form", { onsubmit(e) {
+      e.preventDefault(); const time = unwall(when.value);
+      if (!when.value || isNaN(time) || time > Date.now() + 6e4) { wrong.textContent = "Pick a time that isn't in the future."; wrong.hidden = false; return; }
+      close(); put("visits", { ...v, id: v.id ?? uid("v"), name: nameOf(v), what: what.querySelector(":checked").value, at: v.at && wall(v.at) === when.value ? v.at : time, by: words(who.value, 30) }); note("Saved.");
+    } }, what, field("When", when), field("Who", who), wrong, el("div", { class: "row" }, el("button", { class: "go", type: "submit" }, "Save"), v.id ? el("button", { class: "line", type: "button", onclick() { close(); takeBack(v); } }, "Delete it") : null))];
+  });
+}
+$("round").addEventListener("click", () => {
+  const s = sum(), open = s.places.filter(p => !s.done(p.id, "plow").length).length;
+  ask("Start a new round?", [open && open < s.places.length ? `${open} of ${s.places.length} aren't checked as plowed. ` : "", crew ? "All checks clear on everyone's phone. " : "All checks clear. ", "The log and the totals stay."].join(""), "New round", () => { const was = lists.shared.round; put("shared", { id: "round", value: Date.now() }); note("New round. All checks are clear.", "Undo", () => put("shared", { id: "round", value: was?.value ?? 0 })); });
+});
+for (const b of $("work-left").children) b.addEventListener("click", () => { left = b.value; drawWork(); });
+
+/* ---------- One property ---------- */
+const directions = p => { const to = p.lat == null ? encodeURIComponent(p.address) : `${p.lat},${p.lon}`; return apple ? `https://maps.apple.com/?dirflg=d&daddr=${to}` : `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${to}`; };
+const wayTo = (p, kind = "go") => (p.lat != null || p.address ? el("a", { class: kind, href: directions(p), target: "_blank", rel: "noopener" }, icon("way"), "Directions") : null);
+function openPlace(id) {
+  const p = lists.places[id]; if (!p) return;
+  sheet(p.name, close => {
+    const past = el("div", { class: "past" }); let most = 6;
+    const fill = () => { const list = sum().of.get(id) ?? []; past.replaceChildren(...(list.length ? list.slice(0, most).map(v => el("button", { type: "button", onclick() { close(); visitForm(v); } }, el("b", { class: v.what }, WORK[v.what]), el("span", {}, moment(v.at) + byWhom(v)))) : [el("p", { class: "soft" }, "Nothing yet.")]), ...(list.length > most ? [el("button", { class: "text", type: "button", onclick() { most += 20; fill(); } }, `Show more, ${list.length} in all`)] : [])); };
+    fill();
+    return [p.address && p.address !== p.name ? el("p", { class: "soft" }, p.address) : null, p.notes ? el("p", { class: "said" }, p.notes) : null,
+      el("div", { class: "row" }, wayTo(p), p.lat == null ? null : el("button", { class: "line", type: "button", onclick() { close(); showOnMap(id); } }, icon("map"), "Show on the map"), el("button", { class: "line", type: "button", onclick() { close(); placeForm(id); } }, icon("edit"), "Edit")),
+      el("h3", {}, "What was done"), past, el("div", {}, el("button", { class: "text", type: "button", onclick() { close(); visitForm({ place: id }); } }, "Add an earlier visit"))];
+  });
+}
+// Adds a property or changes one. It looks the address up when you save.
+function placeForm(id, draft = {}) {
+  const old = lists.places[id], p = { name: "", address: "", notes: "", lat: null, lon: null, ...old, ...draft }; let looked = p.lat == null ? null : p.address;   // the address that the spot on the map belongs to
+  sheet(old ? "Edit the property" : "Add a property", close => {
+    const address = el("input", { type: "text", value: p.address, maxLength: 160, autocomplete: "off", placeholder: "4401 Main St, Amherst", enterKeyHint: "done" }), name = el("input", { type: "text", value: p.name, maxLength: 80, autocomplete: "off" }), notes = el("textarea", { value: p.notes, maxLength: 500, placeholder: "Gate code, where to pile the snow", rows: 2 });
+    const where = el("p", { class: "soft spot" }), out = el("div", { class: "pick", role: "status" }), go = el("button", { class: "go", type: "submit" }, "Save");
+    const tell = () => { where.textContent = p.lat == null ? "" : p.hand ? "On the map where you put it." : "On the map."; where.hidden = p.lat == null; };
+    const now = () => Object.assign(p, { address: words(address.value, 160), name: words(name.value, 80), notes: notes.value.trim() });
+    const finish = () => {
+      close(); const row = { ...old, id: id ?? uid("p"), name: p.name || p.address.split(",")[0] || "Property", address: p.address, notes: p.notes, lat: p.lat, lon: p.lon, made: old?.made ?? Date.now() }; put("places", row);
+      if (old) note("Saved."); else note(`Added ${row.name}.`, "Add another", () => placeForm());
+    };
+    const use = c => { Object.assign(p, { lat: c.lat, lon: c.lon, address: p.address.includes(",") && !c.loose ? p.address : c.address }); finish(); };
+    const anyway = () => el("button", { type: "button", onclick() { p.lat = p.lon = null; finish(); } }, "Save it without a spot on the map");
+    async function save(e) {
+      e.preventDefault(); now(); out.replaceChildren();
+      if (!p.address && !p.name && p.lat == null) { out.append(el("p", { class: "wrong" }, "Type the address or a name.")); address.focus(); return; }
+      if (!p.address || p.hand || (p.lat != null && p.address === looked)) return finish();
+      go.disabled = true; go.textContent = "Looking it up";
+      let list, down = false; try { list = await findAddress(p.address); } catch { down = true; list = []; }
+      go.disabled = false; go.textContent = "Save"; if (!go.isConnected) return;
+      if (list.length === 1 && !list[0].loose) return use(list[0]);
+      out.append(el("p", { class: "wrong" }, down ? "Can't look up the address right now. Check your signal." : !list.length ? "Can't find that address. Check the spelling and add the town, or pick the spot on the map." : list[0].loose ? "Found the street, but not that number. Is it here?" : "Which one is it?"),
+        ...list.map(c => el("button", { type: "button", onclick: () => use(c) }, c.address)), anyway());
+      out.scrollIntoView({ block: "nearest" });
+    }
+    tell();
+    return [el("form", { onsubmit: save }, field("Address", address), field("Name", name, "Leave it empty to use the address."), field("Notes", notes), where,
+      el("div", { class: "row" }, el("button", { class: "line", type: "button", async onclick(e) {
+          const b = e.currentTarget, text = b.lastChild; b.disabled = true; text.textContent = "Finding you";
+          try { const spot = await whereAmI(); Object.assign(p, { lat: spot.lat, lon: spot.lon, hand: true }); const found = address.value.trim() ? "" : await addressAt(spot); if (found && !address.value.trim()) address.value = found; tell(); if (spot.rough > 60) out.replaceChildren(el("p", {}, "The phone is only sure to about " + Math.round(spot.rough * 3.3 / 50) * 50 + " feet. Check the spot on the map.")); } catch (err) { out.replaceChildren(el("p", { class: "wrong" }, noPlace(err))); }
+          b.disabled = false; text.textContent = "I'm there now";
+        } }, icon("here"), el("span", {}, "I'm there now")),
+        el("button", { class: "line", type: "button", onclick() { now(); close(); pickSpot(p, spot => placeForm(id, { ...p, ...(spot && { ...spot, hand: true }) })); } }, icon("pin"), "Pick on map")),
+      out, el("div", { class: "row" }, go, old ? el("button", { class: "text", type: "button", onclick() { close(); remove(id); } }, "Delete the property") : null))];
+  });
+}
+function remove(id) {
+  const p = lists.places[id], n = (sum().of.get(id) ?? []).length;
+  ask(`Delete ${p.name}?`, (crew ? "It goes away on everyone's phone. " : "") + (n ? `Its ${count(n, "visit")} ${n === 1 ? "stays" : "stay"} in the totals.` : ""), "Delete it", () => { put("visits", ...(sum().of.get(id) ?? []).filter(v => v.name !== p.name).map(v => ({ ...v, name: p.name }))); drop("places", id); note(`Deleted ${p.name}.`, "Undo", () => put("places", { ...p, gone: undefined })); });
+}
+/* ---------- Several at once ---------- */
+// "Main St Plaza, 4401 Main St, Amherst" or just the address. From a spreadsheet, the name and the address come with a tab between them.
+function readLine(line) {
+  const text = line.trim(); if (!text) return null;
+  const [first, ...more] = text.split(/\t+/).map(t => t.trim()).filter(Boolean); if (more.length) return /^\d/.test(first) ? { name: "", address: [first, ...more].join(", ") } : { name: first, address: more.join(", ") };
+  const [a, ...b] = text.split(","); return !/^\s*\d/.test(a) && b.length && /\d/.test(b.join(",")) ? { name: a.trim(), address: b.join(",").trim() } : /\d/.test(text) || b.length ? { name: "", address: text } : { name: text, address: "" };
+}
+function addSeveral() {
+  sheet("Add several at once", close => {
+    const box = el("textarea", { rows: 7, placeholder: "Main St Plaza, 4401 Main St, Amherst\n55 Sheridan Dr, Clarence", autocomplete: "off", spellcheck: false }), wrong = el("p", { class: "wrong", role: "alert", hidden: true });
+    return [el("form", { onsubmit(e) {
+      e.preventDefault(); const list = box.value.split("\n").map(readLine).filter(Boolean).slice(0, 300), known = new Set(sum().places.map(p => (p.address || p.name).toLowerCase())), fresh = list.filter(p => { const key = (p.address || p.name).toLowerCase(); if (known.has(key)) return false; known.add(key); return true; });
+      if (!fresh.length) { wrong.textContent = list.length ? "Those are all on the list already." : "Type or paste at least one address."; wrong.hidden = false; return; }
+      close(); const now = Date.now(); put("places", ...fresh.map((p, n) => ({ id: uid("p"), name: words(p.name, 80) || words(p.address, 160).split(",")[0], address: words(p.address, 160), notes: "", lat: null, lon: null, made: now + n })));
+      findAll();
+    } }, field("One property on each line", box, "The address is enough. To give it a name, put the name first, then a comma. You can paste a list from a spreadsheet, too."), wrong, el("div", { class: "row" }, el("button", { class: "go", type: "submit" }, "Add them")))];
+  });
+}
+let finding = false;
+async function findAll() {
+  const list = sum().places.filter(p => p.lat == null && p.address); if (finding || !list.length) return; finding = true; drawAll();
+  let found = 0, down = 0;
+  for (const p of list) {
+    try { const hits = await findAddress(p.address), now = lists.places[p.id]; if (hits.length === 1 && !hits[0].loose && now && !now.gone && now.lat == null && now.address === p.address) { put("places", { ...now, lat: hits[0].lat, lon: hits[0].lon }); found++; } down = 0; }
+    catch { if (++down > 1) break; }
+    note(`Looking up addresses: ${list.indexOf(p) + 1} of ${list.length}`);
+  }
+  finding = false; drawAll(); const open = list.length - found;
+  note(down > 1 ? "Can't look up addresses right now. Check your signal." : !open ? (found === 1 ? "It's on the map." : `All ${found} are on the map.`) : `${found} on the map, ${open} not found. Tap ${open === 1 ? "it" : "one"} to add the town or pick the spot.`);
+}
+
+/* ---------- Weather locations: the window for changing them ---------- */
+function openTowns() {
+  sheet("Weather locations", () => {
+    const list = el("ul", { class: "places" }), out = el("div", { class: "pick", role: "status" }), full = el("p", { class: "soft" }, `${MOST} is the most it can show. Remove one to add another.`);
+    const input = el("input", { type: "text", maxLength: 120, autocomplete: "off", placeholder: "Amherst, 14221 or an address", enterKeyHint: "search" }), find = el("button", { class: "go", type: "submit" }, "Find it"), here = el("button", { class: "line", type: "button", onclick: useHere }, icon("here"), el("span", {}, "Use where I am"));
+    const form = el("form", { onsubmit: search }, field("Add a location", input), out, el("div", { class: "row" }, find, here));
+    const show = () => { list.replaceChildren(...towns.map(t => el("li", {}, el("span", {}, t.name), towns.length > 1 ? el("button", { class: "icon", type: "button", "aria-label": "Remove " + t.name, onclick() { const was = towns; setTowns(towns.filter(x => x.id !== t.id)); show(); note(`Removed ${t.name}.`, "Undo", () => { setTowns(was); show(); }); } }, icon("x")) : null))); form.hidden = towns.length >= MOST; full.hidden = !form.hidden; };
+    const wrong = text => out.replaceChildren(el("p", { class: "wrong" }, text));
+    async function add(c) {   // asks the Weather Service first: it only covers the United States
+      const place = spot(c.lat, c.lon), id = place.lat + "," + place.lon; find.disabled = here.disabled = true;
+      try {
+        const p = (await get(`${API}/points/${place.lat},${place.lon}`)).properties, name = c.name ?? p.relativeLocation?.properties?.city ?? "My location"; store.set("grid-" + id, { url: p.forecastGridData, at: Date.now() });
+        if (towns.some(t => t.id === id || miles(t, place) < 0.5 && t.name === name)) wrong(`${name} is on the list already.`);
+        else { setTowns([...towns, { name, ...place }]); show(); input.value = ""; out.replaceChildren(); note(`Added ${name}.`); }
+      } catch (e) { wrong(/HTTP 4/.test(e.message) ? "The National Weather Service has no forecast for that spot." : "Can't check that spot right now. Check your signal."); }
+      find.disabled = here.disabled = false;
+    }
+    async function search(e) {
+      e.preventDefault(); const text = words(input.value, 120); if (!text) return input.focus();
+      find.disabled = true; find.textContent = "Looking"; let hits = null; try { hits = await findTown(text); } catch { /* says so below */ } find.disabled = false; find.textContent = "Find it";
+      if (!hits) wrong("Can't look it up right now. Check your signal."); else if (!hits.length) wrong("Can't find that. Try the town and the state, or a ZIP code.");
+      else out.replaceChildren(...hits.map(c => el("button", { type: "button", onclick: () => add(c) }, el("span", {}, el("b", {}, c.name), c.address && c.address !== c.name ? el("small", {}, c.address) : null), icon("plus"))));
+    }
+    async function useHere() { const text = here.lastChild; here.disabled = true; text.textContent = "Finding you"; try { await add(await whereAmI()); } catch (e) { wrong(noPlace(e)); } here.disabled = false; text.textContent = "Use where I am"; }
+    show();
+    return [crew ? el("p", { class: "soft" }, "Everyone on the crew list gets the same ones.") : null, list, form, full];
+  });
+}
+$("where").addEventListener("click", openTowns);
+
+/* ---------- The crew: who shares this list ---------- */
+function drawCrewLine() {
+  const n = unsent.size, waits = n ? ` ${count(n, "change")} ${n === 1 ? "waits" : "wait"} on this ${machine}.` : "", bad = Boolean(crew && talk.problem);
+  $("crew-text").textContent = !crew ? `Only on this ${machine}.` : talk.problem === "code" ? `This ${machine} is off the crew list. Ask for the new link.` : bad ? (navigator.onLine === false ? "No signal." : "Can't reach the crew list.") + (waits || " It keeps trying.") : talk.at ? "The whole crew sees this list." : "Getting the crew's list.";
+  $("crew-line").className = "crew" + (bad ? " old" : ""); $("crew-open").textContent = crew ? "Crew" : "Share with the crew";
+}
+$("crew-open").addEventListener("click", () => openCrew());
+const problemOf = e => e.wrong ?? ({ code: "That crew link is out of date. Ask for the new one.", setup: "That sheet isn't set up yet. Use the steps for setting it up.", busy: "The sheet is busy. Try again in a few seconds.", other: "Google answers there, but not with the crew list. Check that Who has access is set to Anyone.", script: "The script in the sheet stopped: " + e.message }[e.kind] ?? "Can't reach it. Check your signal, and check that Who has access is set to Anyone.");
+function openCrew() {
+  if (!crew) return sheet("Share with the crew", close => {
+    const input = el("input", { type: "text", autocomplete: "off", placeholder: "Paste it here" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true });
+    return [el("h3", {}, "Do you have a crew link?"), el("form", { onsubmit(e) { e.preventDefault(); const to = invite(input.value); if (!to.wrong && !to.code) to.wrong = "That's the address from Google. Use it in the last step of the setup below."; if (to.wrong) { wrong.textContent = to.wrong; wrong.hidden = false; return; } close(); openJoin(to); } }, field("Crew link", input), wrong, el("div", { class: "row" }, el("button", { class: "go", type: "submit" }, "Join the crew"))),
+      el("h3", { class: "next" }, "Are you the one in charge?"), el("p", { class: "soft" }, "Set the list up once and everyone sees the same properties and checks. It's kept in a Google Sheet that you own. That takes about 5 minutes on a computer."), el("div", {}, el("button", { class: "line", type: "button", onclick() { close(); openSetup(); } }, "Set it up"))];
+  });
+  sheet("The crew list", close => {
+    const url = crewLink(), name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "off" }), off = talk.problem === "code";
+    return [el("p", { class: off || talk.problem ? "wrong" : "soft" }, off ? "The crew code was changed, so this list stands still." : talk.problem ? "Can't reach the crew list right now. It keeps trying, and your checks are safe on this " + machine + "." : "Up to date. Everyone on the list sees the same properties, checks and totals."),
+      off ? getBack(close)
+      : [el("h3", {}, "Add someone"), el("div", { class: "scan" }, scanCode(url), el("div", {}, el("p", {}, "They scan this or open the link, put the app on their phone and type their name."), el("p", { class: "soft" }, "Anyone with the link can see and change the list. Only send it to your crew."))),
+        el("div", { class: "row" }, el("button", { class: "go", type: "button", async onclick() { if (sends()) { try { await navigator.share({ title: "Join the plow crew's list", url }); } catch { /* closed again */ } } else if (!await copy(url, "Copied the crew link.")) note("Couldn't copy the link."); } }, icon("share"), "Send the crew link"), crew.sheet ? el("a", { class: "line", href: crew.sheet, target: "_blank", rel: "noopener" }, "Open the Google Sheet") : null)],
+      el("form", { class: "next", onsubmit(e) { e.preventDefault(); me = words(name.value, 30) || me; store.set("me", me); note(`You show up as ${me}.`); } }, field("Your name on the list", name), el("div", {}, el("button", { class: "line", type: "submit" }, "Save the name"))),
+      el("div", {}, el("button", { class: "text", type: "button", onclick() { close(); ask("Leave the crew list?", `The properties and the log come off this ${machine}. The crew keeps them.` + (unsent.size ? ` ${count(unsent.size, "change")} from this ${machine} didn't get through yet and would be lost.` : ""), "Leave it", () => { leave(); note("You left the crew list."); }); } }, "Leave the crew list"))];
+  });
+}
+// After the code was changed in the sheet: the owner types the new code, the others paste the new link.
+function getBack(close) {
+  const input = el("input", { type: "text", autocomplete: "off" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Get back on the list");
+  return el("form", { async onsubmit(e) {
+    e.preventDefault(); const text = input.value.trim(), to = invite(text); if (!text) return input.focus();
+    if (to.id && to.code && to.id !== crew.id) { close(); return openJoin(to); }
+    go.disabled = true; wrong.hidden = true;
+    try { await connect({ id: crew.id, code: to.code ?? text, name: me }); close(); note("You're back on the crew list."); }
+    catch (x) { console.warn("back:", x); wrong.textContent = x.kind === "code" ? "That isn't the new code." : problemOf(x); wrong.hidden = false; go.disabled = false; }
+  } }, field("New crew link or crew code", input, "The owner finds the code in the Google Sheet, on the Settings tab."), wrong, el("div", {}, go));
+}
+function openJoin(to) {
+  const mine = sum().places.length, same = crew?.id === to.id;
+  if (same && crew.code === to.code && !talk.problem) return note("You're on this crew list already.");
+  sheet(same ? "Get back on the crew list" : crew ? "Switch to this crew list?" : "Join the crew list", close => {
+    const name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "given-name", required: true }), too = el("input", { type: "checkbox", checked: true }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Join");
+    return [el("p", { class: "soft" }, (crew && !same ? `The list that is on this ${machine} now goes away. ` : "") + "You'll see the properties to plow, and everyone sees what you check off."), el("form", { async onsubmit(e) {
+      e.preventDefault(); const who = words(name.value, 30); if (!who) return name.focus();
+      go.disabled = true; go.textContent = "Joining"; wrong.hidden = true;
+      try { await connect({ ...to, name: who, mine: mine > 0 && (crew ? false : too.checked) }); close(); go2("work"); note(talk.problem ? "You're on the crew list. It loads when there's signal." : "You're on the crew list."); }
+      catch (x) { console.warn("join:", x); wrong.textContent = problemOf(x); wrong.hidden = false; go.disabled = false; go.textContent = "Join"; }
+    } }, field("Your name", name, "It goes next to what you check off."), mine && !crew ? el("label", { class: "check" }, too, el("span", {}, `Also add the ${mine === 1 ? "property that is" : mine + " properties that are"} on this ${machine}`)) : null, wrong, el("div", { class: "row" }, go, el("button", { class: "line", type: "button", onclick() { store.set("invite", null); close(); } }, "Don't join")))];
+  });
+}
+// The one-time setup, done by the person who owns the sheet.
+const SCRIPT = "/**\n * Plow Weather: the crew's list. This script belongs to this Google Sheet and works with no other file.\n * The app on each phone sends what was checked off and gets back what changed on the other phones.\n * You can edit the Properties and Log tabs by hand, sort them and add columns of your own. Keep the titles in row 1.\n * To lock out old phones, change the crew code in the Settings tab. Type the new code in your own app, then share the new crew link from there.\n * @OnlyCurrentDoc\n */\nconst VERSION = 1, DAYS = 400;   // DAYS: how far back the phones keep the log. The sheet keeps all of it.\nconst MARKS = [\"ID\", \"Updated\", \"Change\"];\nconst TABS = {\n  places: { tab: \"Properties\", head: [\"Property\", \"Address\", \"Notes\", \"Latitude\", \"Longitude\", \"Added\"].concat(MARKS), hide: 4, wide: [220, 280, 280],\n    row: r => ({ Property: text(r.name), Address: text(r.address), Notes: text(r.notes), Latitude: number(r.lat), Longitude: number(r.lon), Added: new Date(Number(r.made) || Date.now()) }),\n    read: v => (v.Property || v.Address) && { name: String(v.Property), address: String(v.Address), notes: String(v.Notes), lat: number(v.Latitude), lon: number(v.Longitude), made: time(v.Added) || Number(v.Updated) } },\n  visits: { tab: \"Log\", head: [\"When\", \"Property\", \"Work\", \"By\", \"Address\", \"Property ID\"].concat(MARKS), hide: 4, wide: [190, 220, 90, 130, 280],\n    row: r => ({ When: new Date(Number(r.at) || Date.now()), Property: text(r.name), Work: r.what === \"salt\" ? \"Salted\" : \"Plowed\", By: text(r.by), Address: text(r.address), \"Property ID\": text(r.place) }),\n    read: v => time(v.When) && { at: time(v.When), name: String(v.Property), what: /salt/i.test(v.Work) ? \"salt\" : \"plow\", by: String(v.By), place: String(v[\"Property ID\"]) } },\n  shared: { tab: \"Settings\", head: [\"Setting\", \"Value\"].concat(MARKS), hide: 3, wide: [220, 420],\n    row: r => ({ Setting: { towns: \"Weather locations\", round: \"This round started\" }[r.id] || r.id, Value: text(r.value) }),\n    read: v => ({ value: String(v.Value) }) },\n  gone: { tab: \"Removed\", head: [\"What\", \"Name\"].concat(MARKS), hide: 3, wide: [120, 280],\n    row: r => ({ What: r.kind, Name: text(r.name) }), read: v => ({ kind: String(v.What), gone: true }) },\n};\n\nfunction doGet() { return ContentService.createTextOutput(\"Plow Weather: the crew list is running. Paste this page's address in the app.\"); }\n\nfunction doPost(e) {\n  let ask;\n  try { ask = JSON.parse(e.postData.contents); } catch (x) { return answer({ error: \"request\" }); }\n  const lock = LockService.getScriptLock();\n  if (!lock.tryLock(25000)) return answer({ error: \"busy\" });\n  try { return answer(work(ask)); }\n  catch (x) { return answer({ error: \"script\", detail: String(x) }); }\n  finally { SpreadsheetApp.flush(); lock.releaseLock(); }\n}\nconst answer = reply => ContentService.createTextOutput(JSON.stringify(reply)).setMimeType(ContentService.MimeType.JSON);\n\nfunction work(ask) {\n  const settings = open(\"shared\"), code = setting(settings, \"code\");\n  if (!code) { if (!ask.setup || String(ask.code || \"\").length < 6) return { error: \"setup\" }; keep(settings, \"code\", \"Crew code\", ask.code); }\n  else if (code !== String(ask.code || \"\").trim()) return { error: \"code\" };\n  let change = Number(setting(settings, \"change\")) || 0;\n  const send = ask.send || {}, back = {};\n  if ([\"places\", \"visits\", \"shared\"].some(kind => (send[kind] || []).length)) {\n    change++; keep(settings, \"change\", \"Changes so far\", change);\n    [\"places\", \"visits\", \"shared\"].forEach(kind => { back[kind] = (send[kind] || []).length ? save(kind, send[kind], change) : []; });\n  }\n  const reply = { ok: true, version: VERSION, change: change, full: Boolean(ask.full), places: [], visits: [], shared: [] }, since = ask.full ? 0 : Number(ask.since) || 0;\n  if (ask.setup) {   // make every tab now, and take away the empty one that a new sheet starts with\n    const book = SpreadsheetApp.getActiveSpreadsheet(); [\"gone\", \"visits\", \"places\"].forEach(open);\n    const blank = book.getSheetByName(\"Sheet1\"); if (blank && !blank.getLastRow()) book.deleteSheet(blank);\n    reply.sheet = book.getUrl();\n  }\n  if (since < change) {\n    const old = Date.now() - DAYS * 864e5;\n    [\"places\", \"visits\", \"shared\"].forEach(kind => { reply[kind] = changed(kind, since, back[kind] || []).filter(r => kind !== \"visits\" || r.at > old); });\n    if (!ask.full) changed(\"gone\", since, [].concat(back.places || [], back.visits || [])).forEach(r => { if (reply[r.kind]) reply[r.kind].push({ id: r.id, gone: true, updated: r.updated }); });\n  }\n  return reply;\n}\n\n/* ---------- Tabs: found by their name, columns by the title in row 1 ---------- */\nfunction open(kind) {\n  const plan = TABS[kind], book = SpreadsheetApp.getActiveSpreadsheet();\n  let sheet = book.getSheetByName(plan.tab);\n  if (!sheet) {\n    sheet = book.insertSheet(plan.tab, kind === \"places\" ? 0 : kind === \"visits\" && book.getSheetByName(TABS.places.tab) ? 1 : kind === \"visits\" ? 0 : book.getNumSheets());\n    sheet.getRange(1, 1, 1, plan.head.length).setValues([plan.head]).setFontWeight(\"bold\");\n    sheet.setFrozenRows(1);\n    plan.head.forEach((name, n) => sheet.getRange(2, n + 1, sheet.getMaxRows() - 1, 1).setNumberFormat({ When: \"ddd m/d/yyyy h:mm am/pm\", Added: \"m/d/yyyy\", Latitude: \"0.00000\", Longitude: \"0.00000\", Updated: \"0\", Change: \"0\" }[name] || \"@\"));   // @: plain text, so that a name such as 1-2 doesn't turn into a date\n    plan.wide.forEach((w, n) => sheet.setColumnWidth(n + 1, w));\n    sheet.hideColumns(plan.head.length - plan.hide + 1, plan.hide);\n    if (kind === \"gone\") sheet.hideSheet();\n  }\n  const width = sheet.getLastColumn(), head = width ? sheet.getRange(1, 1, 1, width).getValues()[0].map(String) : [], at = {};\n  plan.head.forEach(name => { if (head.indexOf(name) < 0) { head.push(name); sheet.getRange(1, head.length).setValue(name); } at[name] = head.indexOf(name); });\n  return { kind: kind, plan: plan, sheet: sheet, at: at, width: head.length };\n}\nconst size = t => Math.max(0, t.sheet.getLastRow() - 1);\nfunction block(t, first, rows, names) {   // these columns of these rows, as a list of { title: value }\n  if (rows < 1) return [];\n  const places = names.map(n => t.at[n]), left = Math.min.apply(null, places), right = Math.max.apply(null, places);\n  return t.sheet.getRange(first + 2, left + 1, rows, right - left + 1).getValues().map(line => { const v = {}; names.forEach(n => { v[n] = line[t.at[n] - left]; }); return v; });\n}\nfunction write(t, row, list) {   // list: { title: value } for each row, all with the same titles. Your own columns stay as they are.\n  const names = Object.keys(list[0]).sort((a, b) => t.at[a] - t.at[b]);\n  for (let n = 0; n < names.length;) {\n    let to = n + 1; while (to < names.length && t.at[names[to]] === t.at[names[to - 1]] + 1) to++;\n    const run = names.slice(n, to);\n    t.sheet.getRange(row + 2, t.at[run[0]] + 1, list.length, run.length).setValues(list.map(v => run.map(name => v[name])));\n    n = to;\n  }\n}\nfunction append(t, list) {\n  if (!list.length) return;\n  const last = size(t), more = last + 1 + list.length - t.sheet.getMaxRows();\n  if (more > 0) t.sheet.insertRowsAfter(t.sheet.getMaxRows(), more + 200);\n  write(t, last, list);\n}\n\n/* ---------- Settings ---------- */\nfunction setting(t, id) { const found = block(t, 0, size(t), [\"Value\", \"ID\"]).filter(v => v.ID === id)[0]; return found ? String(found.Value).trim() : \"\"; }\nfunction keep(t, id, name, value) {\n  const n = block(t, 0, size(t), [\"ID\"]).findIndex(v => v.ID === id), line = { Setting: name, Value: String(value), ID: id };\n  if (n < 0) append(t, [Object.assign(line, { Updated: \"\", Change: \"\" })]); else write(t, n, [line]);\n}\n\n/* ---------- Rows: the newest change wins ---------- */\nfunction save(kind, list, change) {   // gives back the ids where the sheet already has something newer\n  const t = open(kind), rows = {}, back = [], add = [], cut = [], tombs = [], marks = block(t, 0, size(t), MARKS);\n  marks.forEach((m, n) => { if (m.ID) rows[m.ID] = n; });\n  let gone = null;\n  const buried = id => { if (!gone) { gone = {}; const g = open(\"gone\"); block(g, 0, size(g), MARKS).forEach(m => { gone[m.ID] = Math.max(gone[m.ID] || 0, Number(m.Updated)); }); } return gone[id] || 0; };\n  list.forEach(r => {\n    const id = String(r.id || \"\"), n = rows[id], updated = Number(r.updated) || 0;\n    if (!/^[a-z0-9][\\w-]{2,39}$/i.test(id)) return;\n    if (n !== undefined && Number(marks[n].Updated) >= updated || n === undefined && buried(id) >= updated) { back.push(id); return; }\n    if (r.gone) { if (n !== undefined) cut.push(n); tombs.push({ What: kind, Name: text(r.name), ID: id, Updated: updated, Change: change }); return; }\n    const line = Object.assign(t.plan.row(r), { ID: id, Updated: updated, Change: change });\n    if (n === undefined) add.push(line); else write(t, n, [line]);\n  });\n  append(t, add);\n  cut.sort((a, b) => b - a).forEach(n => t.sheet.deleteRow(n + 2));\n  if (tombs.length) append(open(\"gone\"), tombs);\n  return back;\n}\nfunction changed(kind, since, also) {\n  const t = open(kind), marks = block(t, 0, size(t), MARKS), hits = [];\n  marks.forEach((m, n) => { if (m.ID && (Number(m.Change) > since || also.indexOf(m.ID) >= 0)) hits.push(n); });\n  if (!hits.length) return [];\n  const first = hits[0], rows = block(t, first, hits[hits.length - 1] - first + 1, t.plan.head);\n  return hits.map(n => { const v = rows[n - first], r = t.plan.read(v); return r && Object.assign(r, { id: String(v.ID), updated: Number(v.Updated) }); }).filter(Boolean);\n}\n\n/* ---------- Edits by hand reach the phones, too ---------- */\nfunction onEdit(e) {\n  const kind = [\"places\", \"visits\"].filter(k => TABS[k].tab === e.range.getSheet().getName())[0];\n  if (!kind) return;\n  const first = Math.max(2, e.range.getRow()), rows = Math.min(e.range.getLastRow(), first + 1999) - first + 1;\n  if (rows < 1) return;\n  const lock = LockService.getScriptLock(); lock.tryLock(20000);\n  try {\n    const t = open(kind), settings = open(\"shared\"), change = (Number(setting(settings, \"change\")) || 0) + 1, now = Date.now(), list = block(t, first - 2, rows, t.plan.head);\n    const byName = {}; if (kind === \"visits\") { const p = open(\"places\"); block(p, 0, size(p), [\"Property\", \"ID\"]).forEach(v => { byName[String(v.Property).trim().toLowerCase()] = v.ID; }); }\n    list.forEach((v, n) => {\n      if (!t.plan.read(v)) return;\n      const line = { ID: v.ID || (kind === \"places\" ? \"p\" : \"v\") + Utilities.getUuid().replace(/-/g, \"\").slice(0, 11), Updated: Math.max(now, (Number(v.Updated) || 0) + 1), Change: change };\n      if (kind === \"visits\") line[\"Property ID\"] = byName[String(v.Property).trim().toLowerCase()] || v[\"Property ID\"];\n      write(t, first - 2 + n, [line]);\n    });\n    keep(settings, \"change\", \"Changes so far\", change);\n  } finally { SpreadsheetApp.flush(); lock.releaseLock(); }\n}\n\n/* ---------- Values ---------- */\nfunction text(v) { v = String(v === null || v === undefined ? \"\" : v).slice(0, 4000); return /^[=+\\-@']/.test(v) ? \"'\" + v : v; }   // the ' keeps a name such as =A1 from turning into a formula\nfunction number(v) { return v === null || v === undefined || v === \"\" || isNaN(Number(v)) ? \"\" : Number(v); }\nfunction time(v) { const ms = v instanceof Date ? v.getTime() : v ? Date.parse(v) : NaN; return isNaN(ms) ? 0 : ms; }\n";
+function openSetup() {
+  sheet("Set up the crew list", close => {
+    const input = el("input", { type: "text", autocomplete: "off", placeholder: "https://script.google.com/macros/s/…/exec" }), name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "given-name" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Connect"), b = text => el("b", {}, text);
+    const here = location.origin + location.pathname + "#crew=setup", code = uid("c").slice(0, 10);
+    return [machine !== "computer" ? el("div", { class: "aside" }, el("p", {}, b("Do this on a computer."), " Google's script page doesn't work well on a phone. Open this address there:"), el("p", { class: "address" }, here.replace(/^https?:\/\//, "")), el("div", {}, el("button", { class: "line", type: "button", async onclick() { if (sends()) { try { await navigator.share({ url: here }); } catch { /* closed again */ } } else if (!await copy(here, "Copied.")) note("Couldn't copy it."); } }, icon("share"), "Send it to yourself"))) : null,
+      el("ol", { class: "steps" },
+        el("li", {}, el("div", {}, el("p", {}, "Open a new Google Sheet and give it a name, such as ", b("Plow crew"), "."), el("div", { class: "row" }, el("a", { class: "line", href: "https://sheets.new", target: "_blank", rel: "noopener" }, "Open a new sheet")))),
+        el("li", {}, el("p", {}, "In the sheet, click ", b("Extensions"), ", then ", b("Apps Script"), ". A code page opens. Delete the few lines that are on it.")),
+        el("li", {}, el("div", {}, el("p", {}, "Copy this script, paste it there, and press ", b("Ctrl+S"), " to save it."), el("div", { class: "row" }, el("button", { class: "line", type: "button", async onclick() { if (!await copy(SCRIPT, "Copied the script.")) note("Couldn't copy it. Try Chrome or Edge."); } }, icon("copy"), "Copy the script")))),
+        el("li", {}, el("p", {}, "At the top right, click ", b("Deploy"), ", then ", b("New deployment"), ". Click the gear and pick ", b("Web app"), ". Under ", b("Who has access"), ", pick ", b("Anyone"), ". Leave the rest. Click ", b("Deploy"), ".")),
+        el("li", {}, el("p", {}, "Click ", b("Authorize access"), " and pick your Google account. If Google says it hasn't verified this app, click ", b("Advanced"), ", then ", b("Go to"), " and the project's name. It's your own script. Then click ", b("Allow"), " or ", b("Continue"), ".")),
+        el("li", {}, el("div", {}, el("p", {}, "Copy the ", b("Web app URL"), " and paste it here."), el("form", { async onsubmit(e) {
+          e.preventDefault(); const to = invite(input.value), who = words(name.value, 30); wrong.hidden = true;
+          const bad = to.wrong ?? (who ? "" : "Type your name, too."); if (bad) { wrong.textContent = bad; wrong.hidden = false; return; }
+          go.disabled = true; go.textContent = "Connecting";
+          try { await connect({ id: to.id, code: to.code ?? code, name: who, setup: true, mine: true }); close(); go2("work"); openCrew(); note("It works. The crew list is in your sheet."); }
+          catch (x) { console.warn("setup:", x); wrong.textContent = x.kind === "code" ? "This sheet has a crew already. Use its crew link to join. You can also see the crew code in the sheet, on the Settings tab." : problemOf(x); wrong.hidden = false; go.disabled = false; go.textContent = "Connect"; }
+        } }, field("Web app URL", input), field("Your name", name), wrong, el("div", {}, go))))),
+      el("p", { class: "soft" }, "The script can only use this one sheet. You can sort the sheet, change it by hand and add your own columns, such as a price.")];
+  });
+}
+const scan = (() => { const t=[.2,3/8,5/9,2/3],o=(o,r)=>e=>{const n=4*o+e-4,f="*-04-39?2$%%$%%'$%''%'''%')(%'))%(++'(++'(+.'+-.',/3',33)-/5)-43).36)058*18<+37<+4:<,4:E,5<A-7>C/8@F/:EH/<EK0=FM1?IP2@KS3BNV4DPY5FS\\6HV_6IXb7K[e8N^i9Pam;Rdp<Tgt".charCodeAt(n)-35,s=n>8?f:1,l=r/s|0,c=r%s,a=s-c,i=n>8?l*t[e]+(o>5)&-2:f,d=l-i;return{t:a*d+c*d+c,o:[[a,d],[c,d+1]],l:i}},r={L:0,M:1,Q:2,H:3},e=t=>new Uint8Array(t),n=t=>{const o=new Error(`lean-qr error ${t}`);throw o.code=t,o},f=(t,o=t*t,r=e(o))=>({size:t,i:r,get:(o,e)=>o>=0&&o<t&&!!(1&r[e*t+o]),u(o,{on:r=[0,0,0],off:e=[0,0,0,0],pad:n=4,padX:f=n,padY:s=n}={}){const l=t+2*f,c=t+2*s,a=o.createImageData(l,c),i=new Uint32Array(a.data.buffer);a.data.set([...r,255]);const d=i[0];a.data.set([...e,255]);const u=i[0];for(let t=0;t<c;++t)for(let o=0;o<l;++o)i[t*l+o]=this.get(o-f,t-s)?d:u;return a},toCanvas(t,o){const r=t.getContext("2d"),e=this.u(r,o);t.width=e.width,t.height=e.height,r.putImageData(e,0,0)}}),s=[(t,o)=>1&(t^o),(t,o)=>1&o,t=>t%3,(t,o)=>(t+o)%3,(t,o)=>1&(t/3^o>>1),(t,o)=>(t&o&1)+t*o%3,(t,o)=>(t&o)+t*o%3&1,(t,o)=>(t^o)+t*o%3&1],l=e(511);for(let t=0,o=1;t<255;o=2*o^285*(o>127))l[l[o+255]=t++]=o;const c=t=>l[t%255],a=t=>l[t+255],i=(t,o)=>{const r=e(t.length+o.length-1);for(let e=0;e<t.length;++e)for(let n=0;n<o.length;++n)r[e+n]^=c(t[e]+o[n]);return r.map(a)},d=(t,o)=>{const r=e(t.length+o.length-1);r.set(t,0);for(let e=0;e<t.length;++e)if(r[e]){const t=a(r[e]);for(let n=0;n<o.length;++n)r[e+n]^=c(o[n]+t)}return r.slice(t.length)},u=[[0],[0,0]];for(let t=1;t<30;++t)u.push(i(u[t],[0,t]));const _=(t,o)=>{const r=[[],[]];let n=0,f=0;for(const[e,s]of o.o)for(let l=0;l<e;++l,n+=s){const e=t.slice(n,n+s);r[0].push(e),r[1].push(d(e,u[o.l])),f+=s+o.l}const s=e(f);f=0;for(const t of r)for(let o=0,r=-1;r<f;++o){r=f;for(const r of t)o<r.length&&(s[f++]=r[o])}return s},p=(t,o,r)=>{let e=t<<=r;for(let t=134217728;t>>=1;)e&t&&(e^=o*(t>>r));return e|t},z=({size:t,i:o},r)=>{const e=(r,e,n,f)=>{for(;n-- >0;r+=t)o.fill(f,r,r+e)},n=(o,r,n)=>{for(let f=0;f++<3;n-=2)e(r*t+o-(n>>1)*(t+1),n,n,2|f)},f=2*((t-13)/(1+(r/7|0))/2+.75|0);if(r>1)for(let o=t-7;o>8;o-=f){for(let t=o;t>8;t-=f)n(o,t,5);o<t-7&&n(o,6,5)}if(r>6)for(let e=p(r,7973,12),n=1;n<7;++n)for(let r=12;r-- >9;e>>=1)o[n*t-r]=2|1&e;e(7,2,9,2),e(t-8,8,9,2);for(let r=0;r<t;++r)o[6*t+r]=3^1&r;n(3,3,7),n(t-4,3,7);for(let r=0;r<t;++r)for(let e=r;e<t;++e)o[e*t+r]=o[r*t+e];o[(t-8)*t+8]=3},g=({size:t,i:o})=>{const r=[];for(let e=t-2,n=t,f=-1;e>=0;e-=2){for(5===e&&(e=4);n+=f,-1!==n&&n!==t;){const f=n*t+e;o[f+1]||r.push(f+1),o[f]||r.push(f)}f*=-1}return r},w=({i:t},o,r)=>o.forEach((o,e)=>t[o]=r[e>>3]>>(7&~e)&1),y=({size:t,i:o},r,e,n)=>{for(let e=0;e<t;++e)for(let n=0;n<t;++n){const f=e*t+n;o[f]^=!(r(n,e)||2&o[f])}let f=21522^p((1^n)<<3|e,1335,10);for(let r=0;r++<8;f>>=1)o[(r-(r<7))*t+8]=1&f,o[9*t-r]=1&f;for(let r=8;--r,f;f>>=1)o[8*t+r-(r<7)]=1&f,o[(t-r)*t+8]=1&f},E=({size:t,i:o},r=0,e=0)=>{for(let n=0;n<t;++n){for(let f=0;f<2;++f)for(let s,l=0,c=0,a=2;l<t;++l){const i=1&o[f?n*t+l:l*t+n];e+=i,c=(c>>1|2098176)&(3047517^i-1),2049&c&&(r+=40),i^a&&(s=0),a=i,r+=5===++s?3:s>5}if(n)for(let e=t+n,f=5*o[n-1]^o[n];e<t*t;e+=t){const t=5*o[e-1]^o[e];r+=3*!(1&(f|t)|4&(f^t)),f=t}}return r+10*(10*Math.abs(e/(t*t)-1)|0)},h=[],m=(t=n(1),{minCorrectionLevel:r=0,minVersion:l=1}={})=>{"string"!=typeof t&&n(5),t=(new TextEncoder).encode(t);const c=e(2957);c.set([113,164,t.length>>8]);for(let e=l;e<41;++e){let n=h[e];n||(h[e]=n=f(4*e+17),z(n,e),n.p=g(n));const l=o(e,n.p.length>>3)(r);if(l.t>=3+(e>9)+t.length){let o=e>9?3:2;for(c[o++]=t.length,c.set(t,o),o+=t.length-1;o<2954;c.set([236,17],o+=2));const a=f(n.size,n.i);return w(a,n.p,_(c,l)),s.map((t,o)=>{const e=f(a.size,a.i);return y(e,t,o,r),e.s=E(e),e}).sort((t,o)=>t.s-o.s)[0]}}n(4)};return m; })();   // Lean QR
+const scanCode = text => { const code = scan(text, { minCorrectionLevel: 1 }), n = code.size + 6; let d = ""; for (let y = 0; y < code.size; y++) for (let x = 0; x < code.size; x++) if (code.get(x, y)) d += `M${x + 3} ${y + 3}h1v1h-1z`; return shape("svg", { class: "code", viewBox: `0 0 ${n} ${n}`, role: "img", "aria-label": "Scan code for the crew link", "shape-rendering": "crispEdges" }, shape("path", { fill: "#fff", d: `M0 0h${n}v${n}H0z` }), shape("path", { fill: "#14264f", d })); };
+
+/* ---------- The map ---------- */
+const TILES = "https://tiles.openfreemap.org/", PHOTOS = "https://orthos.its.ny.gov/arcgis/rest/services/wms/Latest/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=512,512&format=jpg&f=image";
+const NEAR = 13;   // from this close on, the photo takes the place of the streets
+let map = null, library = null, chosen = "", picking = null, photo = store.get("photo") === true, me2 = null, watch = 0, seen = false;
+const pins = new Map, STATE_BOX = [-79.8, 40.49, -71.84, 45.04];   // the photos cover New York State
+// Streets in the app's own navy: easy on the eyes in a dark truck, and the pins stand out.
+function mapStyle() {
+  const kinds = (...list) => ["match", ["get", "class"], list, true, false], wide = (...stops) => ["interpolate", ["exponential", 1.5], ["zoom"], ...stops], from = { source: "streets" }, round = { "line-cap": "round", "line-join": "round" }, halo = { "text-halo-color": "#0e1b3a", "text-halo-width": 1.6 };
+  const area = (id, layer, color, filter, extra) => ({ id, type: "fill", ...from, "source-layer": layer, ...(filter && { filter }), paint: { "fill-color": color }, metadata: "flat", ...extra });
+  const road = (id, filter, color, width, extra) => ({ id, type: "line", ...from, "source-layer": "transportation", filter: ["all", ["!=", ["get", "brunnel"], "tunnel"], filter], layout: round, paint: { "line-color": color, "line-width": width }, metadata: "flat", ...extra });
+  const name = ["coalesce", ["get", "name:latin"], ["get", "name"]], face = weight => ["Noto Sans " + weight];
+  return { version: 8, glyphs: TILES + "fonts/{fontstack}/{range}.pbf",
+    sources: { streets: { type: "vector", url: TILES + "planet" }, photo: { type: "raster", tiles: [PHOTOS], tileSize: 512, minzoom: NEAR, maxzoom: 20, bounds: STATE_BOX, attribution: "NYS ITS Geospatial Services" } },
+    layers: [
+      { id: "land", type: "background", paint: { "background-color": "#1d3470" } },
+      area("green", "landcover", "#1c3f6b", kinds("grass", "wood")), area("park", "park", "#1c3f6b"),
+      area("water", "water", "#0c1838"),
+      { id: "stream", type: "line", ...from, "source-layer": "waterway", minzoom: 12, paint: { "line-color": "#0c1838", "line-width": 1.5 }, metadata: "flat" },
+      area("runway", "aeroway", "#2b4588", ["==", ["geometry-type"], "Polygon"]),
+      area("house", "building", "#2b4688", null, { minzoom: 14, paint: { "fill-color": "#2b4688", "fill-outline-color": "#3c5aa3" } }),
+      road("path", kinds("path", "track"), "#4463a8", 1, { minzoom: 15 }),
+      road("yard", kinds("service"), "#4f6db1", wide(14, 0.8, 17, 5, 20, 20), { minzoom: 13.5 }),   // driveways and parking lots
+      road("small", kinds("minor", "busway", "raceway"), "#6c88c6", wide(11, 0.4, 14, 2.4, 17, 11, 20, 46), { minzoom: 11 }),
+      road("middle", kinds("tertiary", "secondary"), "#8ba3d6", wide(9, 0.6, 13, 2.4, 17, 16, 20, 60), { minzoom: 9 }),
+      road("main", kinds("primary", "trunk"), "#aabde5", wide(7, 0.6, 12, 2.4, 17, 18, 20, 66)),
+      road("fast", kinds("motorway"), "#cbd7f1", wide(5, 0.6, 11, 2.2, 14, 4.5, 17, 20, 20, 70)),
+      { id: "photo", type: "raster", source: "photo", minzoom: NEAR, layout: { visibility: "none" }, paint: { "raster-fade-duration": 0 } },
+      { id: "line", type: "line", ...from, "source-layer": "boundary", filter: ["all", ["<=", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "#fff", "line-opacity": 0.35, "line-dasharray": [3, 2] } },
+      { id: "number", type: "symbol", ...from, "source-layer": "housenumber", minzoom: 17, layout: { "text-field": ["get", "housenumber"], "text-font": face("Regular"), "text-size": 13 }, paint: { "text-color": "#dbe4f8", ...halo } },
+      { id: "lake", type: "symbol", ...from, "source-layer": "water_name", layout: { "text-field": name, "text-font": face("Italic"), "text-size": 14, "text-max-width": 7 }, paint: { "text-color": "#a9bfee", ...halo } },
+      { id: "street", type: "symbol", ...from, "source-layer": "transportation_name", minzoom: 12, filter: kinds("primary", "trunk", "secondary", "tertiary", "minor", "service"), layout: { "symbol-placement": "line", "text-field": name, "text-font": face("Regular"), "text-size": ["interpolate", ["linear"], ["zoom"], 12, 12, 17, 16], "symbol-spacing": 320 }, paint: { "text-color": "#fff", ...halo } },
+      { id: "town", type: "symbol", ...from, "source-layer": "place", filter: kinds("city", "town", "village", "hamlet", "suburb"), maxzoom: 15, layout: { "text-field": name, "text-font": face("Bold"), "text-size": ["match", ["get", "class"], "city", 19, "town", 16, 14], "text-max-width": 7, "symbol-sort-key": ["coalesce", ["get", "rank"], 99] }, paint: { "text-color": "#fff", ...halo, "text-halo-width": 2 } },
+    ] };
+}
+const mapNote = (title, text, action, run) => { $("map-off").hidden = false; $("map-off").replaceChildren(el("h2", {}, title), text ? el("p", {}, text) : "", action ? el("button", { class: "go", type: "button", onclick: run }, action) : ""); };
+function getLibrary() {
+  return library ??= new Promise((ok, no) => {
+    document.head.append(el("link", { rel: "stylesheet", href: "map/maplibre-gl-5.24.2.css" }));
+    const s = el("script", { src: "map/maplibre-gl-5.24.2.js" }); s.onload = ok; s.onerror = () => { library = null; s.remove(); no(new Error("no map library")); }; document.head.append(s);
+  });
+}
+const placed = () => sum().places.filter(p => p.lat != null);
+async function openMap() {
+  if (map) { map.resize(); if (!seen) look(); drawMap(); return; }
+  mapNote("Getting the map");
+  try { await getLibrary(); } catch { return mapNote("The map needs a signal", "It loads the first time you open it. After that it opens without signal, too.", "Try again", openMap); }
+  if (map || page !== "map") return;
+  try {
+    map = new maplibregl.Map({ container: "map", style: mapStyle(), center: [towns[0].lon, towns[0].lat], zoom: 10, minZoom: 4, maxZoom: 20, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 0 });
+  } catch (e) { console.warn("map:", e); return mapNote("The map can't open here", `This ${machine} can't draw it. The list works without it.`); }
+  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-left");
+  map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
+  const trouble = { streets: false, photo: false }, say = (what, bad) => { if (trouble[what] === bad) return; trouble[what] = bad; $("map-trouble").hidden = !trouble.streets && !(trouble.photo && photo); $("map-trouble").textContent = trouble.streets ? "The map can't load right now" : "The photo can't load right now"; };
+  map.on("error", e => { console.warn("map:", e.error?.message ?? e); say(e.sourceId === "photo" ? "photo" : "streets", true); }); map.on("data", e => { if (e.tile && e.sourceId in trouble) say(e.sourceId, false); });
+  map.on("load", () => { $("map-off").hidden = true; setPhoto(photo); }); map.on("click", () => choose(""));
+  map.on("zoom", () => $("map").classList.toggle("far", map.getZoom() < 14)); $("map").classList.add("far");
+  $("map-off").hidden = true; look(); drawMap();
+}
+function look(id) {   // all of the properties, or 1 of them
+  const list = placed(), one = lists.places[id]; if (!map) return;
+  if (one?.lat != null) return map.jumpTo({ center: [one.lon, one.lat], zoom: Math.max(16, map.getZoom()) });
+  const spots = list.length ? list : towns, box = new maplibregl.LngLatBounds; for (const p of spots) box.extend([p.lon, p.lat]);
+  seen = list.length > 0; const tall = $("map").clientHeight; map.fitBounds(box, { padding: tall > 300 ? { top: 90, bottom: 60, left: 46, right: 46 } : 30, maxZoom: list.length ? 15.5 : 11, animate: false });
+}
+function setPhoto(on) {
+  photo = on; store.set("photo", on); $("map-photo").setAttribute("aria-pressed", on); if (!map?.isStyleLoaded() && !map?.getLayer("photo")) return;
+  map.setLayoutProperty("photo", "visibility", on ? "visible" : "none");
+  for (const l of map.getStyle().layers) if (l.metadata === "flat") { if ((l.minzoom ?? 0) < NEAR) map.setLayerZoomRange(l.id, l.minzoom ?? 0, on ? NEAR : 24); else map.setLayoutProperty(l.id, "visibility", on ? "none" : "visible"); }
+}
+function drawMap() {
+  if (!map) return; const s = sum(), list = placed(), lost = s.places.length - list.length;
+  for (const [id, pin] of pins) if (!list.some(p => p.id === id)) { pin.marker.remove(); pins.delete(id); }
+  for (const p of list) {
+    let pin = pins.get(p.id);
+    if (!pin) { const dot = el("i"), name = el("span"), box = el("button", { class: "pin", type: "button", onclick(e) { e.stopPropagation(); if (!picking) choose(chosen === p.id ? "" : p.id); } }, dot, name); pin = { box, dot, name, marker: new maplibregl.Marker({ element: box }).setLngLat([p.lon, p.lat]).addTo(map) }; pins.set(p.id, pin); }
+    const now = pin.marker.getLngLat(); if (now.lng !== p.lon || now.lat !== p.lat) pin.marker.setLngLat([p.lon, p.lat]);
+    const plow = s.done(p.id, "plow").length > 0, salt = s.done(p.id, "salt").length > 0, look = `${plow}${salt}`;
+    if (pin.look !== look) { pin.look = look; pin.box.classList.toggle("plow", plow); pin.box.classList.toggle("salt", salt); pin.dot.replaceChildren(...(plow || salt ? [icon("tick")] : [])); }
+    pin.box.classList.toggle("on", chosen === p.id); pin.name.textContent = p.name; pin.box.setAttribute("aria-label", `${p.name}, ${[plow && "plowed", salt && "salted"].filter(Boolean).join(" and ") || "not done yet"}`);
+  }
+  $("map-lost").hidden = !lost || Boolean(picking); $("map-lost").textContent = s.places.length === lost ? "Look up the addresses" : `${lost} not on the map yet`;
+  $("map-none").hidden = s.places.length > 0 || Boolean(picking);
+  if (!seen && list.length && !picking) look();
+  drawCard();
+}
+let card = null;   // the card for the pin that is tapped
+function choose(id) { chosen = lists.places[id] ? id : ""; drawMap(); }
+function drawCard() {
+  const box = $("map-card"), p = lists.places[chosen];
+  if (picking) { if (card !== "pick") { card = "pick"; box.replaceChildren(el("p", {}, "Move the map until the cross is on the lot."), el("div", { class: "row" }, el("button", { class: "go", type: "button", onclick() { const c = map.getCenter(); endPick({ ...at(c.lat, c.lng) }); } }, "Use this spot"), el("button", { class: "line", type: "button", onclick: () => endPick(null) }, "Cancel"))); } box.hidden = false; return; }
+  if (!p || p.gone) { card = null; chosen = ""; box.hidden = true; return; }
+  if (card?.id !== p.id) { const ticks = [tick(p.id, "plow"), tick(p.id, "salt")], name = el("b"), address = el("span"); card = { id: p.id, ticks, name, address };
+    box.replaceChildren(el("div", { class: "split" }, el("button", { class: "who", type: "button", onclick: () => openPlace(p.id) }, name, address), el("button", { class: "icon", type: "button", "aria-label": "Close", onclick: () => choose("") }, icon("x"))), el("div", { class: "ticks" }, ticks.map(t => t.box)), el("div", { class: "row" }, wayTo(p, "line"), el("button", { class: "line", type: "button", onclick: () => openPlace(p.id) }, "Details"))); }
+  card.name.textContent = p.name; card.address.textContent = p.address; card.address.hidden = !p.address || p.address === p.name; card.ticks.forEach(t => t.update()); box.hidden = false;
+}
+function showOnMap(id) { chosen = id; seen = true; const go = () => { look(id); drawMap(); }; if (page !== "map") go2("map"); if (map) go(); else openMap().then(go); }
+// Picking the spot for a property by hand: the cross stays in the middle, the map moves under it.
+function pickSpot(p, done) {
+  picking = done; chosen = ""; seen = true; $("cross").hidden = false; $("map-page").classList.add("picking");
+  const go = () => { if (!map) return endPick(null); if (p.lat != null) map.jumpTo({ center: [p.lon, p.lat], zoom: 17.5 }); else if (map.getZoom() < 12) { const all = placed(); if (all.length) { seen = false; look(); } } drawMap(); };
+  if (page !== "map") go2("map"); if (map) go(); else openMap().then(go);
+}
+function endPick(spot) { const done = picking; picking = null; card = null; $("cross").hidden = true; $("map-page").classList.remove("picking"); go2("work"); done?.(spot); }
+function follow(on) {
+  if (!on) { if (watch) navigator.geolocation.clearWatch(watch); watch = 0; me2?.remove(); me2 = null; $("map-me").setAttribute("aria-pressed", false); return; }
+  if (!navigator.geolocation) return note(noPlace());
+  $("map-me").setAttribute("aria-pressed", true); let first = true;
+  watch = navigator.geolocation.watchPosition(p => { if (!map) return; const at = [p.coords.longitude, p.coords.latitude]; me2 ??= new maplibregl.Marker({ element: el("div", { class: "me", role: "img", "aria-label": "You are here" }) }).setLngLat(at).addTo(map); me2.setLngLat(at); if (first) { first = false; map.easeTo({ center: at, zoom: Math.max(14, map.getZoom()) }); } }, e => { if (first) { note(noPlace(e)); follow(false); } }, { enableHighAccuracy: true, maximumAge: 5000 });
+}
+const closeMap = () => { if (watch) follow(false); if (picking) { const done = picking; picking = null; card = null; $("cross").hidden = true; $("map-page").classList.remove("picking"); done(null); } };
+$("map-photo").addEventListener("click", () => {
+  setPhoto(!photo); if (!photo || !map) return; const { lng, lat } = map.getCenter(), [w, s, e, n] = STATE_BOX;
+  if (lng < w || lng > e || lat < s || lat > n) note("There are only photos of New York State."); else if (map.getZoom() < NEAR) note("Zoom in to see the photo.");
+});
+$("map-me").addEventListener("click", () => follow(!watch));
+$("map-lost").addEventListener("click", () => { go2("work"); findAll(); });
+$("map-all").addEventListener("click", () => { chosen = ""; seen = false; look(); drawMap(); });
+
+/* ---------- Totals ---------- */
+let span = "7";   // or "1", "30", "all": this season, from July on
+const SPANS = { 1: "Last 24 hours", 7: "Last 7 days", 30: "Last 30 days", all: "This season" };
+const season = now => { const [y, m] = wall(now).split("-"); return unwall(`${m >= "07" ? y : y - 1}-07-01T00:00`); };
+const nextDay = ms => midnight(ms + 30 * HOUR), sundayOf = ms => { let d = midnight(ms); while (dayOf(d) !== "Sun") d = midnight(d - 12 * HOUR); return d; };
+// The visits of the span, and the slots of the chart: hours, days or weeks.
+function counted() {
+  const now = Date.now(), first = span === "all" ? season(now) : span === "1" ? Math.floor(now / HOUR) * HOUR - 23 * HOUR : midnight(now - (span - 1) * DAY + 0), list = sum().visits.filter(v => v.at >= first && v.at <= now + SLACK), slots = [];
+  const slot = (from, to, name, long) => slots.push({ from, to, name, long, plow: 0, salt: 0 });
+  if (span === "1") for (let t = first; t <= now; t += HOUR) slot(t, t + HOUR, hourOf(t), (today(t) ? "" : dayOf(t) + " ") + hourOf(t));
+  else if (span !== "all") for (let t = first; t <= now; t = nextDay(t)) slot(t, nextDay(t), span === "7" ? (today(t) ? "Today" : dayOf(t)) : monthDay(t), today(t) ? "Today" : `${dayOf(t)}, ${monthDay(t)}`);
+  else { let t = sundayOf(Math.min(now - 7 * 7 * DAY, list.at(-1)?.at ?? now)); for (; t <= now;) { let end = t; for (let n = 0; n < 7; n++) end = nextDay(end); slot(t, end, monthDay(t), "Week of " + monthDay(t)); t = end; } }
+  for (const v of list) { const s = slots.find(s => v.at >= s.from && v.at < s.to) ?? slots.at(-1); if (s) s[v.what]++; }
+  return { first, list, slots };
+}
+const tally = (list, key) => { const by = new Map; for (const v of list) { const k = key(v); if (!k) continue; if (!by.has(k)) by.set(k, { plow: 0, salt: 0, k }); by.get(k)[v.what]++; } return [...by.values()].sort((a, b) => b.plow + b.salt - a.plow - a.salt); };
+const legend = () => el("p", { class: "legend" }, el("span", {}, el("i"), "Plowed"), el("span", {}, el("i", { class: "salt" }), "Salted"));
+const times = n => count(n, "time");
+
+function chart(slots) {
+  const about = { 1: "Each hour", 7: "Each day", 30: "Each day", all: "Each week, from Sunday" }[span], caption = el("figcaption", {}, about), say = s => `${s.long}: plowed ${times(s.plow)}, salted ${times(s.salt)}`;
+  const plot = el("div", { class: "bars", tabIndex: 0, role: "slider", "aria-label": "Plowed and salted, " + about.toLowerCase(), "aria-valuemin": 0, "aria-valuemax": slots.length - 1, "aria-valuenow": slots.length - 1, "aria-valuetext": say(slots.at(-1)) }); let now = null;
+  const show = n => { now = n; plot.querySelectorAll(".slot").forEach((r, k) => r.classList.toggle("on", k === n)); caption.className = n == null ? "" : "on"; caption.textContent = n == null ? about : say(slots[n]); if (n != null) { plot.setAttribute("aria-valuenow", n); plot.setAttribute("aria-valuetext", say(slots[n])); } };
+  const left = 30, find = e => { const box = plot.getBoundingClientRect(); show(Math.max(0, Math.min(slots.length - 1, Math.floor((e.clientX - box.left - left) / (box.width - left) * slots.length)))); };
+  plot.addEventListener("pointermove", find); plot.addEventListener("pointerdown", find); for (const kind of ["pointerleave", "pointercancel", "blur"]) plot.addEventListener(kind, () => show(null));
+  plot.addEventListener("keydown", e => { const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, Home: -99, End: 99 }[e.key]; if (!step) return; e.preventDefault(); show(Math.max(0, Math.min(slots.length - 1, (now ?? slots.length - 1 - Math.min(0, step) - Math.max(0, step)) + step))); });
+  const paint = () => {
+    const W = plot.clientWidth, H = W > 460 ? 220 : 170, base = H - 26; if (!W) return;
+    const most = Math.max(1, ...slots.map(s => Math.max(s.plow, s.salt))), step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find(s => most / s <= 4) ?? Math.ceil(most / 4), top = Math.ceil(most / step) * step, y = v => base - v / top * (base - 14);
+    const wide = (W - left) / slots.length, bar = Math.min(26, Math.max(2, (wide - Math.max(3, wide * 0.28) - 2) / 2)), few = slots.length <= 8 && most < 100, every = Math.ceil((Math.max(...slots.map(s => s.name.length)) * 7.6 + 16) / wide), named = (s, n) => (span === "1" ? clockHour(s.from) % 6 === 0 && n > 0 : (slots.length - 1 - n) % every === 0);
+    const block = (x, v, fill) => { if (!v) return ""; const r = Math.min(4, bar / 2), t = y(v); return shape("path", { d: `M${x} ${base}V${t + r}Q${x} ${t} ${x + r} ${t}H${x + bar - r}Q${x + bar} ${t} ${x + bar} ${t + r}V${base}Z`, fill }); }, words = (x, at, text, more) => shape("text", { x, y: at, "text-anchor": "middle", ...more }, text);
+    plot.replaceChildren(shape("svg", { height: H, viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" },
+      ...range(0, Math.round(top / step) + 1).flatMap(n => [shape("path", { d: `M${left} ${Math.round(y(n * step)) + 0.5}H${W}`, stroke: "#fff", "stroke-opacity": n ? 0.14 : 0.5 }), shape("text", { x: left - 8, y: y(n * step) + 5, "text-anchor": "end" }, String(n * step))]),
+      ...slots.flatMap((s, n) => { const x = left + n * wide, mid = x + wide / 2, a = mid - bar - 1, b = mid + 1; return [shape("rect", { class: "slot", x, y: 0, width: wide, height: base }), block(a, s.plow, "#f7cf3a"), block(b, s.salt, "#7ea8ff"),
+        ...(few && s.plow && bar > 8 ? [words(a + bar / 2, y(s.plow) - 5, String(s.plow), { class: "n" })] : []), ...(few && s.salt && bar > 8 ? [words(b + bar / 2, y(s.salt) - 5, String(s.salt), { class: "n" })] : []),
+        ...(named(s, n) ? [words(Math.min(mid, W - s.name.length * 3.6), H - 5, s.name)] : [])]; })));
+  };
+  const table = el("details", {}, el("summary", {}, "As a table", icon("down")), el("table", {}, el("thead", {}, el("tr", {}, ["When", "Plowed", "Salted"].map(h => el("th", { scope: "col" }, h)))), el("tbody", {}, slots.filter(s => slots.length <= 8 || s.plow || s.salt).reverse().map(s => el("tr", {}, el("th", { scope: "row" }, s.long), el("td", {}, String(s.plow)), el("td", {}, String(s.salt)))))));
+  return { box: el("section", { class: "chart" }, el("div", { class: "shell" }, el("h2", {}, "When"), legend(), el("figure", {}, caption, plot), table)), plot, paint };
+}
+const more = { places: 8, log: 12 };
+function lanes(title, list, nameIt, open, kind) {
+  const most = Math.max(...list.map(x => Math.max(x.plow, x.salt))), lane = (n, what) => el("div", { class: "lane " + what }, el("i", { style: `width:${n / most * 100}%` + (n ? "" : ";visibility:hidden") }), el("b", {}, el("span", { class: "unseen" }, WORK[what] + " "), String(n))), some = list.slice(0, more[kind] ?? 99);
+  return el("section", { class: "chart" }, el("div", { class: "shell" }, el("h2", {}, title), legend(), el("div", { class: "lanes" }, some.map(x => el("div", {}, open && lists.places[x.k] ? el("h3", {}, el("button", { class: "name-link", type: "button", onclick: () => openPlace(x.k) }, nameIt(x))) : el("h3", {}, nameIt(x)), lane(x.plow, "plow"), lane(x.salt, "salt")))),
+    list.length > some.length ? el("button", { class: "text", type: "button", onclick() { more[kind] = 999; drawTotals(); } }, `Show all ${list.length}`) : null));
+}
+let painting = null;
+function drawTotals() {
+  const { first, list, slots } = counted(), has = what => list.filter(v => v.what === what).length, places = tally(list, v => v.place || v.name), people = tally(list, v => v.by), days = new Set(list.map(v => dateOf(v.at))).size, any = sum().visits.length > 0;
+  $("sum-h1").textContent = any ? SPANS[span] : "Nothing to count yet"; $("sum-tools").hidden = !any; $("save").disabled = !list.length;
+  for (const b of $("sum-span").children) b.setAttribute("aria-pressed", b.value === span);
+  const fact = (name, value, kind) => el("div", {}, el("dt", {}, name), el("dd", { class: kind ?? "" }, String(value)));
+  $("sum-facts").replaceChildren(...(any ? [fact("Times plowed", has("plow"), "plow"), fact("Times salted", has("salt"), "salt"), fact("Properties", places.length), ...(span !== "1" ? [fact(days === 1 ? "Day out" : "Days out", days)] : people.length ? [fact("People out", people.length)] : [])] : [])); painting = null;
+  if (!any) return $("sum").replaceChildren(el("section", { class: "empty" }, el("div", { class: "shell" }, el("p", {}, "Every property you check off counts here: how often it was plowed and salted, on which days, and by whom."), el("div", { class: "row" }, el("button", { class: "go", type: "button", onclick: () => go2("work") }, "Go to the properties")))));
+  const held = $("sum").contains(document.activeElement) && document.activeElement.closest("[data-key]")?.dataset.key, tableOpen = $("sum").querySelector("details")?.open;
+  const c = chart(slots), log = el("section", { class: "chart" }, el("div", { class: "shell" }, el("h2", {}, "Every visit"))), byDay = new Map;
+  for (const v of list.slice(0, more.log)) { const d = dateOf(v.at); if (!byDay.has(d)) byDay.set(d, []); byDay.get(d).push(v); }
+  log.firstChild.append(list.length ? el("div", { class: "log" }, [...byDay.values()].map(day => el("div", {}, el("h3", {}, today(day[0].at) ? "Today" : fullDay(day[0].at)), el("div", { class: "past" }, day.map(v => el("button", { type: "button", "data-key": v.id, onclick: () => visitForm(v) }, el("span", { class: "what" }, nameOf(v)), el("span", {}, el("b", { class: v.what }, WORK[v.what]), ` ${minuteOf(v.at)}${byWhom(v)}`))))))) : el("p", { class: "under" }, `Nothing was checked off since ${span === "1" ? "yesterday" : monthDay(first)}.`));
+  if (list.length > more.log) log.firstChild.append(el("button", { class: "text", type: "button", onclick() { more.log += 60; drawTotals(); } }, `Show more, ${list.length} in all`));
+  if (tableOpen) c.box.querySelector("details").open = true;
+  $("sum").replaceChildren(...(list.length ? [c.box, lanes("Each property", places, x => nameOf(list.find(v => (v.place || v.name) === x.k)), true, "places"), ...(people.length ? [lanes("Each person", people, x => x.k)] : [])] : []), log);
+  painting = list.length ? c : null; painting?.paint(); if (held) $("sum").querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true });
+}
+for (const b of $("sum-span").children) b.addEventListener("click", () => { span = b.value; drawTotals(); });
+new ResizeObserver(() => painting?.paint()).observe($("sum"));
+// A file for a spreadsheet: one line for each visit, oldest first. For billing.
+$("save").addEventListener("click", async () => {
+  const cell = v => { v = String(v ?? ""); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }, clock = ms => minuteOf(ms).replace("\u00a0", " ");
+  const lines = [["Date", "Time", "Property", "Address", "Work", "By"], ...counted().list.slice().reverse().map(v => [dateOf(v.at), clock(v.at), nameOf(v), lists.places[v.place]?.address ?? "", WORK[v.what], v.by])];
+  if (window.PLOW_APP) { if (!await copy(lines.map(l => l.map(c => String(c ?? "").replace(/[\t\n]/g, " ")).join("\t")).join("\n"), "Copied. Paste it in Excel or Google Sheets.")) note("Couldn't copy it."); return; }
+  const file = new File(["\ufeff" + lines.map(l => l.map(cell).join(",")).join("\r\n")], `plow-log-${wall(Date.now()).slice(0, 10)}.csv`, { type: "text/csv" });
+  if (sends() && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  const url = URL.createObjectURL(file); const a = el("a", { href: url, download: file.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); note("Saved to your downloads.");
+});
+
+/* ---------- The 4 pages, and the start ---------- */
+const PAGES = { sky: "weather", work: "properties", map: "map", sum: "totals" }, TITLE = document.title, tops = {};
+const inHash = () => Object.fromEntries(location.hash.slice(1).split("&").map(p => { const n = p.indexOf("="); return n < 0 ? [p, ""] : [p.slice(0, n), p.slice(n + 1)]; })), pageIn = h => Object.keys(PAGES).find(k => PAGES[k] === h.tab) ?? "sky";
+const here = () => { const parts = plain(); if (page !== "sky") parts.push("tab=" + PAGES[page]); return location.pathname + location.search + (parts.length ? "#" + parts.join("&") : ""); };
+const address = () => { try { history.replaceState(null, "", here()); } catch { /* a preview frame may refuse */ } };
+let page = "sky";
+function drawAll() { if (page === "work") drawWork(); else if (page === "map") drawMap(); else if (page === "sum") drawTotals(); }
+function go2(next, push = true) {
+  const moved = next !== page; if (moved) { tops[page] = scrollY; if (page === "map") closeMap(); } page = next;
+  for (const part of document.querySelectorAll("[data-on]")) part.hidden = !part.dataset.on.split(" ").includes(page);
+  for (const a of $("tabs").children) if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  document.body.classList.toggle("at-map", page === "map"); if (page !== "sky") document.title = `${$("tabs").querySelector("[aria-current]").textContent} | Saber`; else if (moved) document.title = TITLE;
+  if (push && moved) try { history.pushState(null, "", here()); } catch { /* a preview frame may refuse */ }
+  drawAll(); if (page === "map") openMap(); if (moved) scrollTo(0, tops[page] ?? 0); if (moved) { plan(); awake(); }
+}
+for (const a of $("tabs").children) a.addEventListener("click", e => { e.preventDefault(); if (a.dataset.page === page) scrollTo({ top: 0, behavior: "smooth" }); else go2(a.dataset.page); });
+$("add").addEventListener("click", () => placeForm());
+addEventListener("popstate", () => { for (const d of document.querySelectorAll("dialog[open]")) d.close(); const h = inHash(); if (h.crew) return welcome(h.crew); go2(pageIn(h), false); });
+function welcome(text) { address(); if (text === "setup") { go2("work"); return crew ? openCrew() : openSetup(); } const to = invite("crew=" + text); if (to.wrong) return note("That crew link is damaged. Ask for it again."); if (crew?.id === to.id && crew.code === to.code) return go2("work"); go2("work"); openJoin(to); }
+document.addEventListener("visibilitychange", awake); addEventListener("online", awake); addEventListener("offline", () => drawAll());
+setInterval(() => { if (!document.hidden && page !== "sky") drawAll(); }, 6e4);   // a round ends by itself, and the forecast moves on
+go2(pageIn(inHash()), false);
+if (state && !towns.some(t => t.id in state.towns)) state = null;   // kept from other locations, or by an older version of this page
 if (app) $("app")?.remove();
 navigator.serviceWorker?.register("sw.js").catch(() => {});
 render(); refresh();
+{   // someone who opened the crew link and then put the app on the phone: the app asks for the name the first time it opens
+  const h = inHash(), given = app && cookie("plow-crew"); if (given) { if (!store.get("invite")) store.set("invite", given); cookie("plow-crew", ""); }
+  const left = store.get("invite"), to = left ? invite("crew=" + left) : {};
+  if (h.crew) welcome(h.crew); else if (to.id && crew?.id !== to.id) { go2("work"); openJoin(to); } else if (left) store.set("invite", null);
+}
+if (crew) sync(); if (crew || Object.keys(lists.places).length) navigator.storage?.persist?.().catch(() => {});
 }
 </script>
 </body>
