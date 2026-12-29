@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   look:
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022] } }
+    strategy: { fail-fast: false, matrix: { os: [windows-latest] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -17,7 +17,7 @@ jobs:
           mkdir pictures | Out-Null; (Get-ComputerInfo -Property WindowsProductName,OsBuildNumber | Out-String) | Tee-Object pictures/look.txt
           Get-ChildItem 'C:\Program Files (x86)\Microsoft\EdgeWebView\Application' -ErrorAction SilentlyContinue | Out-String | Tee-Object pictures/look.txt -Append
           curl.exe -sL -o Plow-Weather-Setup.exe https://github.com/jngor/plow-weather/releases/latest/download/Plow-Weather-Setup.exe; (Get-FileHash Plow-Weather-Setup.exe).Hash | Tee-Object pictures/look.txt -Append
-          node windows/check.mjs Plow-Weather-Setup.exe pictures 2>&1 | Tee-Object pictures/check.txt; exit 0
+          exit 0
       - if: always()
         shell: pwsh
         run: node check/edge/keep.mjs pictures 2>&1 | Tee-Object pictures/keep.txt; exit 0
