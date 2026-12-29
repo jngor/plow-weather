@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#1f3a7d">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-title" content="Plow Weather">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plow weather: Clarence and South Buffalo">
 <meta property="og:description" content="Inches due, when to plow, chance of ice, and when it gets too cold for salt.">
@@ -31,7 +34,7 @@
   --side:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--wide:1160px}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.45 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--navy);color:var(--text);font:400 17px/1.45 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
 h1,h2,p,table,figure{margin:0}
 h1,h2{font-weight:700;letter-spacing:-.012em;text-wrap:balance}
 h2{font-size:28px;line-height:1.1}
@@ -124,11 +127,17 @@ tbody th{font-weight:600}
 .days td b{display:block;font-size:22px;font-weight:700}
 .days td span{color:var(--soft);font-size:16px}
 .days tr:last-child > *{border-bottom:0}
-.notes{padding-block:32px 8px}
+.app{background:var(--deep);padding-block:26px}
+.app .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.app p{color:var(--soft);margin-top:6px;max-width:46ch}
+.app a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:1.5px solid rgb(255 255 255/.5);border-radius:99px;color:#fff;font-weight:700;text-decoration:none}
+.app a:hover{border-color:#fff}
+@media (display-mode:standalone){.app{display:none}}
+.notes{background:var(--night);padding-block:32px 8px}
 .notes ul{display:grid;gap:14px 48px;margin:14px 0 0;padding:0;list-style:none}
 .notes li{max-width:62ch;color:var(--soft)}
 .notes b{color:#fff}
-footer{padding-block:22px calc(34px + env(safe-area-inset-bottom,0px));color:var(--soft)}
+footer{flex:1;background:var(--night);padding-block:22px calc(34px + env(safe-area-inset-bottom,0px));color:var(--soft)}
 footer p + p{margin-top:6px}
 @media (min-width:860px){
   body{font-size:18px}
@@ -219,9 +228,14 @@ const tens = v => Math.round(v / 10) * 10 + "%";
 const range = (from, to) => Array.from({ length: Math.max(0, to - from) }, (_, n) => from + n);
 
 /* ---------- The 2 numbers a person can change. A shared link carries them. ---------- */
-const link = Object.fromEntries(location.hash.slice(1).split("&").map(p => p.split("=")).filter(p => p.length === 2)), kept = store.get("set") ?? {};
+// `kept`: the numbers saved on this phone. A link's own numbers go first, for as long as that link is open.
+// The app starts with the numbers that were on the page when it was put on the phone. On an iPhone its storage is empty then, and only the cookies come along.
+const app = navigator.standalone || window.PLOW_APP || matchMedia("(display-mode: standalone)").matches;
+const jar = numbers => { try { if (numbers) document.cookie = `plow-set=${numbers.plow}_${numbers.salt}; path=${new URL(".", location).pathname}; max-age=31536000; SameSite=Lax`; const [, plow, salt] = /(?:^|; )plow-set=([\d.]+)_(-?\d+)/.exec(document.cookie) ?? []; return plow ? { plow, salt } : null; } catch { return null; } };   // a preview frame has no cookies
+const link = Object.fromEntries(location.hash.slice(1).split("&").map(p => p.split("=")).filter(p => p.length === 2)), kept = store.get("set") ?? (app ? jar() : null) ?? {};
 const pick = (list, ...tries) => tries.map(v => (v == null || v === "" ? NaN : Number(v))).find(v => list.includes(v));
 const set = { plow: pick(PLOW, link.plow, kept.plow, 2), salt: pick(SALT, link.salt, kept.salt, 15) };
+if (!app) jar(set); else if (!store.get("set")) store.set("set", set);
 const hash = () => { const parts = []; if (set.plow !== 2) parts.push("plow=" + set.plow); if (set.salt !== 15) parts.push("salt=" + set.salt); return parts.length ? "#" + parts.join("&") : ""; };
 
 /* ---------- The forecast: National Weather Service, free and with no key ---------- */
@@ -415,6 +429,7 @@ function render() {
   view = state && read(models, now); plots.clear();
   $("plow-now").textContent = set.plow + " in"; $("salt-now").textContent = set.salt + "°F"; $("plow").value = set.plow; $("salt").value = set.salt;
   $("verdict").classList.toggle("busy", busy);
+  if ($("get")) $("get").href = "get/" + hash();
   if (!view) {
     const boxed = window.self !== window.top || !/^(https?|file):$/.test(location.protocol);   // a file preview in a mail or chat app has no network
     $("h1").textContent = !failed ? "Getting the forecast" : boxed ? "Open this page in a browser" : "Can't reach the Weather Service";
@@ -453,15 +468,18 @@ $("share").addEventListener("click", async () => {
 });
 for (const [id, list, unit] of [["plow", PLOW, " in"], ["salt", SALT, "°F"]]) {
   $(id).append(...list.map(v => el("option", { value: v }, v + unit)));
-  $(id).addEventListener("change", e => { set[id] = Number(e.target.value); store.set("set", set); try { history.replaceState(null, "", location.pathname + location.search + hash()); } catch { /* a preview frame may refuse */ } render(); });
+  $(id).addEventListener("change", e => { set[id] = Number(e.target.value); store.set("set", set); jar(set); try { history.replaceState(null, "", location.pathname + location.search + hash()); } catch { /* a preview frame may refuse */ } render(); });
 }
 $("again").addEventListener("click", () => refresh());
 let width = 0; new ResizeObserver(() => { const w = $("towns").clientWidth; if (w !== width) { width = w; draw(); } }).observe($("towns"));
 // While it is open: the clock moves on every 5 minutes, a new forecast comes about every half hour and when the page is opened again.
+const born = Date.now(), renew = () => { const old = Date.now() - born > 12 * HOUR && navigator.serviceWorker?.controller; if (old) location.reload(); return old; };   // an app can stay in memory for days: open the newest page
 const fresh = minutes => { if (!document.hidden && Date.now() - (state?.at ?? 0) > minutes * 6e4) refresh(); };
 setInterval(() => { if (!document.hidden && view) render(); fresh(30); }, 3e5);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (view) render(); fresh(10); } });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (renew()) return; if (view) render(); fresh(10); });
 addEventListener("online", () => fresh(failed ? 0 : 10));
+if (app) $("app")?.remove();
+navigator.serviceWorker?.register("sw.js").catch(() => {});
 render(); refresh();
 }
 </script>
