@@ -1,0 +1,16 @@
+
+WindowsProductName             OsBuildNumber
+------------------             -------------
+Windows Server 2025 Datacenter 26100
+
+
+
+    Directory: C:\Program Files (x86)\Microsoft\EdgeWebView\Application
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           12/9/2026  8:31 PM                158.0.4370.61
+d----           12/3/2026  7:59 AM                PlatformExperiencesHelper
+
+
+800A5189CAC071C5D66C80D56FDFD79C1093D0ABFCF8CDDBA990E5C12CDDE877

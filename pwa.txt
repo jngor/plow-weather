@@ -1,0 +1,27 @@
+clicked 'Install the app' ControlType.Button at 144,441
+clicked 'Install' ControlType.Button at 451,297
+Button: Start
+ | Button: File Explorer pinned
+ | Button: Microsoft Edge - 1 running window pinned
+ | Button: Plow Weather - 1 running window
+ | Text: Plow weather
+ | Text: No plowing. Hardly any snow coming.
+ | Text: Plow at 
+ | Text: Salt works to 
+ | Text: No plowing, stays under 4 in
+ | Text: Snow on the lot if nobody plows
+ | Text: Plow Weather
+ | Text: Plow Weather has been installed as an app on your device and will safely run in its own window. Launch it from the Start menu, Windows taskbar or your Desktop.
+ | Text: Allow this app to
+ | Button: Allow
+ | Button: Don't allow
+clicked 'Allow' ControlType.Button at 580,480
+WINDOW Text: Plow weather
+ | Text: No plowing. Hardly any snow coming.
+ | Text: Plow at 
+ | Text: Salt works to 
+ | Text: Clarence
+ | Text: No plowing, stays under 4 in
+ | Text: South Buffalo
+ | Text: No snow in the next 24 hours
+ | Text: Plow Weather
