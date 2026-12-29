@@ -20,7 +20,7 @@ jobs:
           node windows/check.mjs Plow-Weather-Setup.exe pictures 2>&1 | Tee-Object pictures/check.txt; exit 0
       - if: always()
         shell: pwsh
-        run: node check/edge/edge.mjs pictures 2>&1 | Tee-Object pictures/edge.txt; exit 0
+        run: node check/edge/keep.mjs pictures 2>&1 | Tee-Object pictures/keep.txt; exit 0
       - if: always()
         shell: bash
         run: cd pictures && git init -q && git checkout -q -b edge-${{ matrix.os }} && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "check" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" edge-${{ matrix.os }}
