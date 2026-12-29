@@ -1,0 +1,18 @@
+ok   the setup file is there: 3.3 MB
+ok   Microsoft Defender finds nothing in it: Scanning D:\a\plow-weather\plow-weather\Plow-Weather-Setup.exe found no threats.
+ok   it installs without an administrator's password: C:\Users\runneradmin\AppData\Local\Plow Weather
+ok   it is in the Start menu
+ok   it is in the list of installed apps: Plow Weather, Saber Construction, 1.0.0
+ok   the first start without internet says so
+ok   then it shows the forecast: No plowing. Hardly any snow coming.
+ok   it knows it is the Windows app
+ok   the window fits on a small screen: {"left":0,"top":31,"right":1024,"bottom":728,"width":1024,"height":728}
+ok   the page keeps a copy of itself
+ok   opening it twice gives one window
+ok   a link opens in the normal browser
+ok   Share works: function, says "Copied. Paste it in a text."
+ok   it closes
+ok   it opens without internet the next time: No plowing. Hardly any snow coming.
+ok   and there really was no internet: Weather Service forecast from 12:57 PM
+ok   the plow depth is still what was picked
+ok   it can be removed

@@ -1,0 +1,120 @@
+edge clicked 'Download for Windows' ControlType.Hyperlink at 144,441
+
+clicked 'More actions' ControlType.Button at 856,167
+clicked 'Keep' ControlType.MenuItem at 846,215
+nothing called ^Show more
+nothing called ^Keep anyway
+chrome clicked 'Download for Windows' ControlType.Hyperlink at 144,448
+Button: Start
+Button: Type here to search
+Button: Task View
+Button: Microsoft Edge
+Button: File Explorer
+Button: Google Chrome
+Button: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent - 1 running window
+Button: Google Chrome - 1 running window
+Button: Notification Chevron
+Button: Network
+Internet access
+Button: The Audio Service is not running.
+Button: Action Center, 1 new notification
+Button: Show desktop
+Button: Minimize
+Button: Maximize
+Button: Close
+Button: Back
+Button: Forward
+Button: Reload
+Button: View site information
+Button: Install Plow Weather
+Button: Bookmark this tab
+Button: New download available
+Button: Sign in to Chrome?
+Button: Chrome
+Hyperlink: Saber Plow weather
+Hyperlink: See the forecast
+Text: Get the Plow Weather app
+Text: Inches due, when to plow, ice and salt for Clarence and South Buffalo. It's free.
+Text: Your device
+RadioButton: iPhone
+RadioButton: Android
+RadioButton: Windows
+Hyperlink: Download for Windows
+Text: Windows 10 and 11, about 3 MB.
+Text: 1
+Text: Open 
+Text: Plow-Weather-Setup.exe
+Text:  from your downloads. If the browser holds it back, choose 
+Text: Keep
+Text: .
+Text: 2
+Text: Windows doesn't know this app yet, so it may say 
+Text: Windows protected your PC
+Text: . Click 
+Text: More info
+Text: , then 
+Text: Run anyway
+Button: Tab search
+Button: New Tab
+Text: https://github.com/jngor/plow-weather/releases/latest/download/Plow-Weather-Setup.exe
+Button: Plow-Weather-Setup.exe 3.3 MB • Done
+Text: 3.3 MB • Done
+Button: OK
+Text: Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.
+nothing called ^(Keep|Download suspicious file|Show downloads|More options)
+Button: Start
+Button: Type here to search
+Button: Task View
+Button: Microsoft Edge
+Button: File Explorer
+Button: Google Chrome
+Button: C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent - 1 running window
+Button: Google Chrome - 1 running window
+Button: Notification Chevron
+Button: Network
+Internet access
+Button: The Audio Service is not running.
+Button: Action Center, 1 new notification
+Button: Show desktop
+Button: Minimize
+Button: Maximize
+Button: Close
+Button: Back
+Button: Forward
+Button: Reload
+Button: View site information
+Button: Install Plow Weather
+Button: Bookmark this tab
+Button: New download available
+Button: Sign in to Chrome?
+Button: Chrome
+Hyperlink: Saber Plow weather
+Hyperlink: See the forecast
+Text: Get the Plow Weather app
+Text: Inches due, when to plow, ice and salt for Clarence and South Buffalo. It's free.
+Text: Your device
+RadioButton: iPhone
+RadioButton: Android
+RadioButton: Windows
+Hyperlink: Download for Windows
+Text: Windows 10 and 11, about 3 MB.
+Text: 1
+Text: Open 
+Text: Plow-Weather-Setup.exe
+Text:  from your downloads. If the browser holds it back, choose 
+Text: Keep
+Text: .
+Text: 2
+Text: Windows doesn't know this app yet, so it may say 
+Text: Windows protected your PC
+Text: . Click 
+Text: More info
+Text: , then 
+Text: Run anyway
+Button: Tab search
+Button: New Tab
+Text: https://github.com/jngor/plow-weather/releases/latest/download/Plow-Weather-Setup.exe
+Button: Plow-Weather-Setup.exe 3.3 MB • Done
+Text: 3.3 MB • Done
+Button: OK
+Text: Windows created a temporary paging file on your computer because of a problem that occurred with your paging file configuration when you started your computer.  The total paging file size for all disk drives may be somewhat larger than the size you specified.

@@ -1,0 +1,16 @@
+
+WindowsProductName             OsBuildNumber
+------------------             -------------
+Windows Server 2022 Datacenter 20348
+
+
+
+    Directory: C:\Program Files (x86)\Microsoft\EdgeWebView\Application
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----          12/13/2026 10:02 PM                131.0.2903.86
+d----          12/13/2026 10:02 PM                SetupMetrics
+
+
+800A5189CAC071C5D66C80D56FDFD79C1093D0ABFCF8CDDBA990E5C12CDDE877
