@@ -21,9 +21,9 @@ def tap(*texts,seconds=20,last=False):
         time.sleep(1)
     print("STEP none of",texts,flush=True); return False
 print("chrome",re.search(r"versionName=(\S+)",sh("dumpsys package com.android.chrome")).group(1),"android",sh("getprop ro.build.version.release").strip())
-sh("am set-debug-app --persistent com.android.chrome"); sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
+sh("pm grant com.android.chrome android.permission.POST_NOTIFICATIONS"); sh("am set-debug-app --persistent com.android.chrome"); sh("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
 before=set(sh("pm list packages").split())
-sh("am start -a android.intent.action.VIEW -d 'https://jngor.github.io/plow-weather/get/#plow=4\\&salt=0' com.android.chrome"); time.sleep(20); shot("get-page"); words("get-page")
+sh("am start -a android.intent.action.VIEW -d 'https://jngor.github.io/plow-weather/get/#plow=4\\&salt=0' com.android.chrome"); time.sleep(20); tap("No thanks",seconds=8); time.sleep(2); shot("get-page"); words("get-page")
 if not tap("Install the app",seconds=15):
     tap("More options|Customize and control Google Chrome|Update available. More options"); time.sleep(2); shot("menu"); words("menu"); tap("Add to Home screen|Install app|Add to home screen")
 time.sleep(3); shot("dialog"); words("dialog"); tap("Install",last=True); time.sleep(3); shot("after"); words("after"); tap("Add to home screen|Add automatically|Add|Install",seconds=6)
