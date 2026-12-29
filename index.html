@@ -227,7 +227,7 @@ const hash = () => { const parts = []; if (set.plow !== 2) parts.push("plow=" + 
 /* ---------- The forecast: National Weather Service, free and with no key ---------- */
 async function get(url) {
   for (let left = 2; ; left--) {   // their server now and then fails once and then works
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);
     try {
       const reply = await fetch(url, { signal: stop.signal });
       if (reply.ok) return await reply.json();
@@ -340,7 +340,7 @@ function advice({ mode, start, towns, until }) {
   if (jobs.length > 1) return hourOf(jobs[0].plow.at) === hourOf(jobs[1].plow.at) || (jobs[0].plow.now && jobs[1].plow.now) ? `Plow both towns ${from(jobs[0].plow)}.` : `Plow ${jobs[0].name} ${from(jobs[0].plow)}, ${jobs[1].name} ${from(jobs[1].plow)}.`;
   if (jobs.length) { const o = other(jobs[0].name); return `Plow ${jobs[0].name} ${from(jobs[0].plow)}.` + (o ? (o.total >= 0.1 ? ` ${o.name} stays under ${set.plow} in.` : ` No snow for ${o.name}.`) : ""); }
   if (icy.length) { const first = icy.reduce((a, b) => (b.frozen < a.frozen ? b : a)); return `No plowing, but ice is likely ${first.frozen <= start ? "now" : "from " + hourOf(first.frozen)}${icy.length < ok.length ? " in " + first.name : ""}.`; }
-  return `No plowing. Snow stays under ${set.plow} in.`;
+  return Math.max(...ok.map(t => t.total)) < 0.45 ? "No plowing. Hardly any snow coming." : `No plowing. Snow stays under ${set.plow} in.`;
 }
 
 /* ---------- Drawing ---------- */
@@ -436,9 +436,10 @@ function render() {
 }
 async function refresh() {
   if (busy) return; busy = true; $("verdict").classList.add("busy");
+  const slow = setTimeout(() => { if (!view) { $("from").textContent = "Still trying. The connection is slow."; } }, 5000);
   const now = Date.now(), got = await Promise.allSettled(TOWNS.map(async town => hourly(await get(await gridOf(town)), now)));
   for (const [k, r] of got.entries()) if (r.status === "rejected") { console.warn(TOWNS[k].name + ":", r.reason); if (/HTTP 404/.test(r.reason?.message)) store.set("grid-" + TOWNS[k].id, null); }
-  busy = false; failed = got.every(r => r.status === "rejected");
+  clearTimeout(slow); busy = false; failed = got.every(r => r.status === "rejected");
   if (!failed) { state = { at: now, towns: Object.fromEntries(TOWNS.map((town, k) => [town.id, got[k].status === "fulfilled" ? got[k].value : null])) }; store.set("sky", state); }
   render();
 }
