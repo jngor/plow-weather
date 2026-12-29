@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   look:
-    strategy: { fail-fast: false, matrix: { os: [xcode-27] } }
+    strategy: { fail-fast: false, matrix: { os: [xcode-27, macos-15, macos-26] } }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 50
     steps:
@@ -17,9 +17,9 @@ jobs:
           brew install xcodegen >/dev/null 2>&1; cd check/ios && xcodegen
           ID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys,re
-          d=json.load(sys.stdin)['devices']; ios=lambda k: tuple(int(x) for x in re.findall(r'\d+',k.split('iOS')[-1]))
-          k=max((x for x in d if 'iOS' in x and any('iPhone 17' == e['name'] for e in d[x])),key=ios); print(k,file=sys.stderr)
-          print(next(e['udid'] for e in d[k] if 'iPhone 17' == e['name']))" 2>> /tmp/shots/look.txt)
+          d=json.load(sys.stdin)['devices']; ios=lambda k: tuple(int(x) for x in re.findall(r'\d+',k.split('iOS')[-1])); names=('iPhone 17','iPhone 16','iPhone 16e','iPhone 15')
+          k=max((x for x in d if 'SimRuntime.iOS' in x and any(e['name'] in names for e in d[x])),key=ios); print(k,file=sys.stderr)
+          print(next(e['udid'] for n in names for e in d[k] if e['name']==n))" 2>> /tmp/shots/look.txt)
           xcrun simctl list devices | grep $ID >> /tmp/shots/look.txt
           xcrun simctl boot $ID || true; xcrun simctl bootstatus $ID -b
           ( cd site && python3 server.py 8030 dist > /tmp/shots/server.txt 2>&1 ) & sleep 2; curl -sI http://localhost:8030/plow-weather/ | head -1
