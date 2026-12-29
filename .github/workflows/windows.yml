@@ -1,0 +1,43 @@
+name: Windows app
+# Builds the Windows app, tries it on a clean Windows and, from main, puts the download online.
+# For a new version: raise "version" in windows/tauri.conf.json and windows/Cargo.toml.
+on:
+  push:
+    branches: [windows-app]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: windows
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            windows/target
+          key: windows-${{ hashFiles('windows/Cargo.lock') }}
+      - name: Build
+        working-directory: windows
+        run: |
+          npx --yes @tauri-apps/cli@2.13.1 build --ci -- --locked
+          Copy-Item (Get-ChildItem target/release/bundle/nsis/*-setup.exe) Plow-Weather-Setup.exe
+      - name: Try it
+        run: node windows/check.mjs windows/Plow-Weather-Setup.exe pictures
+      - name: Look at the installer
+        if: always()
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          function shot($n){ $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save("$pwd\pictures\$n.png") }
+          New-Item -ItemType Directory pictures -Force | Out-Null
+          $s=Start-Process windows/Plow-Weather-Setup.exe -PassThru; Start-Sleep 5; $w=New-Object -ComObject WScript.Shell
+          foreach($i in 1..6){ shot "setup-$i"; $null=$w.AppActivate($s.Id); Start-Sleep 1; $w.SendKeys("{ENTER}"); Start-Sleep 5 }
+          shot "setup-7"; Copy-Item windows/Plow-Weather-Setup.exe pictures/
+      - name: Hand over the pictures
+        if: always()
+        shell: bash
+        run: |
+          cd pictures && git init -q && git checkout -q -b windows-check && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Windows check" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" windows-check

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Plow Weather",
+  "version": "1.0.0",
+  "identifier": "io.github.jngor.plowweather",
+  "build": { "frontendDist": "ui" },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src https://jngor.github.io; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Saber Construction",
+    "copyright": "Saber Construction, Buffalo, NY",
+    "category": "Weather",
+    "shortDescription": "Plow weather for Clarence and South Buffalo",
+    "homepage": "https://jngor.github.io/plow-weather/",
+    "icon": ["icons/icon.ico", "icons/icon-256.png"],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "icons/installer-header.bmp",
+        "sidebarImage": "icons/installer-side.bmp"
+      }
+    }
+  }
+}

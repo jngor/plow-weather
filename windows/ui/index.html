@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Plow Weather</title>
+<style>
+  html { color-scheme: dark; background: #1f3a7d; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; color: #fff; font: 18px/1.45 "Segoe UI", system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 26em; }
+  img { display: block; margin: 0 auto; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 24px 0 8px; }
+  p { margin: 0 0 22px; color: rgb(255 255 255 / .84); }
+  button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 26px; border: 0; border-radius: 99px; background: #f7cf3a; color: #141210; cursor: pointer; }
+  button:hover { background: #ffe07a; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>
+<main>
+  <img src="logo.png" width="120" height="120" alt="Saber Construction">
+  <div id="offline" role="alert" hidden>
+    <h1>No connection</h1>
+    <p>Plow Weather needs the internet the first time you open it. After that it opens without it too.</p>
+    <button id="again" type="button">Try again</button>
+  </div>
+</main>
+<script src="start.js"></script>
+</html>
