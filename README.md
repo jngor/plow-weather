@@ -14,7 +14,7 @@ Weather for the Saber plow crew: inches due, when to plow, chance of ice, and wh
 - **Salt** goes by air temperature, not pavement.
 - The plow depth and salt limit are saved on each phone. The Share button puts them in the link.
 
-On a phone the app is this page with its own icon. `manifest.webmanifest` gives it the name and the icon, and `sw.js` keeps a copy so it opens without signal. The Windows app in `windows/` is a small window that shows the same page. So a change to the page reaches every app by itself.
+The app is this page with its own icon. `manifest.webmanifest` gives it the name and the icon, and `sw.js` keeps a copy so it opens without signal. That's how it installs on an iPhone, on Android, and from Edge or Chrome on a PC. The setup file for Windows, made from `windows/`, is a small window that shows the same page. So a change to the page reaches every app by itself.
 
 ## Changing it
 
