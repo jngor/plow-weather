@@ -14,3 +14,4 @@ const click = async sel => { const b = JSON.parse(await run(`(()=>{const e=docum
 await click("[data-device=windows] .go"); await wait(4000); picture("edge-2-download"); await wait(12000); picture("edge-3-download");
 console.log("STEP downloads", ps("Get-ChildItem $env:USERPROFILE\\Downloads | Select-Object Name,Length | Out-String"));
 await click("[data-device=windows] .install"); await wait(5000); picture("edge-4-install"); process.exit(0);
+// 2
