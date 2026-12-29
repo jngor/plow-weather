@@ -17,8 +17,10 @@ const running = name => Number(ps(`@(Get-Process ${name} -ErrorAction SilentlyCo
 const picture = name => ps(`Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save('${join(out, name + ".png")}')`);
 const internet = on => ps(on ? "Remove-NetFirewallRule -DisplayName 'plow check'" : "Get-ChildItem 'C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\*\\msedgewebview2.exe' | ForEach-Object { New-NetFirewallRule -DisplayName 'plow check' -Direction Outbound -Action Block -Program $_.FullName | Out-Null }");
 
-// The app's window has a test port, only here and only because this script asks for it.
-const open = () => spawn(app, { detached: true, stdio: "ignore", env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT} --remote-allow-origins=*` } }).unref();
+// A machine-wide Windows setting gives the app's window a test port, on this machine only. The app itself has none.
+const POLICY = "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments";
+const testPort = on => ps(on ? `New-Item '${POLICY}' -Force | Out-Null; Set-ItemProperty '${POLICY}' 'plow-weather.exe' '--remote-debugging-port=${PORT} --remote-allow-origins=*'` : `Remove-Item '${POLICY}' -Recurse -Force`);
+const open = () => spawn(app, { detached: true, stdio: "ignore" }).unref();
 const tabs = async () => (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).filter(t => t.type === "page");
 async function run(code) {   // runs a line of script in the app's page
   const [tab] = await tabs(), ws = new WebSocket(tab.webSocketDebuggerUrl);
@@ -44,7 +46,7 @@ const entry = JSON.parse(ps("Get-ItemProperty 'HKCU:\\Software\\Microsoft\\Windo
 check("it is in the list of installed apps", entry.DisplayName === "Plow Weather" && entry.Publisher === "Saber Construction", Object.values(entry).join(", "));
 
 ps("(New-Object -ComObject Shell.Application).MinimizeAll()");
-internet(false); open();
+testPort(true); internet(false); open();
 check("the first start without internet says so", await until(() => has("No connection"), 40)); picture("1-first-start-no-internet");
 internet(true); await wait(1500); await run("document.querySelector('#again').click()");
 const said = await until(forecast, 60);
@@ -71,7 +73,7 @@ const kept = await until(forecast, 40);
 check("it opens without internet the next time", kept, kept);
 check("and says the forecast is a kept one", await until(() => run("document.querySelector('#from').textContent.startsWith('No connection')"), 40), await run("document.querySelector('#from').textContent"));
 check("the plow depth is still what was picked", await run("document.querySelector('#plow-now').textContent") === "3 in"); picture("4-no-internet");
-internet(true); await close();
+internet(true); await close(); testPort(false);
 
 execFileSync(join(folder, "uninstall.exe"), ["/S"]);
 check("it can be removed", await until(() => !existsSync(app) && !existsSync(shortcut), 40));
