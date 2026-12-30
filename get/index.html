@@ -205,6 +205,7 @@ if (/^[\w-]{20,}\.[\w%.~-]+$/.test(says.crew ?? "")) {
   if (here === "iphone") keep("plow-crew", says.crew, 7);
   try { if (!(localStorage.getItem("plow-crew") ?? "").includes(says.crew.split(".")[0])) localStorage.setItem("plow-invite", JSON.stringify(says.crew)); } catch { /* the link still works in the app */ }
   document.getElementById("h1").textContent = "Join the plow crew's list"; document.getElementById("lead").textContent = "First put the app on your phone or PC. When you open it, it asks for your name and you're on the list."; document.getElementById("have").hidden = false;
+  for (const box of all(".scan")) box.innerHTML = '<div><h2>Open the crew link on the phone</h2><p class="soft" style="margin-top:8px">Text the link to yourself and open it there.</p></div>';   // that scan code doesn't know the crew
 }
 for (const a of all('a[href="../"]')) a.href = "../" + location.hash;
 navigator.serviceWorker?.register("../sw.js").catch(() => {});
