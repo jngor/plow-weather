@@ -79,6 +79,7 @@ main{flex:1;display:flex;flex-direction:column;background:var(--night)}
 .scan svg{flex:none;width:176px;height:176px;border-radius:14px}
 .scan div{flex:1 1 230px}
 .address{font-size:21px;font-weight:700;overflow-wrap:anywhere}
+.else .code{color:#fff;font-size:34px;font-weight:800;line-height:1.2;letter-spacing:.06em}
 .done{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;color:var(--gold);line-height:1.2}
 .done svg{flex:none;width:30px;height:30px}
 .good{background:var(--night);padding-block:30px 14px}
@@ -145,7 +146,7 @@ footer{background:var(--night);padding-block:14px calc(30px + env(safe-area-inse
     <div data-when="far"><h2>Open this page on the PC</h2><p class="soft" style="margin:8px 0 4px">The download is for Windows 10 and 11. Send yourself the link, or type it in on the PC:</p><p class="address" style="margin-bottom:16px">jngor.github.io/plow-weather/get</p><button class="go send" type="button">Send the link</button></div>
   </section>
   <section class="shell how" id="done" hidden><p class="done"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg><span>It's installed.</span></p><p class="soft">Look for Plow Weather with your other apps.</p></section>
-  <section class="shell" id="have" style="padding-bottom:30px" hidden><div class="else"><h2>Do you have the app already?</h2><p>Copy the crew link. In the app, tap <b>Properties</b>, then <b>Share with the crew</b>, and paste it there.</p><button class="line copy" type="button">Copy the crew link</button></div></section>
+  <section class="shell" id="have" style="padding-bottom:30px" hidden><div class="else"><h2>Do you have the app already?</h2><p>Open it, tap <b>Properties</b>, then <b>Join the crew</b>, and type this code:</p><p class="code" id="code"></p><button class="line" id="copy-code" type="button">Copy the code</button></div></section>
   <p class="shell" id="say" role="status" style="color:var(--gold);font-weight:600;padding-bottom:24px" hidden></p>
 </div>
 <section class="good"><div class="shell">
@@ -194,17 +195,20 @@ for (const b of all(".install")) b.addEventListener("click", async () => {
   if ((await ask.userChoice).outcome === "accepted") finish("done"); else giveUp();
 });
 const url = location.origin + location.pathname + location.hash;
-const copy = async () => { try { await navigator.clipboard.writeText(url); say("Copied."); } catch { say(url.replace(/^https:\/\//, "")); } };
-for (const b of all(".copy")) b.addEventListener("click", copy);
+const copy = async (text = url) => { try { await navigator.clipboard.writeText(text); say("Copied."); } catch { say(text.replace(/^https:\/\//, "")); } };
+for (const b of all(".copy")) b.addEventListener("click", () => copy());
 for (const b of all(".send")) { if (!navigator.share) b.textContent = "Copy the link"; b.addEventListener("click", async () => { if (!navigator.share) return copy(); try { await navigator.share({ title: "Get the Plow Weather app", url }); } catch { /* closed again */ } }); }
 // What a link says goes along to the app: the plow depth and salt limit, the weather locations, and the crew list. An iPhone's app only gets the cookies, the others get the storage.
 const says = Object.fromEntries(location.hash.slice(1).split("&").map(p => p.split("="))), root = new URL("../", location).pathname, keep = (name, value, days) => { document.cookie = `${name}=${value}; path=${root}; max-age=${days * 86400}; SameSite=Lax`; };
 if (says.plow || says.salt) keep("plow-set", `${Number(says.plow ?? 2)}_${Number(says.salt ?? 15)}`, 365);
 if (/^[\w.,~%+-]+$/.test(says.at ?? "")) keep("plow-at", says.at, 365);
-if (/^[\w-]{20,}\.[\w%.~-]+$/.test(says.crew ?? "")) {
-  if (here === "iphone") keep("plow-crew", says.crew, 7);
-  try { if (!(localStorage.getItem("plow-crew") ?? "").includes(says.crew.split(".")[0])) localStorage.setItem("plow-invite", JSON.stringify(says.crew)); } catch { /* the link still works in the app */ }
-  document.getElementById("h1").textContent = "Join the plow crew's list"; document.getElementById("lead").textContent = "First put the app on your phone or PC. When you open it, it asks for your name and you're on the list."; document.getElementById("have").hidden = false;
+const [first = "", key] = (says.crew ?? "").split("."), code = first.toUpperCase().replace(/-/g, "");   // the crew code, and in the owner's own link a key that can change it
+if (/^[A-Z]{8}$/.test(code)) {
+  const crew = code + (/^[\w-]{16,}$/.test(key) ? "." + key : "");
+  if (here === "iphone") keep("plow-crew", crew, 7);
+  try { if (!(localStorage.getItem("plow-crew") ?? "").includes(code)) localStorage.setItem("plow-invite", JSON.stringify(crew)); } catch { /* the link still works in the app */ }
+  document.getElementById("h1").textContent = "Join the plow crew's list"; document.getElementById("lead").textContent = "First put the app on your phone or PC. When you open it, it asks for your name and you're on the list.";
+  document.getElementById("code").textContent = code.slice(0, 4) + "-" + code.slice(4); document.getElementById("copy-code").addEventListener("click", () => copy(crew)); document.getElementById("have").hidden = false;
   for (const box of all(".scan")) box.innerHTML = '<div><h2>Open the crew link on the phone</h2><p class="soft" style="margin-top:8px">Text the link to yourself and open it there.</p></div>';   // that scan code doesn't know the crew
 }
 for (const a of all('a[href="../"]')) a.href = "../" + location.hash;

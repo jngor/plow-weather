@@ -4,18 +4,17 @@ Weather and a work list for the Saber plow crew.
 
 - **Page:** https://jngor.github.io/plow-weather/
 - **App for iPhone, Android and Windows:** https://jngor.github.io/plow-weather/get/
-- **Setting up the crew list:** https://jngor.github.io/plow-weather/#crew=setup
 
 It has 4 pages:
 
 - **Weather:** inches due, when to plow, chance of ice, and when it gets too cold for salt. The locations can be changed, up to 6.
-- **Properties:** a list to check off as plowed or salted.
+- **Properties:** a list to check off as plowed or salted, the same on everyone's phone.
 - **Map:** the same properties on a map, colored by what is done.
 - **Totals:** how often each property was plowed and salted, by day, property and person, with a download for a spreadsheet.
 
 ## How it works
 
-`index.html` is the whole page. It has no server and no keys. Each phone gets the forecast straight from the [National Weather Service](https://www.weather.gov/documentation/services-web-api).
+`index.html` is the whole page. Each phone gets the forecast straight from the [National Weather Service](https://www.weather.gov/documentation/services-web-api).
 
 - **Plow times** are close, not exact. The Weather Service gives snow in 6-hour blocks, and the page spreads each block evenly.
 - **Ice** is the page's own estimate from rain chance and temperature.
@@ -27,12 +26,14 @@ The app is this page with its own icon. `manifest.webmanifest` gives it the name
 
 ## The crew list
 
-Properties and check-offs start out on 1 phone only. To share them, the owner connects a Google Sheet once, with the steps in the app. After that, everyone who has the crew link sees the same list, usually within half a minute.
+A phone's list stays on that phone until it joins the crew with the crew code (8 letters) or the crew link. From then on, everyone on the list sees the same properties, checks, totals and weather locations. A change shows up on the other phones in about a second.
 
-- **Where it is:** in the owner's Google Sheet and on the crew's phones. Nothing about customers is in this repository, and nothing should be put here: it's public.
-- **How it works:** the script in `crew/Code.gs` runs inside the sheet and can only use that 1 sheet. The app copies the script for you. Phones send what was checked off and ask for news every 20 seconds while the app is open. Without signal, checks wait on the phone. When 2 phones change the same thing, the newest change wins.
-- **By hand:** the Properties and Log tabs can be edited, sorted and given more columns. Keep the titles in row 1. A row that is deleted in the sheet goes away on the phones within a day.
-- **Who can see it:** anyone with the crew link can see and change the list. To lock out old phones, change the crew code in the Settings tab, type the new code in your own app, and share the new crew link from there.
+- **Where it is:** on a small server in Saber's own Cloudflare account, on the free plan, and on the crew's phones. Nothing about customers is in this repository, and nothing should be put here: it's public. The crew code and the owner's key aren't here either.
+- **How it works:** `crew/worker.js` is the whole server: a Cloudflare Worker with 1 Durable Object that holds the list. Phones send what was changed and get back what changed elsewhere. An open line tells them when there's something new. Where a network blocks that line, the app asks every 20 seconds.
+- **Without signal** the app keeps working. Changes wait on the phone and go out when it's back. When 2 phones change the same thing, the newest change wins. Every phone has a full copy, so if the server ever lost the list, the phones would fill it again.
+- **Who can see it:** anyone with the crew code can see and change the list. When someone leaves the crew, the owner changes the code: Properties, Crew, Change the crew code. The old code stops working right away.
+
+To put the server up again somewhere else: make a Worker from `crew/worker.js` with a Durable Object binding `CREW` for the class `Crew` (SQLite), and 2 secrets, `CODE` (the first crew code, 8 letters from BCDFGHJKMNPQRSTVWXYZ) and `OWNER` (a long random key). Then put its address in `const SERVER` in `index.html`. The owner's own link ends in `#crew=CODE.OWNER`.
 
 ## Changing it
 
@@ -44,6 +45,7 @@ Edit `index.html` on the `main` branch. The live page updates a minute or two la
 | Starting plow depth (2 in) and salt limit (15°F) | `const set`, `const plain` and `const jar` |
 | The choices in the two menus | `const PLOW` |
 | How long checks stay | `const REST` |
+| The address of the crew list | `const SERVER` |
 | The install steps | `get/index.html` |
 
 The pages ask search engines not to list them (`noindex`), but anyone with the link can open them.

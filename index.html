@@ -220,10 +220,6 @@ body{padding-bottom:var(--tabs)}
 .past{display:grid;gap:8px}
 .past span{color:var(--soft)}
 .past b.salt{color:var(--salt-text)}.past b.plow{color:var(--gold)}
-.steps{counter-reset:n;display:grid;gap:18px}
-.steps li{counter-increment:n;display:grid;grid-template-columns:28px 1fr}
-.steps li::before{content:counter(n);font-weight:800;font-size:20px;line-height:1.35}
-.steps .row,.steps .field{margin-top:9px}
 
 /* Map: all the room between the top and the page buttons. */
 .at-map .top{z-index:3}
@@ -290,8 +286,8 @@ button.chip:hover{border-color:#fff}
 .said{white-space:pre-line}
 .spot::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:50%;background:var(--gold)}
 .next{padding-top:18px;border-top:1px solid var(--line)}
-.aside{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.address{font-weight:700;overflow-wrap:anywhere}
+p.letters{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:.06em;white-space:nowrap}
+input.letters{font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;line-height:1.3}
 .check input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--gold)}
 .places li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--line);font-size:20px;font-weight:600}
@@ -778,18 +774,19 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) retur
 addEventListener("online", () => fresh(failed ? 0 : 10));
 
 /* ---------- The lists: the properties, what was done there, and what the whole crew shares ---------- */
-// places: { id, name, address, notes, lat, lon, made }   visits: { id, place, name, what: "plow" or "salt", at, by }   shared: { id: "towns" or "round", value }
+// places: { id, name, address, notes, lat, lon, made, by }   visits: { id, place, name, what: "plow" or "salt", at, by }   shared: { id: "towns" or "round", value }
 // Each row also has `updated`: when 2 phones change the same thing, the newest change wins.
 const words = (v, most) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, most);
 const at = (lat, lon) => { if (lat == null || lon == null || lat === "" || lon === "" || !spot(+lat, +lon)) return { lat: null, lon: null }; return { lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5 }; };
 const clean = {
-  places: r => { const address = words(r.address, 160), name = words(r.name, 80) || address.split(",")[0]; return name && { name, address, notes: String(r.notes ?? "").trim().slice(0, 500), ...at(r.lat, r.lon), made: +r.made || +r.updated || 0 }; },
+  places: r => { const address = words(r.address, 160), name = words(r.name, 80) || address.split(",")[0]; return name && { name, address, notes: String(r.notes ?? "").trim().slice(0, 500), ...at(r.lat, r.lon), made: +r.made || +r.updated || 0, by: words(r.by, 30) }; },
   visits: r => +r.at > 0 && { place: String(r.place ?? ""), name: words(r.name, 80), what: r.what === "salt" ? "salt" : "plow", at: +r.at, by: words(r.by, 30) },
   shared: r => ({ value: r.value }),
 };
+const CODE = /^[BCDFGHJKMNPQRSTVWXYZ]{8}$/;   // a crew code. No vowels, so it never spells a word
 const KINDS = Object.keys(clean), lists = {}, load = kind => { const all = store.get(kind); lists[kind] = all && typeof all === "object" ? all : {}; };
-let crew, me, unsent;   // crew: { id, code, change, full, sheet }, or null while this list is only on this phone. unsent: the changes that the crew's sheet doesn't have yet
-const reload = () => { KINDS.forEach(load); crew = store.get("crew"); me = store.get("me") ?? ""; unsent = new Set(store.get("unsent") ?? []); };
+let crew, me, unsent;   // crew: { code, owner, list, change, full }, or null while this list is only on this phone. unsent: the changes that the crew's list doesn't have yet
+const reload = () => { KINDS.forEach(load); crew = store.get("crew"); if (!CODE.test(crew?.code)) crew = null; me = store.get("me") ?? ""; unsent = new Set(crew ? store.get("unsent") ?? [] : []); };
 reload();
 
 let warned = false, sums = null;
@@ -839,18 +836,18 @@ function setTowns(list, mine = true) {
   refresh(); render();
 }
 
-/* ---------- The crew's Google Sheet ---------- */
+/* ---------- The crew's list on the server ---------- */
+// crew/worker.js runs there. This phone sends what changed here and gets back what changed on the others.
+const SERVER = "https://plow-crew.saberconstruction.workers.dev/";
 const talk = { busy: false, again: false, problem: "", at: 0, wait: 0, timer: 0 };
-async function call(ask, { id, code } = crew) {
+async function call(ask, code = crew.code) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 45000);
-  try {   // plain text and no cookies: anything else, and Google's server says no to a page from another site
-    const reply = await fetch(`https://script.google.com/macros/s/${id}/exec`, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ code, ...ask }), signal: stop.signal });
-    let got; try { got = JSON.parse(await reply.text()); } catch { throw Object.assign(new Error("not the list, HTTP " + reply.status), { kind: "other" }); }
-    if (!got?.ok) throw Object.assign(new Error(got?.detail ?? got?.error ?? "no answer"), { kind: got?.error });
+  try {   // sent as plain text. With anything else, the browser asks the server for permission first, every time
+    const reply = await fetch(SERVER, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ code, ...ask }), signal: stop.signal }), got = await reply.json();
+    if (!got?.ok) throw Object.assign(new Error(got?.error ?? "no answer"), { kind: got?.error });
     return got;
   } finally { clearTimeout(timer); }
 }
-const outgoing = (kind, row) => (kind === "visits" ? { ...row, name: nameOf(row), address: lists.places[row.place]?.address ?? "" } : kind === "shared" ? { ...row, value: typeof row.value === "string" ? row.value : JSON.stringify(row.value) } : row);
 function take(kind, row) {
   if (!/^[a-z0-9][\w-]{2,39}$/i.test(row?.id ?? "")) return;
   const mine = lists[kind][row.id], key = kind + " " + row.id;
@@ -858,64 +855,93 @@ function take(kind, row) {
   unsent.delete(key);
   const good = !row.gone && clean[kind](row); if (good) lists[kind][row.id] = { id: row.id, ...good, updated: +row.updated || 0 }; else delete lists[kind][row.id];
 }
-async function sync(full = Date.now() - (crew?.full ?? 0) > DAY / 2) {
+const allOf = kinds => kinds.flatMap(kind => Object.keys(lists[kind]).map(id => kind + " " + id));
+async function sync(full = !crew?.full) {
   if (!crew) return;
   if (talk.busy) { talk.again = true; return; }
-  talk.busy = true; talk.again = false; clearTimeout(talk.timer);
+  talk.busy = true; talk.again = line.rang = false; clearTimeout(talk.timer);
   for (const k of unsent) { const [kind, id] = k.split(" "); if (!lists[kind]?.[id]) unsent.delete(k); }
   const to = crew, send = { places: [], visits: [], shared: [] }, sent = [...unsent].slice(0, 500).map(k => k.split(" "));
-  for (const [kind, id] of sent) send[kind].push(outgoing(kind, lists[kind][id]));
+  for (const [kind, id] of sent) send[kind].push(lists[kind][id]);
   const stamps = sent.map(([kind, id]) => lists[kind][id].updated);
   try {
     const got = await call({ since: crew.change ?? 0, full, send }), before = JSON.stringify(lists.shared.towns?.value);
-    if (crew?.id !== to.id) return;
-    let news = sent.length > 0;
+    if (crew?.code !== to.code) return;
+    if (to.list && got.list !== to.list) {   // the server lost the list. Every phone has all of it, so send it back
+      Object.assign(to, { list: got.list, change: 0, full: 0 }); crew = to; unsent = new Set(allOf(KINDS)); talk.again = true; store.set("crew", crew); store.set("unsent", [...unsent]); return;
+    }
+    let news = sent.length > 0; const added = full ? [] : (got.places ?? []).filter(r => !r.gone && !lists.places[r.id]);
     sent.forEach(([kind, id], n) => { if (lists[kind][id]?.updated !== stamps[n]) return; unsent.delete(kind + " " + id); if (lists[kind][id].gone) delete lists[kind][id]; });
     for (const kind of KINDS) { for (const row of got[kind] ?? []) { news = true; take(kind, row); }
       if (full) { const there = new Set((got[kind] ?? []).map(r => r.id)); for (const id of Object.keys(lists[kind])) if (!there.has(id) && !unsent.has(kind + " " + id)) { delete lists[kind][id]; news = true; } } }
-    if (!full && got.change < (to.change ?? 0)) to.full = 0; else if (full) to.full = Date.now();   // the sheet went back to an older version: get all of it next time
-    to.change = got.change; crew = to; store.set("crew", crew); store.set("unsent", [...unsent]);
-    const fixed = talk.problem || !talk.at; talk.problem = ""; talk.wait = 0; talk.at = Date.now(); if (unsent.size) talk.again = true;
+    if (full) to.full = Date.now(); else if (got.change < to.change) to.full = 0;   // the list went back to an older copy: get all of it next time
+    to.list = got.list; to.change = got.change; crew = to; store.set("crew", crew); store.set("unsent", [...unsent]);
+    const fixed = talk.problem || !talk.at; talk.problem = ""; talk.wait = 0; talk.at = Date.now(); if (unsent.size || !to.full || line.rang && line.change !== got.change) talk.again = true;
     if (news) { KINDS.forEach(save); changed(); } else if (fixed) drawAll();
     if (!lent.length && JSON.stringify(lists.shared.towns?.value) !== before) setTowns(savedTowns().length ? savedTowns() : FIRST, false);
+    if (added.length) tellNew(added);
   } catch (e) {
+    if (crew?.code !== to.code) return;
     const problem = e.kind === "code" ? "code" : "away"; console.warn("crew list:", e);
-    if (talk.problem !== problem) { talk.problem = problem; drawAll(); }
-    talk.wait = Math.min(300, (talk.wait || 10) * 2);
+    talk.wait = Math.min(300, (talk.wait || 1.5) * 2);   // tries again after 3 seconds, then 6, 12 and so on
+    if (talk.problem !== problem && (problem === "code" || talk.wait > 3 || navigator.onLine === false)) { talk.problem = problem; drawAll(); }   // a phone that just woke up often fails once
   } finally { talk.busy = false; plan(); }
 }
-const plan = () => { clearTimeout(talk.timer); if (crew) talk.timer = setTimeout(() => { if (!document.hidden || unsent.size) sync(); else plan(); }, talk.again ? 50 : talk.problem ? talk.wait * 1000 : page === "sky" ? 60000 : 20000); };
-let soonTimer = 0; const soon = () => { clearTimeout(soonTimer); soonTimer = setTimeout(sync, 600, undefined); };
-const awake = () => { if (crew && !document.hidden && (talk.problem || unsent.size || Date.now() - talk.at > 5000)) { talk.wait = 0; sync(); } };   // back in the app, or back online
+function tellNew(list) {   // someone else added a property while this app is open. An Undo that is still up stays
+  if (document.hidden || !$("note").hidden && $("note").querySelector("button")) return;
+  const text = list.length > 1 ? `${list.length} new properties on the list.` : list[0].by ? `${list[0].by} added ${list[0].name}.` : `New on the list: ${list[0].name}`;
+  if (page === "work" || document.querySelector("dialog[open]")) note(text); else note(text, "Show", () => go2("work"));
+}
+
+// The open line: the server rings the moment another phone changed something. Without one (some networks block it), the app asks every 20 seconds.
+const line = { ws: null, heard: 0, change: 0, rang: false };
+function listen() {
+  if (line.ws || !crew || document.hidden || talk.problem === "code") return;
+  let ws; try { ws = new WebSocket(SERVER.replace(/^http/, "ws") + "live", ["crew", crew.code]); } catch { return; }
+  line.ws = ws; line.heard = Date.now();
+  ws.onmessage = e => { if (line.ws !== ws) return; line.heard = Date.now(); if (e.data === "pong") return; line.change = +e.data; if (talk.busy) line.rang = true; else if (line.change !== crew?.change) sync(); };
+  ws.onclose = e => { if (line.ws !== ws) return; line.ws = null; if (e.code === 4001) sync(); else plan(); };   // 4001: the crew code was changed
+}
+const hangUp = () => { const ws = line.ws; line.ws = null; ws?.close(); };
+const plan = () => {
+  clearTimeout(talk.timer);
+  if (crew) talk.timer = setTimeout(() => {
+    if (document.hidden && !unsent.size) return plan();
+    if (line.ws?.readyState === 1 && Date.now() - line.heard < 30000 && !unsent.size && !talk.again && !talk.wait) { line.ws.send("ping"); return plan(); }   // nothing to ask: it rings by itself
+    if (Date.now() - line.heard >= 30000) hangUp();   // it didn't answer the last time
+    listen(); sync();
+  }, talk.wait ? talk.wait * 1000 : talk.again ? 50 : 20000);
+};
+let soonTimer = 0; const soon = () => { clearTimeout(soonTimer); soonTimer = setTimeout(sync, 400, undefined); };
+const awake = () => {   // back in the app, or back online
+  if (!crew || document.hidden) return;
+  if (Date.now() - line.heard >= 30000) hangUp();
+  listen(); if (talk.wait || unsent.size || Date.now() - talk.at > 5000) { talk.wait = 0; sync(); }
+};
 addEventListener("storage", e => { if (e.key && !/^plow-(places|visits|shared|crew|me|unsent)$/.test(e.key)) return; reload(); changed(); if (!lent.length && savedTowns().length) setTowns(savedTowns(), false); });   // the same app in another window
 
-// A crew link, or the address that Google gives for the script. Says what is wrong with anything else.
+// A crew link, or the code typed in, with or without the dash. The owner's own link also has a key that can change the code.
+const spell = code => code.slice(0, 4) + "-" + code.slice(4);
 function invite(text) {
-  text = String(text).trim();
-  const [, id, code] = /crew=([\w-]{20,})\.([^\s&#]+)/.exec(text) ?? []; if (id) { try { return { id, code: decodeURIComponent(code) }; } catch { return { id, code }; } }
-  const [, script, kind] = /script\.google\.com\/(?:a\/)?(?:macros\/)?(?:[\w.-]+\/)?s\/([\w-]{20,})\/(exec|dev)/.exec(text) ?? [];
-  if (script) return kind === "dev" ? { wrong: "That's the test address. Use the one that ends in /exec." } : { id: script };
-  if (/script\.google\.com/.test(text)) return { wrong: "That's the address of the script editor. Click Deploy, then Manage deployments, and copy the Web app URL." };
-  if (/docs\.google\.com/.test(text)) return { wrong: "That's the address of the sheet. You need the Web app URL that you get after Deploy." };
-  return { wrong: text ? "That isn't a crew link." : "Paste the link first." };
+  text = String(text).trim(); const [first, key] = (/crew=([^&\s]+)/.exec(text)?.[1] ?? text).split("."), code = first.toUpperCase().replace(/[^A-Z]/g, "");
+  return CODE.test(code) ? { code, ...(/^[\w-]{16,}$/.test(key) && { owner: key }) } : { wrong: text ? "That isn't a crew code. It has 8 letters, like KTQF-RWMX." : "Type the crew code first." };
 }
-const crewLink = () => new URL("get/", location.origin + location.pathname.replace(/[^/]*$/, "")).href + `#crew=${crew.id}.${encodeURIComponent(crew.code)}`;
-// Puts this phone on a crew's list. mine: send along what is on this phone already.
-async function connect({ id, code, name, setup, mine }) {
-  const got = await call({ setup, since: 1e15 }, { id, code });   // is it there, and is the code right?
+const crewLink = () => new URL("get/", location.origin + location.pathname.replace(/[^/]*$/, "")).href + "#crew=" + spell(crew.code);
+// Puts this phone on the crew's list. mine: send along the properties that are on it already.
+async function connect({ code, owner, name, mine }) {
+  const got = await call({ since: 1e15 }, code), first = !got.change;   // is the code right, and is anything on the list yet?
   me = name; store.set("me", me); store.set("invite", null);
-  if (crew?.id === id) crew = { ...crew, code, full: 0 };   // the same crew with a new code: nothing on this phone gets lost
+  if (crew) crew = { ...crew, code, owner: owner ?? crew.owner, full: 0 };   // a new code for the same list: nothing on this phone gets lost
   else {
-    if (crew) KINDS.forEach(kind => { lists[kind] = {}; });
-    if (!setup) { delete lists.shared.round; if (!mine) { lists.places = {}; lists.visits = {}; } }
-    for (const v of Object.values(lists.visits)) v.by ||= me;
-    crew = { id, code, change: 0, full: 0 }; unsent = new Set((setup ? KINDS : ["places", "visits"]).flatMap(kind => Object.keys(lists[kind]).map(key => kind + " " + key)));
+    if (!mine) { lists.places = {}; lists.visits = {}; } if (!first) lists.shared = {};   // the first one on the list brings the weather locations along
+    for (const row of [...Object.values(lists.places), ...Object.values(lists.visits)]) row.by ||= me;
+    crew = { code, owner, change: 0, full: 0 }; unsent = new Set(allOf(KINDS));
   }
-  if (/^https:\/\/docs\.google\.com\//.test(got.sheet)) crew.sheet = got.sheet;
   KINDS.forEach(save); store.set("crew", crew); store.set("unsent", [...unsent]); talk.problem = ""; talk.at = 0;
-  await sync(true); render(); navigator.storage?.persist?.().catch(() => {});
+  hangUp(); await sync(true); listen(); if (!lent.length) setTowns(savedTowns().length ? savedTowns() : FIRST, false); render(); navigator.storage?.persist?.().catch(() => {});
 }
-function leave() { crew = null; unsent = new Set; lists.places = {}; lists.visits = {}; delete lists.shared.round; KINDS.forEach(save); store.set("crew", null); store.set("unsent", null); clearTimeout(talk.timer); changed(); render(); }
+async function newCode() { hangUp(); const got = await call({ renew: true, owner: crew.owner }); crew = { ...crew, code: got.code }; store.set("crew", crew); talk.problem = ""; listen(); return got.code; }   // the old code stops working on every phone
+function leave() { hangUp(); crew = null; unsent = new Set; lists.places = {}; lists.visits = {}; delete lists.shared.round; KINDS.forEach(save); store.set("crew", null); store.set("unsent", null); clearTimeout(talk.timer); changed(); render(); }
 
 /* ---------- Finding an address ---------- */
 // New York State's own address finder first. It has every address in the state. OpenStreetMap for towns that aren't built in, for other states, and when the first one is down.
@@ -1069,7 +1095,7 @@ function placeForm(id, draft = {}) {
     const tell = () => { where.textContent = p.lat == null ? "" : p.hand ? "On the map where you put it." : "On the map."; where.hidden = p.lat == null; };
     const now = () => Object.assign(p, { address: words(address.value, 160), name: words(name.value, 80), notes: notes.value.trim() });
     const finish = () => {
-      close(); const row = { ...old, id: id ?? uid("p"), name: p.name || p.address.split(",")[0] || "Property", address: p.address, notes: p.notes, lat: p.lat, lon: p.lon, made: old?.made ?? Date.now() }; put("places", row);
+      close(); const row = { ...old, id: id ?? uid("p"), name: p.name || p.address.split(",")[0] || "Property", address: p.address, notes: p.notes, lat: p.lat, lon: p.lon, made: old?.made ?? Date.now(), by: old ? old.by : crew ? me : "" }; put("places", row);
       if (old) note("Saved."); else note(`Added ${row.name}.`, "Add another", () => placeForm());
     };
     const use = c => { Object.assign(p, { lat: c.lat, lon: c.lon, address: p.address.includes(",") && !c.loose ? p.address : c.address }); finish(); };
@@ -1114,7 +1140,7 @@ function addSeveral() {
     return [el("form", { onsubmit(e) {
       e.preventDefault(); const list = box.value.split("\n").map(readLine).filter(Boolean).slice(0, 300), known = new Set(sum().places.map(p => (p.address || p.name).toLowerCase())), fresh = list.filter(p => { const key = (p.address || p.name).toLowerCase(); if (known.has(key)) return false; known.add(key); return true; });
       if (!fresh.length) { wrong.textContent = list.length ? "Those are all on the list already." : "Type or paste at least one address."; wrong.hidden = false; return; }
-      close(); const now = Date.now(); put("places", ...fresh.map((p, n) => ({ id: uid("p"), name: words(p.name, 80) || words(p.address, 160).split(",")[0], address: words(p.address, 160), notes: "", lat: null, lon: null, made: now + n })));
+      close(); const now = Date.now(); put("places", ...fresh.map((p, n) => ({ id: uid("p"), name: words(p.name, 80) || words(p.address, 160).split(",")[0], address: words(p.address, 160), notes: "", lat: null, lon: null, made: now + n, by: crew ? me : "" })));
       findAll();
     } }, field("One property on each line", box, "The address is enough. To give it a name, put the name first, then a comma. You can paste a list from a spreadsheet, too."), wrong, el("div", { class: "row" }, el("button", { class: "go", type: "submit" }, "Add them")))];
   });
@@ -1166,72 +1192,45 @@ $("where").addEventListener("click", openTowns);
 /* ---------- The crew: who shares this list ---------- */
 function drawCrewLine() {
   const n = unsent.size, waits = n ? ` ${count(n, "change")} ${n === 1 ? "waits" : "wait"} on this ${machine}.` : "", bad = Boolean(crew && talk.problem);
-  $("crew-text").textContent = !crew ? `Only on this ${machine}.` : talk.problem === "code" ? `This ${machine} is off the crew list. Ask for the new link.` : bad ? (navigator.onLine === false ? "No signal." : "Can't reach the crew list.") + (waits || " It keeps trying.") : talk.at ? "The whole crew sees this list." : "Getting the crew's list.";
-  $("crew-line").className = "crew" + (bad ? " old" : ""); $("crew-open").textContent = crew ? "Crew" : "Share with the crew";
+  $("crew-text").textContent = !crew ? `Only on this ${machine}.` : talk.problem === "code" ? `This ${machine} is off the crew list. Ask for the new code.` : bad ? (navigator.onLine === false ? "No signal." : "Can't reach the crew list.") + (waits || " It keeps trying.") : talk.at ? "The whole crew sees this list." : "Getting the crew's list.";
+  $("crew-line").className = "crew" + (bad ? " old" : ""); $("crew-open").textContent = crew ? "Crew" : "Join the crew";
 }
 $("crew-open").addEventListener("click", () => openCrew());
-const problemOf = e => e.wrong ?? ({ code: "That crew link is out of date. Ask for the new one.", setup: "That sheet isn't set up yet. Use the steps for setting it up.", busy: "The sheet is busy. Try again in a few seconds.", other: "Google answers there, but not with the crew list. Check that Who has access is set to Anyone.", script: "The script in the sheet stopped: " + e.message }[e.kind] ?? "Can't reach it. Check your signal, and check that Who has access is set to Anyone.");
+const problemOf = e => (e.kind === "code" ? "That code doesn't work. Check the letters, or ask for the new code." : "Can't reach the crew list. Check your signal and try again.");
+const codeField = () => el("input", { class: "letters", type: "text", maxLength: 300, autocomplete: "off", autocapitalize: "characters", spellcheck: false });   // long enough for a pasted link
 function openCrew() {
-  if (!crew) return sheet("Share with the crew", close => {
-    const input = el("input", { type: "text", autocomplete: "off", placeholder: "Paste it here" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true });
-    return [el("h3", {}, "Do you have a crew link?"), el("form", { onsubmit(e) { e.preventDefault(); const to = invite(input.value); if (!to.wrong && !to.code) to.wrong = "That's the address from Google. Use it in the last step of the setup below."; if (to.wrong) { wrong.textContent = to.wrong; wrong.hidden = false; return; } close(); openJoin(to); } }, field("Crew link", input), wrong, el("div", { class: "row" }, el("button", { class: "go", type: "submit" }, "Join the crew"))),
-      el("h3", { class: "next" }, "Are you the one in charge?"), el("p", { class: "soft" }, "Set the list up once and everyone sees the same properties and checks. It's kept in a Google Sheet that you own. That takes about 5 minutes on a computer."), el("div", {}, el("button", { class: "line", type: "button", onclick() { close(); openSetup(); } }, "Set it up"))];
-  });
+  if (!crew) return openJoin();
   sheet("The crew list", close => {
     const url = crewLink(), name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "off" }), off = talk.problem === "code";
-    return [el("p", { class: off || talk.problem ? "wrong" : "soft" }, off ? "The crew code was changed, so this list stands still." : talk.problem ? "Can't reach the crew list right now. It keeps trying, and your checks are safe on this " + machine + "." : "Up to date. Everyone on the list sees the same properties, checks and totals."),
+    return [el("p", { class: talk.problem ? "wrong" : "soft" }, off ? "The crew code was changed, so this list stands still." : talk.problem ? `Can't reach the crew list right now. It keeps trying, and your checks are safe on this ${machine}.` : "Up to date. Everyone on the list sees the same properties, checks and totals."),
       off ? getBack(close)
-      : [el("h3", {}, "Add someone"), el("div", { class: "scan" }, scanCode(url), el("div", {}, el("p", {}, "They scan this or open the link, put the app on their phone and type their name."), el("p", { class: "soft" }, "Anyone with the link can see and change the list. Only send it to your crew."))),
-        el("div", { class: "row" }, el("button", { class: "go", type: "button", async onclick() { if (sends()) { try { await navigator.share({ title: "Join the plow crew's list", url }); } catch { /* closed again */ } } else if (!await copy(url, "Copied the crew link.")) note("Couldn't copy the link."); } }, icon("share"), "Send the crew link"), crew.sheet ? el("a", { class: "line", href: crew.sheet, target: "_blank", rel: "noopener" }, "Open the Google Sheet") : null)],
+      : [el("h3", {}, "Add someone"), el("div", { class: "scan" }, scanCode(url), el("div", {}, el("p", {}, "Send them the crew link. If they have the app already, they tap ", el("b", {}, "Join the crew"), " under Properties and type this code:"), el("p", { class: "letters" }, spell(crew.code)))),
+        el("p", { class: "soft" }, "Anyone with the code can see and change the list. Only give it to your crew."),
+        el("div", { class: "row" }, el("button", { class: "go", type: "button", async onclick() { if (sends()) { try { await navigator.share({ title: "Join the plow crew's list", url }); } catch { /* closed again */ } } else if (!await copy(url, "Copied the crew link.")) note("Couldn't copy the link."); } }, icon("share"), "Send the crew link"))],
       el("form", { class: "next", onsubmit(e) { e.preventDefault(); me = words(name.value, 30) || me; store.set("me", me); note(`You show up as ${me}.`); } }, field("Your name on the list", name), el("div", {}, el("button", { class: "line", type: "submit" }, "Save the name"))),
+      crew.owner ? el("div", {}, el("button", { class: "text", type: "button", onclick() { close(); ask("Change the crew code?", "The old code stops working on everyone's phone right away, and they need the new one to get back on. Do this when someone leaves the crew.", "Change it", async () => { try { const code = await newCode(); openCrew(); note(`The new code is ${spell(code)}.`); } catch (x) { console.warn("new code:", x); note("Couldn't change the code. Check your signal and try again."); } }); } }, "Change the crew code")) : null,
       el("div", {}, el("button", { class: "text", type: "button", onclick() { close(); ask("Leave the crew list?", `The properties and the log come off this ${machine}. The crew keeps them.` + (unsent.size ? ` ${count(unsent.size, "change")} from this ${machine} didn't get through yet and would be lost.` : ""), "Leave it", () => { leave(); note("You left the crew list."); }); } }, "Leave the crew list"))];
   });
 }
-// After the code was changed in the sheet: the owner types the new code, the others paste the new link.
-function getBack(close) {
-  const input = el("input", { type: "text", autocomplete: "off" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Get back on the list");
+function getBack(close) {   // after the code was changed
+  const input = codeField(), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Get back on the list");
   return el("form", { async onsubmit(e) {
-    e.preventDefault(); const text = input.value.trim(), to = invite(text); if (!text) return input.focus();
-    if (to.id && to.code && to.id !== crew.id) { close(); return openJoin(to); }
-    go.disabled = true; wrong.hidden = true;
-    try { await connect({ id: crew.id, code: to.code ?? text, name: me }); close(); note("You're back on the crew list."); }
-    catch (x) { console.warn("back:", x); wrong.textContent = x.kind === "code" ? "That isn't the new code." : problemOf(x); wrong.hidden = false; go.disabled = false; }
-  } }, field("New crew link or crew code", input, "The owner finds the code in the Google Sheet, on the Settings tab."), wrong, el("div", {}, go));
+    e.preventDefault(); const to = invite(input.value); wrong.textContent = to.wrong ?? ""; wrong.hidden = !to.wrong; if (to.wrong) return input.focus();
+    go.disabled = true;
+    try { await connect({ ...to, name: me }); close(); note("You're back on the crew list."); }
+    catch (x) { console.warn("back:", x); wrong.textContent = problemOf(x); wrong.hidden = false; go.disabled = false; }
+  } }, field("New crew code", input, "You get it from whoever runs the crew."), wrong, el("div", {}, go));
 }
-function openJoin(to) {
-  const mine = sum().places.length, same = crew?.id === to.id;
-  if (same && crew.code === to.code && !talk.problem) return note("You're on this crew list already.");
-  sheet(same ? "Get back on the crew list" : crew ? "Switch to this crew list?" : "Join the crew list", close => {
-    const name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "given-name", required: true }), too = el("input", { type: "checkbox", checked: true }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Join");
-    return [el("p", { class: "soft" }, (crew && !same ? `The list that is on this ${machine} now goes away. ` : "") + "You'll see the properties to plow, and everyone sees what you check off."), el("form", { async onsubmit(e) {
-      e.preventDefault(); const who = words(name.value, 30); if (!who) return name.focus();
-      go.disabled = true; go.textContent = "Joining"; wrong.hidden = true;
-      try { await connect({ ...to, name: who, mine: mine > 0 && (crew ? false : too.checked) }); close(); go2("work"); note(talk.problem ? "You're on the crew list. It loads when there's signal." : "You're on the crew list."); }
+function openJoin(to) {   // to: what a crew link says. Without one, it asks for the code
+  const mine = crew ? 0 : sum().places.length;
+  sheet(crew ? "Get back on the crew list" : "Join the crew", close => {
+    const code = codeField(), name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "given-name" }), too = el("input", { type: "checkbox", checked: true }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Join");
+    return [el("p", { class: "soft" }, "Everyone on the crew list sees the same properties and checks. What one person adds shows up on every phone."), el("form", { async onsubmit(e) {
+      e.preventDefault(); const on = to ?? invite(code.value), who = words(name.value, 30), bad = on.wrong ?? (who ? "" : "Type your name, too."); wrong.textContent = bad; wrong.hidden = !bad; if (bad) return (on.wrong ? code : name).focus();
+      go.disabled = true; go.textContent = "Joining";
+      try { await connect({ ...on, name: who, mine: too.checked }); close(); go2("work"); note(talk.problem ? "You're on the crew list. It loads when there's signal." : "You're on the crew list."); }
       catch (x) { console.warn("join:", x); wrong.textContent = problemOf(x); wrong.hidden = false; go.disabled = false; go.textContent = "Join"; }
-    } }, field("Your name", name, "It goes next to what you check off."), mine && !crew ? el("label", { class: "check" }, too, el("span", {}, `Also add the ${mine === 1 ? "property that is" : mine + " properties that are"} on this ${machine}`)) : null, wrong, el("div", { class: "row" }, go, el("button", { class: "line", type: "button", onclick() { store.set("invite", null); close(); } }, "Don't join")))];
-  });
-}
-// The one-time setup, done by the person who owns the sheet.
-const SCRIPT = "/**\n * Plow Weather: the crew's list. This script belongs to this Google Sheet and works with no other file.\n * The app on each phone sends what was checked off and gets back what changed on the other phones.\n * You can edit the Properties and Log tabs by hand, sort them and add columns of your own. Keep the titles in row 1.\n * To lock out old phones, change the crew code in the Settings tab. Type the new code in your own app, then share the new crew link from there.\n * @OnlyCurrentDoc\n */\nconst VERSION = 1, DAYS = 400;   // DAYS: how far back the phones keep the log. The sheet keeps all of it.\nconst MARKS = [\"ID\", \"Updated\", \"Change\"];\nconst TABS = {\n  places: { tab: \"Properties\", head: [\"Property\", \"Address\", \"Notes\", \"Latitude\", \"Longitude\", \"Added\"].concat(MARKS), hide: 4, wide: [220, 280, 280],\n    row: r => ({ Property: text(r.name), Address: text(r.address), Notes: text(r.notes), Latitude: number(r.lat), Longitude: number(r.lon), Added: new Date(Number(r.made) || Date.now()) }),\n    read: v => (v.Property || v.Address) && { name: String(v.Property), address: String(v.Address), notes: String(v.Notes), lat: number(v.Latitude), lon: number(v.Longitude), made: time(v.Added) || Number(v.Updated) } },\n  visits: { tab: \"Log\", head: [\"When\", \"Property\", \"Work\", \"By\", \"Address\", \"Property ID\"].concat(MARKS), hide: 4, wide: [190, 220, 90, 130, 280],\n    row: r => ({ When: new Date(Number(r.at) || Date.now()), Property: text(r.name), Work: r.what === \"salt\" ? \"Salted\" : \"Plowed\", By: text(r.by), Address: text(r.address), \"Property ID\": text(r.place) }),\n    read: v => time(v.When) && { at: time(v.When), name: String(v.Property), what: /salt/i.test(v.Work) ? \"salt\" : \"plow\", by: String(v.By), place: String(v[\"Property ID\"]) } },\n  shared: { tab: \"Settings\", head: [\"Setting\", \"Value\"].concat(MARKS), hide: 3, wide: [220, 420],\n    row: r => ({ Setting: { towns: \"Weather locations\", round: \"This round started\" }[r.id] || r.id, Value: text(r.value) }),\n    read: v => ({ value: String(v.Value) }) },\n  gone: { tab: \"Removed\", head: [\"What\", \"Name\"].concat(MARKS), hide: 3, wide: [120, 280],\n    row: r => ({ What: r.kind, Name: text(r.name) }), read: v => ({ kind: String(v.What), gone: true }) },\n};\n\nfunction doGet() { return ContentService.createTextOutput(\"Plow Weather: the crew list is running. Paste this page's address in the app.\"); }\n\nfunction doPost(e) {\n  let ask;\n  try { ask = JSON.parse(e.postData.contents); } catch (x) { return answer({ error: \"request\" }); }\n  const lock = LockService.getScriptLock();\n  if (!lock.tryLock(25000)) return answer({ error: \"busy\" });\n  try { return answer(work(ask)); }\n  catch (x) { return answer({ error: \"script\", detail: String(x) }); }\n  finally { SpreadsheetApp.flush(); lock.releaseLock(); }\n}\nconst answer = reply => ContentService.createTextOutput(JSON.stringify(reply)).setMimeType(ContentService.MimeType.JSON);\n\nfunction work(ask) {\n  const settings = open(\"shared\"), code = setting(settings, \"code\");\n  if (!code) { if (!ask.setup || String(ask.code || \"\").length < 6) return { error: \"setup\" }; keep(settings, \"code\", \"Crew code\", ask.code); }\n  else if (code !== String(ask.code || \"\").trim()) return { error: \"code\" };\n  let change = Number(setting(settings, \"change\")) || 0;\n  const send = ask.send || {}, back = {};\n  if ([\"places\", \"visits\", \"shared\"].some(kind => (send[kind] || []).length)) {\n    change++; keep(settings, \"change\", \"Changes so far\", change);\n    [\"places\", \"visits\", \"shared\"].forEach(kind => { back[kind] = (send[kind] || []).length ? save(kind, send[kind], change) : []; });\n  }\n  const reply = { ok: true, version: VERSION, change: change, full: Boolean(ask.full), places: [], visits: [], shared: [] }, since = ask.full ? 0 : Number(ask.since) || 0;\n  if (ask.setup) {   // make every tab now, and take away the empty one that a new sheet starts with\n    const book = SpreadsheetApp.getActiveSpreadsheet(); [\"gone\", \"visits\", \"places\"].forEach(open);\n    const blank = book.getSheetByName(\"Sheet1\"); if (blank && !blank.getLastRow()) book.deleteSheet(blank);\n    reply.sheet = book.getUrl();\n  }\n  if (since < change) {\n    const old = Date.now() - DAYS * 864e5;\n    [\"places\", \"visits\", \"shared\"].forEach(kind => { reply[kind] = changed(kind, since, back[kind] || []).filter(r => kind !== \"visits\" || r.at > old); });\n    if (!ask.full) changed(\"gone\", since, [].concat(back.places || [], back.visits || [])).forEach(r => { if (reply[r.kind]) reply[r.kind].push({ id: r.id, gone: true, updated: r.updated }); });\n  }\n  return reply;\n}\n\n/* ---------- Tabs: found by their name, columns by the title in row 1 ---------- */\nfunction open(kind) {\n  const plan = TABS[kind], book = SpreadsheetApp.getActiveSpreadsheet();\n  let sheet = book.getSheetByName(plan.tab);\n  if (!sheet) {\n    sheet = book.insertSheet(plan.tab, kind === \"places\" ? 0 : kind === \"visits\" && book.getSheetByName(TABS.places.tab) ? 1 : kind === \"visits\" ? 0 : book.getNumSheets());\n    sheet.getRange(1, 1, 1, plan.head.length).setValues([plan.head]).setFontWeight(\"bold\");\n    sheet.setFrozenRows(1);\n    plan.head.forEach((name, n) => sheet.getRange(2, n + 1, sheet.getMaxRows() - 1, 1).setNumberFormat({ When: \"ddd m/d/yyyy h:mm am/pm\", Added: \"m/d/yyyy\", Latitude: \"0.00000\", Longitude: \"0.00000\", Updated: \"0\", Change: \"0\" }[name] || \"@\"));   // @: plain text, so that a name such as 1-2 doesn't turn into a date\n    plan.wide.forEach((w, n) => sheet.setColumnWidth(n + 1, w));\n    sheet.hideColumns(plan.head.length - plan.hide + 1, plan.hide);\n    if (kind === \"gone\") sheet.hideSheet();\n  }\n  const width = sheet.getLastColumn(), head = width ? sheet.getRange(1, 1, 1, width).getValues()[0].map(String) : [], at = {};\n  plan.head.forEach(name => { if (head.indexOf(name) < 0) { head.push(name); sheet.getRange(1, head.length).setValue(name); } at[name] = head.indexOf(name); });\n  return { kind: kind, plan: plan, sheet: sheet, at: at, width: head.length };\n}\nconst size = t => Math.max(0, t.sheet.getLastRow() - 1);\nfunction block(t, first, rows, names) {   // these columns of these rows, as a list of { title: value }\n  if (rows < 1) return [];\n  const places = names.map(n => t.at[n]), left = Math.min.apply(null, places), right = Math.max.apply(null, places);\n  return t.sheet.getRange(first + 2, left + 1, rows, right - left + 1).getValues().map(line => { const v = {}; names.forEach(n => { v[n] = line[t.at[n] - left]; }); return v; });\n}\nfunction write(t, row, list) {   // list: { title: value } for each row, all with the same titles. Your own columns stay as they are.\n  const names = Object.keys(list[0]).sort((a, b) => t.at[a] - t.at[b]);\n  for (let n = 0; n < names.length;) {\n    let to = n + 1; while (to < names.length && t.at[names[to]] === t.at[names[to - 1]] + 1) to++;\n    const run = names.slice(n, to);\n    t.sheet.getRange(row + 2, t.at[run[0]] + 1, list.length, run.length).setValues(list.map(v => run.map(name => v[name])));\n    n = to;\n  }\n}\nfunction append(t, list) {\n  if (!list.length) return;\n  const last = size(t), more = last + 1 + list.length - t.sheet.getMaxRows();\n  if (more > 0) t.sheet.insertRowsAfter(t.sheet.getMaxRows(), more + 200);\n  write(t, last, list);\n}\n\n/* ---------- Settings ---------- */\nfunction setting(t, id) { const found = block(t, 0, size(t), [\"Value\", \"ID\"]).filter(v => v.ID === id)[0]; return found ? String(found.Value).trim() : \"\"; }\nfunction keep(t, id, name, value) {\n  const n = block(t, 0, size(t), [\"ID\"]).findIndex(v => v.ID === id), line = { Setting: name, Value: String(value), ID: id };\n  if (n < 0) append(t, [Object.assign(line, { Updated: \"\", Change: \"\" })]); else write(t, n, [line]);\n}\n\n/* ---------- Rows: the newest change wins ---------- */\nfunction save(kind, list, change) {   // gives back the ids where the sheet already has something newer\n  const t = open(kind), rows = {}, back = [], add = [], cut = [], tombs = [], marks = block(t, 0, size(t), MARKS);\n  marks.forEach((m, n) => { if (m.ID) rows[m.ID] = n; });\n  let gone = null;\n  const buried = id => { if (!gone) { gone = {}; const g = open(\"gone\"); block(g, 0, size(g), MARKS).forEach(m => { gone[m.ID] = Math.max(gone[m.ID] || 0, Number(m.Updated)); }); } return gone[id] || 0; };\n  list.forEach(r => {\n    const id = String(r.id || \"\"), n = rows[id], updated = Number(r.updated) || 0;\n    if (!/^[a-z0-9][\\w-]{2,39}$/i.test(id)) return;\n    if (n !== undefined && Number(marks[n].Updated) >= updated || n === undefined && buried(id) >= updated) { back.push(id); return; }\n    if (r.gone) { if (n !== undefined) cut.push(n); tombs.push({ What: kind, Name: text(r.name), ID: id, Updated: updated, Change: change }); return; }\n    const line = Object.assign(t.plan.row(r), { ID: id, Updated: updated, Change: change });\n    if (n === undefined) add.push(line); else write(t, n, [line]);\n  });\n  append(t, add);\n  cut.sort((a, b) => b - a).forEach(n => t.sheet.deleteRow(n + 2));\n  if (tombs.length) append(open(\"gone\"), tombs);\n  return back;\n}\nfunction changed(kind, since, also) {\n  const t = open(kind), marks = block(t, 0, size(t), MARKS), hits = [];\n  marks.forEach((m, n) => { if (m.ID && (Number(m.Change) > since || also.indexOf(m.ID) >= 0)) hits.push(n); });\n  if (!hits.length) return [];\n  const first = hits[0], rows = block(t, first, hits[hits.length - 1] - first + 1, t.plan.head);\n  return hits.map(n => { const v = rows[n - first], r = t.plan.read(v); return r && Object.assign(r, { id: String(v.ID), updated: Number(v.Updated) }); }).filter(Boolean);\n}\n\n/* ---------- Edits by hand reach the phones, too ---------- */\nfunction onEdit(e) {\n  const kind = [\"places\", \"visits\"].filter(k => TABS[k].tab === e.range.getSheet().getName())[0];\n  if (!kind) return;\n  const first = Math.max(2, e.range.getRow()), rows = Math.min(e.range.getLastRow(), first + 1999) - first + 1;\n  if (rows < 1) return;\n  const lock = LockService.getScriptLock(); lock.tryLock(20000);\n  try {\n    const t = open(kind), settings = open(\"shared\"), change = (Number(setting(settings, \"change\")) || 0) + 1, now = Date.now(), list = block(t, first - 2, rows, t.plan.head);\n    const byName = {}; if (kind === \"visits\") { const p = open(\"places\"); block(p, 0, size(p), [\"Property\", \"ID\"]).forEach(v => { byName[String(v.Property).trim().toLowerCase()] = v.ID; }); }\n    list.forEach((v, n) => {\n      if (!t.plan.read(v)) return;\n      const line = { ID: v.ID || (kind === \"places\" ? \"p\" : \"v\") + Utilities.getUuid().replace(/-/g, \"\").slice(0, 11), Updated: Math.max(now, (Number(v.Updated) || 0) + 1), Change: change };\n      if (kind === \"visits\") line[\"Property ID\"] = byName[String(v.Property).trim().toLowerCase()] || v[\"Property ID\"];\n      write(t, first - 2 + n, [line]);\n    });\n    keep(settings, \"change\", \"Changes so far\", change);\n  } finally { SpreadsheetApp.flush(); lock.releaseLock(); }\n}\n\n/* ---------- Values ---------- */\nfunction text(v) { v = String(v === null || v === undefined ? \"\" : v).slice(0, 4000); return /^[=+\\-@']/.test(v) ? \"'\" + v : v; }   // the ' keeps a name such as =A1 from turning into a formula\nfunction number(v) { return v === null || v === undefined || v === \"\" || isNaN(Number(v)) ? \"\" : Number(v); }\nfunction time(v) { const ms = v instanceof Date ? v.getTime() : v ? Date.parse(v) : NaN; return isNaN(ms) ? 0 : ms; }\n";
-function openSetup() {
-  sheet("Set up the crew list", close => {
-    const input = el("input", { type: "text", autocomplete: "off", placeholder: "https://script.google.com/macros/s/…/exec" }), name = el("input", { type: "text", value: me, maxLength: 30, autocomplete: "given-name" }), wrong = el("p", { class: "wrong", role: "alert", hidden: true }), go = el("button", { class: "go", type: "submit" }, "Connect"), b = text => el("b", {}, text);
-    const here = location.origin + location.pathname + "#crew=setup", code = uid("c").slice(0, 10);
-    return [machine !== "computer" ? el("div", { class: "aside" }, el("p", {}, b("Do this on a computer."), " Google's script page doesn't work well on a phone. Open this address there:"), el("p", { class: "address" }, here.replace(/^https?:\/\//, "")), el("div", {}, el("button", { class: "line", type: "button", async onclick() { if (sends()) { try { await navigator.share({ url: here }); } catch { /* closed again */ } } else if (!await copy(here, "Copied.")) note("Couldn't copy it."); } }, icon("share"), "Send it to yourself"))) : null,
-      el("ol", { class: "steps" },
-        el("li", {}, el("div", {}, el("p", {}, "Open a new Google Sheet and give it a name, such as ", b("Plow crew"), "."), el("div", { class: "row" }, el("a", { class: "line", href: "https://sheets.new", target: "_blank", rel: "noopener" }, "Open a new sheet")))),
-        el("li", {}, el("p", {}, "In the sheet, click ", b("Extensions"), ", then ", b("Apps Script"), ". A code page opens. Delete the few lines that are on it.")),
-        el("li", {}, el("div", {}, el("p", {}, "Copy this script, paste it there, and press ", b("Ctrl+S"), " to save it."), el("div", { class: "row" }, el("button", { class: "line", type: "button", async onclick() { if (!await copy(SCRIPT, "Copied the script.")) note("Couldn't copy it. Try Chrome or Edge."); } }, icon("copy"), "Copy the script")))),
-        el("li", {}, el("p", {}, "At the top right, click ", b("Deploy"), ", then ", b("New deployment"), ". Click the gear and pick ", b("Web app"), ". Under ", b("Who has access"), ", pick ", b("Anyone"), ". Leave the rest. Click ", b("Deploy"), ".")),
-        el("li", {}, el("p", {}, "Click ", b("Authorize access"), " and pick your Google account. If Google says it hasn't verified this app, click ", b("Advanced"), ", then ", b("Go to"), " and the project's name. It's your own script. Then click ", b("Allow"), " or ", b("Continue"), ".")),
-        el("li", {}, el("div", {}, el("p", {}, "Copy the ", b("Web app URL"), " and paste it here."), el("form", { async onsubmit(e) {
-          e.preventDefault(); const to = invite(input.value), who = words(name.value, 30); wrong.hidden = true;
-          const bad = to.wrong ?? (who ? "" : "Type your name, too."); if (bad) { wrong.textContent = bad; wrong.hidden = false; return; }
-          go.disabled = true; go.textContent = "Connecting";
-          try { await connect({ id: to.id, code: to.code ?? code, name: who, setup: true, mine: true }); close(); go2("work"); openCrew(); note("It works. The crew list is in your sheet."); }
-          catch (x) { console.warn("setup:", x); wrong.textContent = x.kind === "code" ? "This sheet has a crew already. Use its crew link to join. You can also see the crew code in the sheet, on the Settings tab." : problemOf(x); wrong.hidden = false; go.disabled = false; go.textContent = "Connect"; }
-        } }, field("Web app URL", input), field("Your name", name), wrong, el("div", {}, go))))),
-      el("p", { class: "soft" }, "The script can only use this one sheet. You can sort the sheet, change it by hand and add your own columns, such as a price.")];
+    } }, to ? null : field("Crew code", code, "8 letters. You get it from whoever runs the crew."), field("Your name", name, "It goes next to what you add and check off."), mine ? el("label", { class: "check" }, too, el("span", {}, `Also add the ${mine === 1 ? "property that is" : mine + " properties that are"} on this ${machine}`)) : null, wrong, el("div", { class: "row" }, go, to ? el("button", { class: "line", type: "button", onclick() { store.set("invite", null); close(); } }, "Don't join") : null))];
   });
 }
 const scan = (() => { const t=[.2,3/8,5/9,2/3],o=(o,r)=>e=>{const n=4*o+e-4,f="*-04-39?2$%%$%%'$%''%'''%')(%'))%(++'(++'(+.'+-.',/3',33)-/5)-43).36)058*18<+37<+4:<,4:E,5<A-7>C/8@F/:EH/<EK0=FM1?IP2@KS3BNV4DPY5FS\\6HV_6IXb7K[e8N^i9Pam;Rdp<Tgt".charCodeAt(n)-35,s=n>8?f:1,l=r/s|0,c=r%s,a=s-c,i=n>8?l*t[e]+(o>5)&-2:f,d=l-i;return{t:a*d+c*d+c,o:[[a,d],[c,d+1]],l:i}},r={L:0,M:1,Q:2,H:3},e=t=>new Uint8Array(t),n=t=>{const o=new Error(`lean-qr error ${t}`);throw o.code=t,o},f=(t,o=t*t,r=e(o))=>({size:t,i:r,get:(o,e)=>o>=0&&o<t&&!!(1&r[e*t+o]),u(o,{on:r=[0,0,0],off:e=[0,0,0,0],pad:n=4,padX:f=n,padY:s=n}={}){const l=t+2*f,c=t+2*s,a=o.createImageData(l,c),i=new Uint32Array(a.data.buffer);a.data.set([...r,255]);const d=i[0];a.data.set([...e,255]);const u=i[0];for(let t=0;t<c;++t)for(let o=0;o<l;++o)i[t*l+o]=this.get(o-f,t-s)?d:u;return a},toCanvas(t,o){const r=t.getContext("2d"),e=this.u(r,o);t.width=e.width,t.height=e.height,r.putImageData(e,0,0)}}),s=[(t,o)=>1&(t^o),(t,o)=>1&o,t=>t%3,(t,o)=>(t+o)%3,(t,o)=>1&(t/3^o>>1),(t,o)=>(t&o&1)+t*o%3,(t,o)=>(t&o)+t*o%3&1,(t,o)=>(t^o)+t*o%3&1],l=e(511);for(let t=0,o=1;t<255;o=2*o^285*(o>127))l[l[o+255]=t++]=o;const c=t=>l[t%255],a=t=>l[t+255],i=(t,o)=>{const r=e(t.length+o.length-1);for(let e=0;e<t.length;++e)for(let n=0;n<o.length;++n)r[e+n]^=c(t[e]+o[n]);return r.map(a)},d=(t,o)=>{const r=e(t.length+o.length-1);r.set(t,0);for(let e=0;e<t.length;++e)if(r[e]){const t=a(r[e]);for(let n=0;n<o.length;++n)r[e+n]^=c(o[n]+t)}return r.slice(t.length)},u=[[0],[0,0]];for(let t=1;t<30;++t)u.push(i(u[t],[0,t]));const _=(t,o)=>{const r=[[],[]];let n=0,f=0;for(const[e,s]of o.o)for(let l=0;l<e;++l,n+=s){const e=t.slice(n,n+s);r[0].push(e),r[1].push(d(e,u[o.l])),f+=s+o.l}const s=e(f);f=0;for(const t of r)for(let o=0,r=-1;r<f;++o){r=f;for(const r of t)o<r.length&&(s[f++]=r[o])}return s},p=(t,o,r)=>{let e=t<<=r;for(let t=134217728;t>>=1;)e&t&&(e^=o*(t>>r));return e|t},z=({size:t,i:o},r)=>{const e=(r,e,n,f)=>{for(;n-- >0;r+=t)o.fill(f,r,r+e)},n=(o,r,n)=>{for(let f=0;f++<3;n-=2)e(r*t+o-(n>>1)*(t+1),n,n,2|f)},f=2*((t-13)/(1+(r/7|0))/2+.75|0);if(r>1)for(let o=t-7;o>8;o-=f){for(let t=o;t>8;t-=f)n(o,t,5);o<t-7&&n(o,6,5)}if(r>6)for(let e=p(r,7973,12),n=1;n<7;++n)for(let r=12;r-- >9;e>>=1)o[n*t-r]=2|1&e;e(7,2,9,2),e(t-8,8,9,2);for(let r=0;r<t;++r)o[6*t+r]=3^1&r;n(3,3,7),n(t-4,3,7);for(let r=0;r<t;++r)for(let e=r;e<t;++e)o[e*t+r]=o[r*t+e];o[(t-8)*t+8]=3},g=({size:t,i:o})=>{const r=[];for(let e=t-2,n=t,f=-1;e>=0;e-=2){for(5===e&&(e=4);n+=f,-1!==n&&n!==t;){const f=n*t+e;o[f+1]||r.push(f+1),o[f]||r.push(f)}f*=-1}return r},w=({i:t},o,r)=>o.forEach((o,e)=>t[o]=r[e>>3]>>(7&~e)&1),y=({size:t,i:o},r,e,n)=>{for(let e=0;e<t;++e)for(let n=0;n<t;++n){const f=e*t+n;o[f]^=!(r(n,e)||2&o[f])}let f=21522^p((1^n)<<3|e,1335,10);for(let r=0;r++<8;f>>=1)o[(r-(r<7))*t+8]=1&f,o[9*t-r]=1&f;for(let r=8;--r,f;f>>=1)o[8*t+r-(r<7)]=1&f,o[(t-r)*t+8]=1&f},E=({size:t,i:o},r=0,e=0)=>{for(let n=0;n<t;++n){for(let f=0;f<2;++f)for(let s,l=0,c=0,a=2;l<t;++l){const i=1&o[f?n*t+l:l*t+n];e+=i,c=(c>>1|2098176)&(3047517^i-1),2049&c&&(r+=40),i^a&&(s=0),a=i,r+=5===++s?3:s>5}if(n)for(let e=t+n,f=5*o[n-1]^o[n];e<t*t;e+=t){const t=5*o[e-1]^o[e];r+=3*!(1&(f|t)|4&(f^t)),f=t}}return r+10*(10*Math.abs(e/(t*t)-1)|0)},h=[],m=(t=n(1),{minCorrectionLevel:r=0,minVersion:l=1}={})=>{"string"!=typeof t&&n(5),t=(new TextEncoder).encode(t);const c=e(2957);c.set([113,164,t.length>>8]);for(let e=l;e<41;++e){let n=h[e];n||(h[e]=n=f(4*e+17),z(n,e),n.p=g(n));const l=o(e,n.p.length>>3)(r);if(l.t>=3+(e>9)+t.length){let o=e>9?3:2;for(c[o++]=t.length,c.set(t,o),o+=t.length-1;o<2954;c.set([236,17],o+=2));const a=f(n.size,n.i);return w(a,n.p,_(c,l)),s.map((t,o)=>{const e=f(a.size,a.i);return y(e,t,o,r),e.s=E(e),e}).sort((t,o)=>t.s-o.s)[0]}}n(4)};return m; })();   // Lean QR
@@ -1448,7 +1447,11 @@ function go2(next, push = true) {
 for (const a of $("tabs").children) a.addEventListener("click", e => { e.preventDefault(); if (a.dataset.page === page) scrollTo({ top: 0, behavior: "smooth" }); else go2(a.dataset.page); });
 $("add").addEventListener("click", () => placeForm());
 addEventListener("popstate", () => { for (const d of document.querySelectorAll("dialog[open]")) d.close(); const h = inHash(); if (h.crew) return welcome(h.crew); go2(pageIn(h), false); });
-function welcome(text) { address(); if (text === "setup") { go2("work"); return crew ? openCrew() : openSetup(); } const to = invite("crew=" + text); if (to.wrong) return note("That crew link is damaged. Ask for it again."); if (crew?.id === to.id && crew.code === to.code) return go2("work"); go2("work"); openJoin(to); }
+function welcome(text) {   // someone opened a crew link
+  address(); const to = invite("crew=" + text); if (to.wrong) return note("That crew link is damaged. Ask for it again.");
+  go2("work"); if (crew?.code !== to.code) return openJoin(to);
+  if (to.owner && crew.owner !== to.owner) { crew.owner = to.owner; store.set("crew", crew); } note("You're on the crew list.");
+}
 document.addEventListener("visibilitychange", awake); addEventListener("online", awake); addEventListener("offline", () => drawAll());
 setInterval(() => { if (!document.hidden && page !== "sky") drawAll(); }, 6e4);   // a round ends by itself, and the forecast moves on
 go2(pageIn(inHash()), false);
@@ -1459,9 +1462,9 @@ render(); refresh();
 {   // someone who opened the crew link and then put the app on the phone: the app asks for the name the first time it opens
   const h = inHash(), given = app && cookie("plow-crew"); if (given) { if (!store.get("invite")) store.set("invite", given); cookie("plow-crew", ""); }
   const left = store.get("invite"), to = left ? invite("crew=" + left) : {};
-  if (h.crew) welcome(h.crew); else if (to.id && crew?.id !== to.id) { go2("work"); openJoin(to); } else if (left) store.set("invite", null);
+  if (h.crew) welcome(h.crew); else if (to.code && crew?.code !== to.code) { go2("work"); openJoin(to); } else if (left) store.set("invite", null);
 }
-if (crew) sync(); if (crew || Object.keys(lists.places).length) navigator.storage?.persist?.().catch(() => {});
+if (crew) { listen(); sync(); } if (crew || Object.keys(lists.places).length) navigator.storage?.persist?.().catch(() => {});
 }
 </script>
 </body>
