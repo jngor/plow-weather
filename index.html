@@ -963,7 +963,7 @@ async function findTown(text) {   // anywhere else in the country
 const whereAmI = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ ...at(p.coords.latitude, p.coords.longitude), rough: p.coords.accuracy }), no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 20000 }); });
 const noPlace = e => (e?.code === 1 ? "Location is off for this app. Turn it on in the phone's settings." : "Can't tell where you are right now.");
 async function addressAt(place) {   // the address for a spot on the map. It's only a help, so no answer is fine
-  try { const { address: a } = await fetchJson(STATE + "reverseGeocode?" + new URLSearchParams({ f: "json", outSR: "4326", location: pointOf(place) })); const text = a?.Match_addr ?? a?.LongLabel ?? [a?.Address ?? a?.Street, a?.City, a?.State ?? a?.Region].filter(Boolean).join(", "); if (text) return tidyAddress(text); } catch (e) { console.warn("address of a spot:", e); }
+  try { const { address: a } = await fetchJson(STATE + "reverseGeocode?" + new URLSearchParams({ f: "json", outSR: "4326", location: pointOf(place) })); const text = a?.Address ? [a.Address, a.City, [a.RegionAbbr ?? a.Region, a.Postal].filter(Boolean).join(" ")].filter(Boolean).join(", ") : a?.Match_addr; if (text) return tidyAddress(text); } catch (e) { console.warn("address of a spot:", e); }
   return "";
 }
 
