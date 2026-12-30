@@ -82,7 +82,8 @@ check("the map opens", map && await run("document.querySelector('#map-trouble').
 await run("document.querySelector('#map-photo').click()"); await wait(12000); picture("6-photo"); check("the photo comes", await run("document.querySelector('#map-trouble').hidden"), await run("document.querySelector('#map-trouble').textContent"));
 await run("{ document.querySelector('#map-photo').click(); document.querySelector('#map-all').click(); }"); await wait(6000); picture("6-all");
 await run("{ document.querySelector('[data-page=sky]').click(); document.querySelector('#where').click(); document.querySelector('dialog input').value = 'Ithaca'; document.querySelector('dialog [type=submit]').click(); }");
-const town = await until(() => run("document.querySelector('dialog .pick').innerText"), 25); check("a town farther away is found", /Ithaca/.test(town), String(town).replace(/\s+/g, " ").slice(0, 160)); await run("document.querySelector('dialog').close()");
+const town = await until(() => run("document.querySelector('dialog .pick').innerText"), 25); check("a town farther away is found", /^Ithaca\s/.test(town) && !/Street/.test(town), String(town).replace(/\s+/g, " ").slice(0, 160));
+const near = await run("fetch('https://nysgeohub.ny.gov/arcgis/rest/services/Geocoder/NYS_Geocoder/GeocodeServer/reverseGeocode?f=json&outSR=4326&location=-78.6418,42.99473').then(r => r.json()).then(j => j.address.Match_addr ?? JSON.stringify(j))"); check("so is the address of a spot", /Town/.test(near), String(near).slice(0, 200)); await run("document.querySelector('dialog').close()");
 await run("document.querySelector('[data-page=sum]').click()"); await wait(700); picture("7-totals"); check("the totals count it", await run("document.querySelector('#sum-facts dd').textContent") === "1");
 await run("document.querySelector('[data-page=sky]').click()");
 check("it closes", await close()); internet(false); open();

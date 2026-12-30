@@ -929,9 +929,9 @@ async function byState(text) {
   if (!Array.isArray(got.candidates)) throw new Error("no list");
   return got.candidates.map(c => ({ address: tidyAddress(c.address), score: +c.score, kind: String(c.attributes?.Addr_type ?? ""), loose: /^\d/.test(text) && !/^\d/.test(c.address), ...at(c.location?.y, c.location?.x) }));   // loose: the street, but not that number
 }
-async function byMap(text) {
-  const got = await askMap("search?" + new URLSearchParams({ format: "jsonv2", addressdetails: "1", limit: "6", countrycodes: "us", viewbox: "-79.9,43.5,-77.9,42.0", q: text }));
-  return got.map(r => { const a = r.address ?? {}, town = a.city ?? a.town ?? a.village ?? a.hamlet ?? a.municipality ?? "", street = [a.house_number, a.road].filter(Boolean).join(" "); return { town: String(r.name ?? "").replace(/^(Town|City|Village) of /, ""), zip: a.postcode, exact: Boolean(a.house_number), address: street ? [street, town, a.state === "New York" ? "NY " + (a.postcode ?? "") : a.state].filter(Boolean).join(", ").trim() : [r.name, town !== r.name && town, a.county, a.state].filter(Boolean).join(", "), score: 95, ...at(r.lat, r.lon) }; });
+async function byMap(text, town) {   // town: only places where people live, not the streets that are named after them
+  const got = await askMap("search?" + new URLSearchParams({ format: "jsonv2", addressdetails: "1", limit: "6", countrycodes: "us", viewbox: "-79.9,43.5,-77.9,42.0", ...(town && { featureType: "settlement" }), q: text }));
+  return got.filter(r => !town || r.addresstype !== "road").map(r => { const a = r.address ?? {}, town = a.city ?? a.town ?? a.village ?? a.hamlet ?? a.municipality ?? "", street = [a.house_number, a.road].filter(Boolean).join(" "); return { town: String(r.name ?? "").replace(/^(Town|City|Village) of /, ""), zip: a.postcode, exact: Boolean(a.house_number), address: street ? [street, town, a.state === "New York" ? "NY " + (a.postcode ?? "") : a.state].filter(Boolean).join(", ").trim() : [r.name, town !== r.name && town, a.county, a.state].filter(Boolean).join(", "), score: 95, ...at(r.lat, r.lon) }; });
 }
 // The same spot can come back a few times, under different town names. The nearest of equals goes first: there's a Main St in every town.
 function sift(list, least) {
@@ -956,8 +956,8 @@ function nearTowns(text) {
 }
 async function findTown(text) {   // anywhere else in the country
   const number = /^\d+\s+\D/.test(text), zip = /^\d{5}$/.test(text); let down = null;
-  if (!number) try { const list = sift(await byMap(zip || /,|\b[A-Z]{2}\b/.test(text) ? text : text + ", New York"), 0); if (list.length) return list.map(c => ({ ...c, name: zip ? [c.address.split(", ").find(p => !/^\d/.test(p)), text].filter(Boolean).join(" ") : c.town || c.address.split(",")[0] })); } catch (e) { down = e; console.warn("town finder:", e); }
-  try { return sift((await byState(text)).filter(c => number || /^(locality|city|postal|neighborhood|district)/i.test(c.kind)), 75).map(c => ({ ...c, name: c.address.split(",")[0] })); } catch (e) { if (down) throw e; return []; }   // for a town, not the streets that are named after it
+  if (!number) try { const list = sift(await byMap(zip || /,|\b[A-Z]{2}\b/.test(text) ? text : text + ", New York", !zip), 0); if (list.length) return list.map(c => ({ ...c, name: zip ? [c.address.split(", ").find(p => !/^\d/.test(p)), text].filter(Boolean).join(" ") : c.town || c.address.split(",")[0] })); } catch (e) { down = e; console.warn("town finder:", e); }
+  try { return sift((await byState(text)).filter(c => number || /^(locality|city|postal|neighborhood|district)/i.test(c.kind)), 75).map(c => ({ ...c, name: c.address.split(",")[0] })); } catch (e) { if (down) throw e; return []; }
 }
 const whereAmI = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ ...at(p.coords.latitude, p.coords.longitude), rough: p.coords.accuracy }), no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 20000 }); });
 const noPlace = e => (e?.code === 1 ? "Location is off for this app. Turn it on in the phone's settings." : "Can't tell where you are right now.");
@@ -1286,7 +1286,7 @@ async function openMap() {
   try {
     map = new maplibregl.Map({ container: "map", style: mapStyle(), center: [towns[0].lon, towns[0].lat], zoom: 10, minZoom: 4, maxZoom: 20, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 0 });
   } catch (e) { console.warn("map:", e); return mapNote("The map can't open here", `This ${machine} can't draw it. The list works without it.`); }
-  map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), "bottom-left");
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");   // who made the map: the names come with the streets and the photos
   map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
   const trouble = { streets: false, photo: false }, say = (what, bad) => { if (trouble[what] === bad) return; trouble[what] = bad; $("map-trouble").hidden = !trouble.streets && !(trouble.photo && photo); $("map-trouble").textContent = trouble.streets ? "The map can't load right now" : "The photo can't load right now"; };
   map.on("error", e => { console.warn("map:", e.error?.message ?? e); say(e.sourceId === "photo" ? "photo" : "streets", true); }); map.on("data", e => { if (e.tile && e.sourceId in trouble) say(e.sourceId, false); });
