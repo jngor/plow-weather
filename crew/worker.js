@@ -19,7 +19,7 @@ async function read(request) {   // stops when it gets too long: anyone can send
 
 export default {
   async fetch(request, env) {
-    if (request.method === "POST" || isLine(request)) return env.CREW.getByName("crew", { locationHint: "enam" }).fetch(request);   // enam: the east of North America
+    if (request.method === "POST" || isLine(request)) return env.CREW.getByName("saber", { locationHint: "enam" }).fetch(request);   // enam: the east of North America
     return new Response(request.method === "OPTIONS" ? null : "Plow Weather: the crew list is running.\n", { headers: { ...HEAD, "Access-Control-Allow-Headers": "Content-Type" } });
   },
 };
