@@ -14,7 +14,9 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
 const until = async (test, seconds = 30) => { for (const end = Date.now() + seconds * 1000; ;) { const v = await Promise.resolve().then(test).catch(() => null); if (v || Date.now() > end) return v; await wait(400); } };
 const ps = code => execFileSync("pwsh", ["-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference='Stop';" + code], { encoding: "utf8" }).trim();
 const running = name => Number(ps(`@(Get-Process ${name} -ErrorAction SilentlyContinue).Count`));
-const picture = name => ps(`Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save('${join(out, name + ".png")}')`);
+const shown = (process.env.SHOW ?? "").split(/[ ,]+/);   // these pictures also go in the log, as text: Actions > Windows app > Run workflow
+const picture = name => { snap(name); if (shown.includes(name)) for (const part of ps(`Add-Type -AssemblyName System.Drawing; $p=[System.Drawing.Image]::FromFile('${join(out, name + ".png")}'); $s=New-Object System.Drawing.Bitmap $p,([int]($p.Width*0.8)),([int]($p.Height*0.8)); $m=New-Object IO.MemoryStream; $s.Save($m,[System.Drawing.Imaging.ImageFormat]::Jpeg); [Convert]::ToBase64String($m.ToArray())`).match(/.{1,4000}/g)) console.log(`PICTURE ${name} ${part}`); };
+const snap = name => ps(`Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $p=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($p).CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); $p.Save('${join(out, name + ".png")}')`);
 const internet = on => ps(on ? "Remove-NetFirewallRule -DisplayName 'plow check'" : "Get-ChildItem 'C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\*\\msedgewebview2.exe' | ForEach-Object { New-NetFirewallRule -DisplayName 'plow check' -Direction Outbound -Action Block -Program $_.FullName | Out-Null }");
 
 // A machine-wide Windows setting gives the app's window a test port, on this machine only. The app itself has none.
@@ -72,8 +74,15 @@ await run("{ const s = document.querySelector('#plow'); s.value = '3'; s.dispatc
 await run("{ document.querySelector('[data-page=work]').click(); document.querySelector('#add').click(); const [address, name] = document.querySelectorAll('dialog input'); name.value = 'Test lot'; document.querySelector('dialog [type=submit]').click(); }"); await wait(500);
 await run("document.querySelector('.job .tick').click()"); await wait(500); picture("5-properties");
 check("a property can be added and checked off", await run("document.querySelector('#work-plowed').textContent + ', ' + document.querySelector('.job .tick').ariaChecked") === "1 of 1, true");
-await run("document.querySelector('[data-page=map]').click()"); const map = await until(() => run("document.querySelector('#map canvas') && document.querySelector('#map-off').hidden"), 40); await wait(8000); picture("6-map");
-check("the map opens", map && await run("document.querySelector('#map-trouble').hidden"), await run("document.querySelector('#map-off').textContent"));
+await run("{ document.querySelector('#add').click(); const [address, name] = document.querySelectorAll('dialog input'); address.value = '1 Town Pl, Clarence'; name.value = 'Town Hall'; document.querySelector('dialog [type=submit]').click(); }");
+const spot = await until(() => run("(p => p && p.lat && p.lat + ', ' + p.lon)(Object.values(JSON.parse(localStorage['plow-places'])).find(p => p.name === 'Town Hall'))"), 20); check("an address is found", /^42\.99\d*, -78\.64/.test(spot), spot);
+await run("{ [...document.querySelectorAll('.who')].find(b => b.textContent.includes('Town Hall')).click(); [...document.querySelectorAll('dialog button')].find(b => b.textContent.includes('Show on the map')).click(); }");
+const map = await until(() => run("document.querySelector('#map canvas') && document.querySelector('.pin') && document.querySelector('#map-off').hidden"), 40); await wait(9000); picture("6-map");
+check("the map opens", map && await run("document.querySelector('#map-trouble').hidden"), await run("document.querySelector('#map-trouble').textContent"));
+await run("document.querySelector('#map-photo').click()"); await wait(12000); picture("6-photo"); check("the photo comes", await run("document.querySelector('#map-trouble').hidden"), await run("document.querySelector('#map-trouble').textContent"));
+await run("{ document.querySelector('#map-photo').click(); document.querySelector('#map-all').click(); }"); await wait(6000); picture("6-all");
+await run("{ document.querySelector('[data-page=sky]').click(); document.querySelector('#where').click(); document.querySelector('dialog input').value = 'Ithaca'; document.querySelector('dialog [type=submit]').click(); }");
+const town = await until(() => run("document.querySelector('dialog .pick').innerText"), 25); check("a town farther away is found", /Ithaca/.test(town), String(town).replace(/\s+/g, " ").slice(0, 160)); await run("document.querySelector('dialog').close()");
 await run("document.querySelector('[data-page=sum]').click()"); await wait(700); picture("7-totals"); check("the totals count it", await run("document.querySelector('#sum-facts dd').textContent") === "1");
 await run("document.querySelector('[data-page=sky]').click()");
 check("it closes", await close()); internet(false); open();
@@ -81,7 +90,7 @@ const kept = await until(forecast, 40);
 check("it opens without internet the next time", kept, kept);
 check("and there really was no internet", await run("fetch('share.png?' + Date.now()).then(() => false, () => true)"), await run("document.querySelector('#from').textContent"));
 check("the plow depth is still what was picked", await run("document.querySelector('#plow-now').textContent") === "3 in"); picture("4-no-internet");
-check("and so is the property", await run("{ document.querySelector('[data-page=work]').click(); document.querySelector('#work-plowed').textContent }") === "1 of 1"); picture("8-list-no-internet");
+check("and so is the property", await run("{ document.querySelector('[data-page=work]').click(); document.querySelector('#work-plowed').textContent }") === "1 of 2"); picture("8-list-no-internet");
 internet(true); await close(); testPort(false);
 
 execFileSync(join(folder, "uninstall.exe"), ["/S"]);

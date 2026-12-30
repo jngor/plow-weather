@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths: [windows/**, .github/workflows/windows.yml]
   workflow_dispatch:
+    inputs:
+      show: { description: "Pictures to put in the log, for example 6-map 6-photo", required: false, default: "" }
 permissions:
   contents: write # to put the download online
 concurrency: windows
@@ -28,6 +30,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item (Get-ChildItem target/release/bundle/nsis/*-setup.exe) Plow-Weather-Setup.exe
       - name: Try it
+        env:
+          SHOW: ${{ inputs.show }}
         run: node windows/check.mjs windows/Plow-Weather-Setup.exe pictures
       - name: Keep the pictures
         if: always()
