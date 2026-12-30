@@ -923,9 +923,10 @@ const STATE = "https://nysgeohub.ny.gov/arcgis/rest/services/Geocoder/NYS_Geocod
 let asked = 0;
 async function fetchJson(url) { const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000); try { const reply = await fetch(url, { signal: stop.signal }); if (!reply.ok) throw new Error("HTTP " + reply.status); return await reply.json(); } finally { clearTimeout(timer); } }
 const askMap = async path => { const early = asked + 1100 - Date.now(); asked = Math.max(Date.now(), asked + 1100); if (early > 0) await wait(early); return fetchJson(OPEN + path); };   // they allow 1 question a second
+const pointOf = p => JSON.stringify({ x: p.lon, y: p.lat, spatialReference: { wkid: 4326 } });   // the state's own maps count in meters, so it has to say that these are degrees
 const tidyAddress = text => String(text ?? "").replace(/, (NY|New York),? (\d{5})/, ", NY $2").trim();
 async function byState(text) {
-  const near = towns[0], got = await fetchJson(STATE + "findAddressCandidates?" + new URLSearchParams({ f: "json", outSR: "4326", outFields: "Addr_type", maxLocations: "12", location: `${near.lon},${near.lat}`, SingleLine: text }));
+  const got = await fetchJson(STATE + "findAddressCandidates?" + new URLSearchParams({ f: "json", outSR: "4326", outFields: "Addr_type", maxLocations: "40", location: pointOf(towns[0]), SingleLine: text }));
   if (!Array.isArray(got.candidates)) throw new Error("no list");
   return got.candidates.map(c => ({ address: tidyAddress(c.address), score: +c.score, kind: String(c.attributes?.Addr_type ?? ""), loose: /^\d/.test(text) && !/^\d/.test(c.address), ...at(c.location?.y, c.location?.x) }));   // loose: the street, but not that number
 }
@@ -962,7 +963,7 @@ async function findTown(text) {   // anywhere else in the country
 const whereAmI = () => new Promise((ok, no) => { if (!navigator.geolocation) return no(new Error("none")); navigator.geolocation.getCurrentPosition(p => ok({ ...at(p.coords.latitude, p.coords.longitude), rough: p.coords.accuracy }), no, { enableHighAccuracy: true, timeout: 15000, maximumAge: 20000 }); });
 const noPlace = e => (e?.code === 1 ? "Location is off for this app. Turn it on in the phone's settings." : "Can't tell where you are right now.");
 async function addressAt(place) {   // the address for a spot on the map. It's only a help, so no answer is fine
-  try { const { address: a } = await fetchJson(STATE + "reverseGeocode?" + new URLSearchParams({ f: "json", outSR: "4326", location: `${place.lon},${place.lat}` })); const text = a?.Match_addr ?? a?.LongLabel ?? [a?.Address ?? a?.Street, a?.City, a?.State ?? a?.Region].filter(Boolean).join(", "); if (text) return tidyAddress(text); } catch (e) { console.warn("address of a spot:", e); }
+  try { const { address: a } = await fetchJson(STATE + "reverseGeocode?" + new URLSearchParams({ f: "json", outSR: "4326", location: pointOf(place) })); const text = a?.Match_addr ?? a?.LongLabel ?? [a?.Address ?? a?.Street, a?.City, a?.State ?? a?.Region].filter(Boolean).join(", "); if (text) return tidyAddress(text); } catch (e) { console.warn("address of a spot:", e); }
   return "";
 }
 
